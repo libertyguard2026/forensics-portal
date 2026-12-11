@@ -129,7 +129,7 @@ const clean = (s, n = 200) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, 
 // ---------- Didit ----------
 async function diditStart(appId) {
   if (!E.DIDIT_API_KEY || !E.DIDIT_WORKFLOW_ID) return null;
-  const r = await fetch('https://verification.didit.me/v3/session/', { method: 'POST',
+  const r = await fetch((E.DIDIT_BASE || 'https://verification.didit.me') + '/v3/session/', { method: 'POST',
     headers: { 'x-api-key': E.DIDIT_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify({ workflow_id: E.DIDIT_WORKFLOW_ID, vendor_data: appId, callback: PORTAL + '/#apply-done' }) });
   const j = await r.json().catch(() => ({}));
@@ -138,10 +138,88 @@ async function diditStart(appId) {
 }
 const ID_STATUS = { 'Approved': 'id_approved', 'Declined': 'id_declined', 'In Review': 'id_review', 'Abandoned': 'id_abandoned', 'Expired': 'id_expired' };
 
+// ---------- automatic verification (Didit ID + official email + AI document review) ----------
+const OFFICIAL_REQUIRED = ['Sworn law enforcement officer', 'Authorized criminal investigator', 'Government investigative personnel'];
+function emailCheck(email, classification, jurisdiction) {
+  const dom = (email.split('@')[1] || '').toLowerCase();
+  const us = /\.(gov|mil)$/.test(dom) || /\.[a-z]{2}\.us$/.test(dom) || /\.us$/.test(dom);
+  const uk = /(^|\.)police\.uk$/.test(dom) || /(^|\.)gov\.uk$/.test(dom) || /(^|\.)mod\.uk$/.test(dom) || /\.gov\.(scot|wales)$/.test(dom);
+  const official = jurisdiction === 'uk' ? uk : us;
+  const required = OFFICIAL_REQUIRED.includes(classification);
+  return { domain: dom, official, required, ok: official || !required };
+}
+function stripMedia(o, depth = 0) {
+  if (depth > 8 || o === null || typeof o !== 'object') return typeof o === 'string' && o.length > 300 ? '[omitted]' : o;
+  if (Array.isArray(o)) return o.slice(0, 20).map((x) => stripMedia(x, depth + 1));
+  const out = {};
+  for (const [k, v] of Object.entries(o)) { if (/url|image|video|photo|selfie|portrait|front|back|signature|pdf/i.test(k) && typeof v === 'string') continue; out[k] = stripMedia(v, depth + 1); }
+  return out;
+}
+async function diditDecision(sessionId) {
+  if (!E.DIDIT_API_KEY || !sessionId) return null;
+  const r = await fetch(`${E.DIDIT_BASE || 'https://verification.didit.me'}/v3/session/${encodeURIComponent(sessionId)}/decision/`, { headers: { 'x-api-key': E.DIDIT_API_KEY } });
+  return r.ok ? r.json() : null;
+}
+async function aiReview(rec, decision) {
+  if (!E.GEMINI_API_KEY) return { recommendation: 'unsure', summary: 'AI review is not configured (no GEMINI_API_KEY).', checks: {}, red_flags: [] };
+  const c = rec.credentials;
+  const prompt = `You are a strict credential-verification assistant for Liberty Guard's Digital Forensic Intelligence Portal (United States and United Kingdom only).
+An applicant asks for professional access as: ${c.classification}.
+Details they typed: full legal name "${c.name}", title "${c.title}", agency "${c.agency}", badge/ID number "${c.badge}", official email "${c.email}", jurisdiction ${c.jurisdiction.toUpperCase()}, supervisor "${c.supervisor}".
+The government-ID check by Didit (identity provider) returned this data (images removed): ${JSON.stringify(stripMedia(decision || {})).slice(0, 12000)}
+Three uploaded documents follow, in order: (1) government-issued identification, (2) professional licence or certification, (3) supporting authorization documentation.
+Check: does the name on the Didit result and on the documents match the typed name; do the documents look genuine, legible and unaltered; is the licence or certification current (not expired) and issued by a plausible US or UK authority for this classification; does the agency on the documents match the typed agency; does the badge or licence number match; are there any red flags (edits, mismatched fonts, expired dates, placeholder text, wrong country, unrelated documents).
+Answer ONLY with JSON: {"name_matches_id":bool,"documents_look_genuine":bool,"licence_current":bool,"agency_matches":bool,"number_matches":bool,"red_flags":[string],"summary":string,"recommendation":"pass"|"fail"|"unsure"}.
+Use "pass" only if every check is true and there are no red flags. If anything cannot be confirmed from the documents, use "unsure".`;
+  const parts = [{ text: prompt }];
+  for (const d of rec.docs) parts.push({ inline_data: { mime_type: d.type, data: open(await store.get(BUCKET, d.key), d.key).toString('base64') } });
+  const model = E.GEMINI_MODEL || 'gemini-3.5-flash';
+  const r = await fetch(`${E.GEMINI_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST',
+    headers: { 'x-goog-api-key': E.GEMINI_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) return { recommendation: 'unsure', summary: 'AI review failed: ' + ((j.error && j.error.message) || r.status), checks: {}, red_flags: [] };
+  let out; try { out = JSON.parse(((((j.candidates || [])[0] || {}).content || {}).parts || []).map((x) => x.text || '').join('')); } catch (e) { out = null; }
+  if (!out) return { recommendation: 'unsure', summary: 'AI review returned an unreadable answer.', checks: {}, red_flags: [] };
+  const checks = { name_matches_id: !!out.name_matches_id, documents_look_genuine: !!out.documents_look_genuine, licence_current: !!out.licence_current, agency_matches: !!out.agency_matches, number_matches: !!out.number_matches };
+  const red = Array.isArray(out.red_flags) ? out.red_flags.map((x) => clean(x, 300)).slice(0, 10) : [];
+  let rec2 = ['pass', 'fail', 'unsure'].includes(out.recommendation) ? out.recommendation : 'unsure';
+  if (rec2 === 'pass' && (!Object.values(checks).every(Boolean) || red.length)) rec2 = 'unsure';
+  return { recommendation: rec2, summary: clean(out.summary, 1500), checks, red_flags: red, model };
+}
+const running = new Set();
+async function autoVerify(appId, decisionFromWebhook) {
+  if (running.has(appId)) return; running.add(appId);
+  try {
+    const k = `applications/${appId}/record.json`; const rec = await getJSON(k); if (!rec) return;
+    if (rec.decision && rec.decision.by === 'admin') return;
+    const reasons = []; const em = emailCheck(rec.credentials.email, rec.credentials.classification, rec.credentials.jurisdiction);
+    const idStatus = rec.didit && rec.didit.status;
+    let ai = null, status;
+    if (idStatus === 'Declined') { status = 'rejected'; reasons.push('Government-ID check (Didit) was declined.'); }
+    else if (idStatus !== 'Approved') { return; }
+    else {
+      if (!em.ok) reasons.push(`Email domain ${em.domain} is not an official ${rec.credentials.jurisdiction === 'uk' ? 'UK police or government' : 'US government'} address, which is required for this classification.`);
+      const decision = decisionFromWebhook || await diditDecision(rec.didit.sessionId).catch(() => null);
+      ai = await aiReview(rec, decision);
+      if (ai.recommendation === 'fail') reasons.push('AI document review failed: ' + ai.summary);
+      else if (ai.recommendation !== 'pass') reasons.push('AI document review could not confirm everything: ' + ai.summary);
+      status = reasons.length ? (ai.recommendation === 'fail' ? 'rejected' : 'needs_review') : 'approved';
+    }
+    rec.verification = { at: new Date().toISOString(), email: em, ai, reasons,
+      employment: 'Employment verification (MicroBilt Verified POE / POST) not connected yet' };
+    rec.status = status;
+    rec.decision = { decision: status, by: 'automatic', note: reasons.join(' ') || 'Didit ID approved, official email confirmed where required, AI document review passed.', at: new Date().toISOString() };
+    await putJSON(k, rec);
+    await audit(appId, 'automatic', 'automatic_' + status, reasons.join(' ') || 'all checks passed');
+  } catch (e) { console.error('autoVerify', appId, e.message); }
+  finally { running.delete(appId); }
+}
+
 // ---------- routes ----------
 async function submit(req, res) {
   const ip = clientIp(req);
-  if (limited('sub:' + ip, 5, 3600e3)) return send(res, 429, { error: 'Too many applications from this connection. Try again later.' });
+  if (limited('sub:' + ip, 10, 3600e3)) return send(res, 429, { error: 'Too many applications from this connection. Try again later.' });
   const buf = await readBody(req, 45 * 1024 * 1024);
   const { fields: f, files } = parseMultipart(buf, req.headers['content-type']);
   const cred = { name: clean(f.name), title: clean(f.title), classification: clean(f.classification), agency: clean(f.agency), badge: clean(f.badge, 60),
@@ -192,9 +270,11 @@ async function diditWebhook(req, res) {
   if (rec.didit && rec.didit.sessionId && ev.session_id && rec.didit.sessionId !== ev.session_id) return send(res, 200, { ok: true });
   rec.didit = Object.assign({}, rec.didit, { sessionId: ev.session_id || (rec.didit || {}).sessionId, status: clean(ev.status, 40), updatedAt: new Date().toISOString() });
   if (ID_STATUS[ev.status] && !rec.decision) rec.status = ID_STATUS[ev.status];
+  if (rec.decision && rec.decision.by === 'automatic' && ev.status !== 'Approved' && ev.status !== 'Declined') { /* keep automatic decision */ }
   await putJSON(k, rec);
   await audit(appId, 'didit', 'id_check_' + String(ev.status || '').toLowerCase().replace(/\s+/g, '_'), clean(ev.webhook_type, 40), req);
   send(res, 200, { ok: true });
+  if (ev.status === 'Approved' || ev.status === 'Declined') autoVerify(appId, ev.decision || null);
 }
 
 function isAdmin(req) {
@@ -207,7 +287,7 @@ function isAdmin(req) {
 async function listApps() {
   const keys = (await store.list(BUCKET, 'applications/')).filter((k) => k.endsWith('/record.json'));
   const out = [];
-  for (const k of keys) { const r = await getJSON(k); out.push({ id: r.id, createdAt: r.createdAt, status: r.status, name: r.credentials.name, agency: r.credentials.agency, classification: r.credentials.classification, jurisdiction: r.credentials.jurisdiction, didit: r.didit ? r.didit.status : null }); }
+  for (const k of keys) { const r = await getJSON(k); out.push({ id: r.id, createdAt: r.createdAt, status: r.status, name: r.credentials.name, agency: r.credentials.agency, classification: r.credentials.classification, jurisdiction: r.credentials.jurisdiction, didit: r.didit ? r.didit.status : null, by: r.decision ? r.decision.by : null }); }
   return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 async function streamDoc(res, rec, n) {
@@ -230,8 +310,12 @@ async function admin(req, res, parts) {
   if (req.method === 'POST' && parts[2] === 'decision') {
     const b = JSON.parse((await readBody(req, 20000)).toString() || '{}');
     if (!['approved', 'rejected'].includes(b.decision)) return send(res, 400, { error: 'decision must be approved or rejected' });
-    rec.decision = { decision: b.decision, note: clean(b.note, 1000), at: new Date().toISOString() }; rec.status = b.decision;
+    rec.decision = { decision: b.decision, by: 'admin', note: clean(b.note, 1000), at: new Date().toISOString() }; rec.status = b.decision;
     await putJSON(k, rec); await audit(id, 'admin', 'decision_' + b.decision, rec.decision.note, req); return send(res, 200, { ok: true });
+  }
+  if (req.method === 'POST' && parts[2] === 'recheck') {
+    if (rec.decision && rec.decision.by === 'automatic') { rec.decision = null; await putJSON(k, rec); }
+    await audit(id, 'admin', 'automatic_check_rerun', '', req); await autoVerify(id, null); return send(res, 200, { ok: true });
   }
   if (req.method === 'POST' && parts[2] === 'grants') {
     const b = JSON.parse((await readBody(req, 20000)).toString() || '{}');

@@ -6,7 +6,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 APPENV="$HOME/Liberty-guard-/.env"
 echo "== 1/5 Checking storage keys"
 getv(){ grep -E "^$1=" "$APPENV" 2>/dev/null | head -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"; }
-AK="$(getv STORAGE_ACCESS_KEY)"; SK="$(getv STORAGE_SECRET_KEY)"
+AK="$(getv STORAGE_ACCESS_KEY)"; SK="$(getv STORAGE_SECRET_KEY)"; GK="$(getv GEMINI_API_KEY)"
 if [ -z "$AK" ] || [ -z "$SK" ]; then echo "Could not find STORAGE_ACCESS_KEY / STORAGE_SECRET_KEY in $APPENV"; exit 1; fi
 echo "== 2/5 Creating secret keys"
 NEWKEYS=0
@@ -26,9 +26,13 @@ DFIP_ADMIN_KEY=$AD
 DIDIT_API_KEY=
 DIDIT_WORKFLOW_ID=
 DIDIT_WEBHOOK_SECRET=
+GEMINI_API_KEY=$GK
+GEMINI_MODEL=gemini-3.5-flash
 ENV
   chmod 600 "$DIR/.env"; NEWKEYS=1
-else echo "   (keys already exist, keeping them)"; fi
+else echo "   (keys already exist, keeping them)"
+  grep -q "^GEMINI_API_KEY=" "$DIR/.env" || printf "GEMINI_API_KEY=%s\nGEMINI_MODEL=gemini-3.5-flash\n" "$GK" >> "$DIR/.env"
+fi
 echo "== 3/5 Installing Caddy for the secure https connection"
 if ! command -v caddy >/dev/null 2>&1; then
   apt-get update -y >/dev/null
