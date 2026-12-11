@@ -357,7 +357,7 @@ section.apply{padding:0;border-top:0}
     if(f.files.length){row.querySelector('.fn').textContent=f.files[0].name;pill.textContent='✓ Uploaded';pill.className='pill ok';}setRing();});});
   function setJur(j){jur=j;[].forEach.call(document.querySelectorAll('#c-jur button,#p-reg button'),function(b){b.classList.toggle('on',b.getAttribute('data-j')===j)});
     [].forEach.call(ap.querySelectorAll('[data-us]'),function(s){s.textContent=s.getAttribute('data-'+j)});
-    ap.querySelector('.s-j').textContent=j==='us'?'United States':'United Kingdom';setRing();}
+    ap.querySelector('.s-j').textContent=j==='us'?'United States':'United Kingdom';var cs=document.getElementById('c-class');[].forEach.call(cs.options,function(o){if(o.value==='Licensed private investigator'){o.hidden=o.disabled=(j==='uk');if(j==='uk'&&cs.value===o.value)cs.selectedIndex=0;}});setRing();}
   [].forEach.call(document.querySelectorAll('#c-jur button,#p-reg button'),function(b){b.addEventListener('click',function(){setJur(b.getAttribute('data-j'))})});
   document.getElementById('f-cred').addEventListener('submit',function(ev){ev.preventDefault();
     if(setRing()<11){err(s1,'Complete every field and upload all three documents to continue.');return;}

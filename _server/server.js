@@ -187,6 +187,50 @@ Use "pass" only if every check is true and there are no red flags. If anything c
   if (rec2 === 'pass' && (!Object.values(checks).every(Boolean) || red.length)) rec2 = 'unsure';
   return { recommendation: rec2, summary: clean(out.summary, 1500), checks, red_flags: red, model };
 }
+// UK police barred list (College of Policing, England and Wales). The public search form is read live,
+// so the check keeps working if the site's field names change. Any failure means "could not check" -> review.
+const BARRED_BASE = E.BARRED_BASE || 'https://www.college.police.uk';
+const BARRED_PATH = '/ethics/barred-list/search-the-barred-list';
+const UA = 'Mozilla/5.0 (compatible; LibertyGuardDFIP/1.0; +https://forensics.libertyguardapp.com)';
+const norm = (x) => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+function decodeHtml(x) { return x.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
+async function barredCheck(fullName, agency) {
+  const words = norm(fullName).split(' ').filter(Boolean); if (words.length < 2) return { status: 'unavailable', detail: 'name too short' };
+  const first = words[0], last = words[words.length - 1];
+  const page = await fetch(BARRED_BASE + BARRED_PATH, { headers: { 'user-agent': UA } }).then((r) => r.text());
+  let action = BARRED_PATH, method = 'GET', fName = '', lName = '', hidden = [];
+  for (const fm of page.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)) {
+    const inputs = [...fm[2].matchAll(/<input\b[^>]*>/gi)].map((m) => m[0]);
+    const nameOf = (tag) => (/\bname="([^"]+)"/i.exec(tag) || [])[1] || '';
+    const f = inputs.find((t) => /first/i.test(nameOf(t)) || /first/i.test(t)); const l = inputs.find((t) => /last|surname/i.test(nameOf(t)) || /last name|surname/i.test(t));
+    if (f && l && nameOf(f) && nameOf(l)) {
+      fName = nameOf(f); lName = nameOf(l);
+      action = decodeHtml((/\baction="([^"]*)"/i.exec(fm[1]) || [])[1] || BARRED_PATH); method = ((/\bmethod="([^"]*)"/i.exec(fm[1]) || [])[1] || 'GET').toUpperCase();
+      hidden = inputs.filter((t) => /type="hidden"/i.test(t)).map((t) => [nameOf(t), decodeHtml((/\bvalue="([^"]*)"/i.exec(t) || [])[1] || '')]).filter((x) => x[0]);
+      break;
+    }
+  }
+  if (!fName) return { status: 'unavailable', detail: 'search form not found' };
+  const params = new URLSearchParams(hidden); params.set(fName, first); params.set(lName, last);
+  const url = new URL(action || BARRED_PATH, BARRED_BASE + BARRED_PATH);
+  const html = method === 'POST'
+    ? await fetch(url, { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: params.toString() }).then((r) => r.text())
+    : await fetch(url + (url.search ? '&' : '?') + params.toString(), { headers: { 'user-agent': UA } }).then((r) => r.text());
+  const links = [...html.matchAll(/href="([^"]*search-the-barred-list\/[0-9A-Fa-f-]{36}\/([^"/]+)\/([^"/?#]+))"/g)];
+  const matches = [];
+  for (const m of links) {
+    const lf = norm(decodeURIComponent(m[2])), ll = norm(decodeURIComponent(m[3]));
+    if (!(lf.split(' ').includes(first) && ll.split(' ').includes(last))) continue;
+    let force = '';
+    try { const d = await fetch(new URL(decodeHtml(m[1]), BARRED_BASE).toString(), { headers: { 'user-agent': UA } }).then((r) => r.text());
+      force = norm(((/Police force\s*(?:<[^>]*>\s*)*([^<]+)/i.exec(d) || [])[1]) || ''); } catch (e) { /* keep empty */ }
+    matches.push({ name: `${decodeURIComponent(m[2])} ${decodeURIComponent(m[3])}`, force });
+  }
+  if (!matches.length) return { status: 'clear', detail: `No barred-list entry for ${first} ${last}` };
+  const ag = norm(agency); const sameForce = matches.some((x) => x.force && (ag.includes(x.force) || x.force.includes(ag.replace(/\b(police|constabulary|service|force)\b/g, '').trim())));
+  return { status: sameForce ? 'match' : 'possible', detail: matches.map((x) => x.name + (x.force ? ' (' + x.force + ')' : '')).join('; ') };
+}
+const UK_OFFICER = ['Sworn law enforcement officer', 'Authorized criminal investigator', 'Government investigative personnel'];
 const running = new Set();
 async function autoVerify(appId, decisionFromWebhook) {
   if (running.has(appId)) return; running.add(appId);
@@ -201,12 +245,20 @@ async function autoVerify(appId, decisionFromWebhook) {
     else {
       if (!em.ok) reasons.push(`Email domain ${em.domain} is not an official ${rec.credentials.jurisdiction === 'uk' ? 'UK police or government' : 'US government'} address, which is required for this classification.`);
       const decision = decisionFromWebhook || await diditDecision(rec.didit.sessionId).catch(() => null);
+      let barred = null;
+      if (rec.credentials.jurisdiction === 'uk' && UK_OFFICER.includes(rec.credentials.classification)) {
+        barred = await barredCheck(rec.credentials.name, rec.credentials.agency).catch((e) => ({ status: 'unavailable', detail: e.message }));
+        if (barred.status === 'match') reasons.push('Applicant appears on the UK police barred list: ' + barred.detail);
+        else if (barred.status === 'possible') reasons.push('A person with the same name is on the UK police barred list (different force) — confirm it is not the applicant: ' + barred.detail);
+        else if (barred.status === 'unavailable') reasons.push('The UK police barred list could not be checked automatically (' + barred.detail + ').');
+      }
+      rec.barred = barred;
       ai = await aiReview(rec, decision);
       if (ai.recommendation === 'fail') reasons.push('AI document review failed: ' + ai.summary);
       else if (ai.recommendation !== 'pass') reasons.push('AI document review could not confirm everything: ' + ai.summary);
-      status = reasons.length ? (ai.recommendation === 'fail' ? 'rejected' : 'needs_review') : 'approved';
+      status = reasons.length ? ((ai.recommendation === 'fail' || (rec.barred && rec.barred.status === 'match')) ? 'rejected' : 'needs_review') : 'approved';
     }
-    rec.verification = { at: new Date().toISOString(), email: em, ai, reasons,
+    rec.verification = { at: new Date().toISOString(), email: em, ai, reasons, barred: rec.barred || null,
       employment: 'Employment verification (MicroBilt Verified POE / POST) not connected yet' };
     rec.status = status;
     rec.decision = { decision: status, by: 'automatic', note: reasons.join(' ') || 'Didit ID approved, official email confirmed where required, AI document review passed.', at: new Date().toISOString() };
@@ -227,6 +279,7 @@ async function submit(req, res) {
   for (const k of Object.keys(cred)) if (!cred[k]) return send(res, 400, { error: 'Missing ' + k });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cred.email)) return send(res, 400, { error: 'Invalid email' });
   if (!CLASSES.includes(cred.classification)) return send(res, 400, { error: 'Invalid classification' });
+  if (cred.jurisdiction === 'uk' && cred.classification === 'Licensed private investigator') return send(res, 400, { error: 'Licensed private investigators in the United Kingdom are not accepted at this time' }, cors(req));
   let decl; try { decl = JSON.parse(f.declarations || '[]'); } catch (e) { decl = []; }
   if (!Array.isArray(decl) || decl.length !== 12 || !decl.every((x) => x === true)) return send(res, 400, { error: 'All 12 declarations are required' });
   if (!PLANS.includes(f.plan)) return send(res, 400, { error: 'Invalid plan' });
