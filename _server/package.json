@@ -1,0 +1,8 @@
+{
+  "name": "dfip-verification-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Liberty Guard DFIP investigator verification server (no outside packages)",
+  "main": "server.js",
+  "engines": { "node": ">=20" }
+}

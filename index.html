@@ -295,9 +295,15 @@ section.apply{padding:0;border-top:0}
   <div class="next"><button class="btn" type="button" data-back="2">Back</button><button class="btn p" type="button" id="plan-go">Continue</button></div>
  </div></div>
 
+ <div class="astep" data-step="5" hidden><div class="wrap">
+  <p class="sh">VERIFICATION</p><h2>Application submitted</h2>
+  <div class="card vcard"><div style="max-width:680px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>Your documents are encrypted and stored securely. You will be contacted at your official email address once verification is complete.</p></div></div>
+ </div></div>
+
  <div class="astep" data-step="4" hidden><div class="wrap">
   <p class="sh">STEP 4</p><h2>Verification</h2>
   <div class="card vcard"><div style="max-width:620px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>No payment or professional credential shall independently establish legal entitlement to evidence.</p></div><button class="btn p" type="button" id="submit-go">Submit for verification</button></div>
+  <p class="aerr" hidden></p>
   <div class="next"><button class="btn" type="button" data-back="3">Back</button><span></span></div>
  </div></div>
 </section>
@@ -333,7 +339,7 @@ section.apply{padding:0;border-top:0}
   var others=[].slice.call(document.body.children).filter(function(e){return e.tagName!=='HEADER'&&e.tagName!=='FOOTER'&&e.tagName!=='SCRIPT'&&e!==ap});
   var steps=[].slice.call(ap.querySelectorAll('.astep')),jur='us';
   function show(n){steps.forEach(function(s){s.hidden=+s.getAttribute('data-step')!==n});window.scrollTo(0,0);}
-  function route(){var on=location.hash==='#apply';ap.hidden=!on;others.forEach(function(e){e.hidden=on});if(on){show(1);}}
+  function route(){var h=location.hash,done=h.indexOf('#apply-done')===0,on=h==='#apply'||done;ap.hidden=!on;others.forEach(function(e){e.hidden=on});if(on){show(done?5:1);}}
   window.addEventListener('hashchange',route);route();
   [].forEach.call(document.querySelectorAll('a[href="#access"].btn.p'),function(a){if(/Apply/.test(a.textContent))a.setAttribute('href','#apply')});
   function err(step,msg){var p=step.querySelector('.aerr');p.textContent=msg;p.hidden=!msg;}
@@ -385,7 +391,19 @@ section.apply{padding:0;border-top:0}
   document.getElementById('plan-go').addEventListener('click',function(){if(!chosen){err(s3,'Choose a technology plan to continue.');return;}show(4);});
   [].forEach.call(ap.querySelectorAll('[data-back]'),function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-back'))})});
   /* step 4: submission is not connected yet (needs the secure verification backend) */
-  document.getElementById('submit-go').addEventListener('click',function(){});
+  var API='https://api.libertyguardapp.com/api/applications',sending=false;
+  document.getElementById('submit-go').addEventListener('click',function(){if(sending)return;var s4=ap.querySelector('.astep[data-step="4"]'),btn=this;
+    var fd=new FormData();fd.append('name',v('c-name'));fd.append('title',v('c-title'));fd.append('classification',v('c-class'));fd.append('agency',v('c-agency'));
+    fd.append('badge',v('c-badge'));fd.append('email',v('c-email'));fd.append('jurisdiction',jur);fd.append('supervisor',v('c-sup'));
+    fd.append('declarations',JSON.stringify(ds.map(function(d){return d.querySelector('input').checked})));fd.append('plan',chosen);
+    fd.append('articlesRead',String(accs.filter(function(a){return a.classList.contains('read')}).length));
+    fd.append('signedAt',s2.querySelector('.sig-dt').textContent);fd.append('signature',pad.toDataURL('image/png'));
+    var names=['doc_id','doc_licence','doc_auth'];[].forEach.call(s1.querySelectorAll('.f-doc'),function(f,i){if(f.files[0])fd.append(names[i],f.files[0],f.files[0].name)});
+    sending=true;btn.textContent='Submitting…';err(s4,'');
+    fetch(API,{method:'POST',body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
+    .then(function(j){if(j.diditUrl){location.href=j.diditUrl}else{location.hash='#apply-done'}})
+    .catch(function(e){err(s4,(e&&e.message?e.message+'. ':'')+'Your application couldn’t be sent. Check your connection and try again.')})
+    .then(function(){sending=false;btn.textContent='Submit for verification'});});
   setRing();
 })();
 </script>

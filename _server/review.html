@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>DFIP verification records</title>
+<style>
+:root{--bg:#000;--panel:#0b0a12;--line:#2a2640;--fg:#fff;--text:#ececf3;--muted:#a9a6bd;--faint:#6f6b88;--lav:#b9a8ff;--lav2:#9a92c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Arial,Helvetica,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px}
+h1{font-size:22px;font-weight:500;color:var(--fg);margin:0 0 4px}.k{font-size:10.5px;letter-spacing:.22em;color:var(--lav2);margin:0 0 6px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px 20px;margin:14px 0}
+button{font:13px Arial;border:1px solid var(--lav);border-radius:999px;padding:9px 16px;background:transparent;color:var(--fg);cursor:pointer;margin:4px 6px 4px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.g div span{display:block;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
+.log{font-size:12px;color:var(--muted);max-height:260px;overflow:auto}.log div{padding:4px 0;border-bottom:1px solid #15131f}
+.note{color:var(--muted);font-size:12.5px}.err{color:#ffb4b4}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<p class="k">LIBERTY GUARD · DFIP</p><h1>Investigator verification records</h1>
+<p class="note">Restricted access. Every view and document opened through this link is recorded.</p>
+<div id="out" class="card">Loading…</div>
+<script>
+var T=location.hash.slice(1);history.replaceState(null,'',location.pathname);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var el=document.getElementById('out');
+fetch('/api/grant/'+T).then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error;return j})}).then(function(d){var r=d.record,c=r.credentials,g=d.grant;
+ el.innerHTML='<p class="k">ACCESS FOR '+esc(g.grantee.toUpperCase())+' · UNTIL '+esc(g.expiresAt.replace('T',' ').slice(0,16))+' UTC</p><p class="note">Reason: '+esc(g.reason)+'</p><div class="g">'+
+ [['Full legal name',c.name],['Professional title',c.title],['Professional classification',c.classification],['Agency or organization',c.agency],['Badge or ID number',c.badge],['Official email',c.email],['Jurisdiction',c.jurisdiction.toUpperCase()],['Supervisory authorization',c.supervisor],['ID check (Didit)',r.didit?r.didit.status:'not started'],['Agreement',r.agreement.name+' v'+r.agreement.version+' · signed '+r.agreement.signedAt],['Status',r.status],['Decision',r.decision?(r.decision.decision+' · '+r.decision.at.slice(0,10)):'—']].map(function(x){return '<div><span>'+esc(x[0])+'</span>'+esc(x[1])+'</div>'}).join('')+'</div>'+
+ '<p class="k" style="margin-top:18px">DOCUMENTS</p><div id="docs">'+r.docs.map(function(x){return '<button data-n="'+x.n+'">'+esc(x.label)+'</button>'}).join('')+'<button data-sig="1">Signature</button></div><div id="view"></div>'+
+ '<p class="note">Each document is checked against the SHA-256 fingerprint recorded when it was submitted.</p>'+
+ '<p class="k" style="margin-top:18px">ACCESS LOG</p><div class="log">'+d.audit.map(function(a){return '<div>'+esc(a.at.replace('T',' ').slice(0,19))+' · '+esc(a.actor)+' · '+esc(a.action)+(a.detail?' · '+esc(a.detail):'')+'</div>'}).join('')+'</div>';
+ [].forEach.call(el.querySelectorAll('#docs button'),function(b){b.onclick=function(){var p=b.getAttribute('data-sig')?'/signature':'/docs/'+b.getAttribute('data-n');
+  fetch('/api/grant/'+T+p).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){document.getElementById('view').innerHTML='<iframe src="'+URL.createObjectURL(bl)+'"></iframe>'}).catch(function(){alert('Could not open the document.')})}});
+}).catch(function(e){el.innerHTML='<p class="err">'+esc(e||'This access link has expired or is not valid.')+'</p>'});
+</script></div></body></html>

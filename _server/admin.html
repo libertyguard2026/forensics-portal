@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>DFIP verification admin</title>
+<style>
+:root{--bg:#000;--panel:#0b0a12;--line:#2a2640;--fg:#fff;--text:#ececf3;--muted:#a9a6bd;--faint:#6f6b88;--lav:#b9a8ff;--lav2:#9a92c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Arial,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px}
+h1{font-size:22px;font-weight:500;color:var(--fg);margin:0 0 4px}.k{font-size:10.5px;letter-spacing:.22em;color:var(--lav2);margin:0 0 6px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px 20px;margin:14px 0}
+input,select,textarea{width:100%;background:#07060c;border:1px solid var(--line);border-radius:10px;color:var(--fg);font:14px Arial;padding:10px 12px;margin:4px 0 10px}
+button{font:13px Arial;border:1px solid var(--lav);border-radius:999px;padding:9px 16px;background:transparent;color:var(--fg);cursor:pointer}
+button.p{background:var(--lav);color:#0b0a10}button.no{border-color:#ff9c9c;color:#ffb4b4}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #15131f;font-size:13px}th{color:var(--faint);font-weight:400;font-size:11px;letter-spacing:.1em}
+tr.row{cursor:pointer}tr.row:hover td{background:#100e1a}
+.st{font-size:11px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);white-space:nowrap}
+.st.approved,.st.id_approved{color:#7ee0a8;border-color:rgba(126,224,168,.4)}.st.rejected,.st.id_declined{color:#ffb4b4;border-color:rgba(255,156,156,.4)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.g div span{display:block;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
+.docs button{margin:4px 6px 4px 0}.log{font-size:12px;color:var(--muted);max-height:260px;overflow:auto}.log div{padding:4px 0;border-bottom:1px solid #15131f}
+.out{word-break:break-all;color:#cfc4ff;font-size:12.5px}.err{color:#ffb4b4}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<p class="k">LIBERTY GUARD · DFIP</p><h1>Investigator verification</h1>
+<div id="login" class="card"><label>Admin key<input id="key" type="password" autocomplete="off"></label><button class="p" id="go">Sign in</button> <span id="lerr" class="err"></span></div>
+<div id="app" hidden>
+ <div class="card"><table><thead><tr><th>SUBMITTED</th><th>NAME</th><th>AGENCY</th><th>COUNTRY</th><th>ID CHECK</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div id="detail" class="card" hidden></div>
+</div>
+<script>
+var KEY=sessionStorage.getItem('dfipk')||'';
+function api(p,o){o=o||{};o.headers=Object.assign({authorization:'Bearer '+KEY},o.headers||{});return fetch(p,o)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function start(){api('/api/admin/applications').then(function(r){if(r.status===401)throw 0;return r.json()}).then(function(list){
+  document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;
+  document.getElementById('rows').innerHTML=list.map(function(a){return '<tr class="row" data-id="'+esc(a.id)+'"><td>'+esc(a.createdAt.slice(0,16).replace('T',' '))+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.agency)+'</td><td>'+esc(a.jurisdiction.toUpperCase())+'</td><td>'+esc(a.didit||'—')+'</td><td><span class="st '+esc(a.status)+'">'+esc(a.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="6">No applications yet.</td></tr>';
+  [].forEach.call(document.querySelectorAll('tr.row'),function(t){t.onclick=function(){detail(t.getAttribute('data-id'))}});
+ }).catch(function(){sessionStorage.removeItem('dfipk');document.getElementById('lerr').textContent=KEY?'Wrong key.':''})}
+document.getElementById('go').onclick=function(){KEY=document.getElementById('key').value.trim();sessionStorage.setItem('dfipk',KEY);start()};
+function detail(id){api('/api/admin/applications/'+id).then(function(r){return r.json()}).then(function(d){var r=d.record,c=r.credentials,el=document.getElementById('detail');el.hidden=false;
+ el.innerHTML='<p class="k">APPLICATION '+esc(r.id)+'</p><div class="g">'+
+ [['Full legal name',c.name],['Professional title',c.title],['Professional classification',c.classification],['Agency or organization',c.agency],['Badge or ID number',c.badge],['Official email',c.email],['Jurisdiction',c.jurisdiction.toUpperCase()],['Supervisory authorization',c.supervisor],['Technology plan',r.plan],['ID check (Didit)',r.didit?r.didit.status:'not started'],['Agreement',r.agreement.name+' v'+r.agreement.version+' · signed '+r.agreement.signedAt],['Articles opened',r.agreement.articlesRead+' of 34'],['Status',r.status],['Submitted from',r.ip]].map(function(x){return '<div><span>'+esc(x[0])+'</span>'+esc(x[1])+'</div>'}).join('')+'</div>'+
+ '<p class="k" style="margin-top:18px">DOCUMENTS (decrypted only for viewing, integrity checked)</p><div class="docs">'+r.docs.map(function(x){return '<button data-n="'+x.n+'">'+esc(x.label)+'</button>'}).join('')+'<button data-sig="1">Signature</button></div><div id="view"></div>'+
+ '<p class="k" style="margin-top:18px">DECISION</p><textarea id="note" rows="2" placeholder="Note (reason for decision)"></textarea><button class="p" id="ap">Approve</button> <button class="no" id="rj">Reject</button>'+
+ '<p class="k" style="margin-top:22px">ATTORNEY ACCESS LINK</p><div class="g"><label>Attorney name<input id="gn"></label><label>Attorney email<input id="ge"></label><label>Attorney type<select id="gr"><option value="company_attorney">Liberty Guard attorney</option><option value="member_attorney">Member\'s attorney</option></select></label><label>Link valid for (hours)<input id="gh" type="number" value="72" min="1" max="720"></label></div><label>Reason for access<input id="gw"></label><button id="gg">Create access link</button><p id="gout" class="out"></p>'+
+ '<p class="k" style="margin-top:18px">ACCESS LOG</p><div class="log">'+d.audit.map(function(a){return '<div>'+esc(a.at.replace('T',' ').slice(0,19))+' · '+esc(a.actor)+' · '+esc(a.action)+(a.detail?' · '+esc(a.detail):'')+'</div>'}).join('')+'</div>';
+ [].forEach.call(el.querySelectorAll('.docs button'),function(b){b.onclick=function(){var p=b.getAttribute('data-sig')?'/signature':'/docs/'+b.getAttribute('data-n');
+  api('/api/admin/applications/'+id+p).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var u=URL.createObjectURL(bl);document.getElementById('view').innerHTML='<iframe src="'+u+'"></iframe>'}).catch(function(){alert('Could not open the document.')})}});
+ function decide(v){api('/api/admin/applications/'+id+'/decision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({decision:v,note:document.getElementById('note').value})}).then(function(){detail(id);start()})}
+ document.getElementById('ap').onclick=function(){decide('approved')};document.getElementById('rj').onclick=function(){decide('rejected')};
+ document.getElementById('gg').onclick=function(){api('/api/admin/applications/'+id+'/grants',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({grantee:document.getElementById('gn').value,email:document.getElementById('ge').value,role:document.getElementById('gr').value,hours:document.getElementById('gh').value,reason:document.getElementById('gw').value})}).then(function(r){return r.json()}).then(function(j){document.getElementById('gout').textContent=j.url?('Send this private link to the attorney (valid until '+j.expiresAt.replace('T',' ').slice(0,16)+' UTC): '+j.url):(j.error||'Could not create the link.')})};
+ el.scrollIntoView({behavior:'smooth'});})}
+if(KEY)start();
+</script></div></body></html>
