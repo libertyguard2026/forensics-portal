@@ -154,6 +154,28 @@ section.apply{padding:0;border-top:0}
 .plan.sel{border-color:var(--lav);box-shadow:0 0 0 1px var(--lav) inset}
 .mini{font-size:12px;color:var(--faint);margin-top:12px}
 .vcard{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* ---------- investigator sign-in, account setup, status ---------- */
+.xview{position:relative;overflow:hidden;padding:56px 0 72px;text-align:center}
+.xview .bgcube{position:absolute;left:50%;top:18px;transform:translateX(-50%);opacity:.1;pointer-events:none}
+.xbox{position:relative;max-width:400px;margin:0 auto;text-align:left}
+.xbox.wide{max-width:520px}
+.xbox h1{font-size:clamp(28px,4.4vw,38px);text-align:center;margin:10px 0 22px}
+.xbox .kick{text-align:center}
+.xbox .lgcard .in{position:relative}
+.xbox .u{margin-bottom:6px}
+.xact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.xnote{font-size:12px;color:var(--faint);text-align:center;margin:16px 0 0;line-height:1.8}
+.xnote a{color:var(--muted)}
+.xmsg{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.xqr{display:flex;gap:18px;align-items:center;margin:8px 0 6px;flex-wrap:wrap}
+.xqr .q{background:#fff;border-radius:14px;padding:8px;flex:none;line-height:0}
+.xkey{font-size:12px;color:var(--faint);word-break:break-all;margin:6px 0 0}
+.xkey b{color:#cfc4ff;font-weight:400;letter-spacing:.06em}
+.xstat{display:inline-block;font-size:10.5px;letter-spacing:.1em;border-radius:999px;padding:4px 11px;margin-bottom:12px;background:rgba(185,168,255,.14);color:#cfc4ff}
+.xstat.ok{background:rgba(34,197,94,.14);color:#86efac}.xstat.no{background:rgba(255,120,120,.12);color:#ffb4b4}
+.xlink{display:flex;gap:8px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.xlink span{flex:1}
 </style>
 </head>
 <body>
@@ -161,7 +183,7 @@ section.apply{padding:0;border-top:0}
   <div class="wrap hd">
     <a class="wm" href="#top" aria-label="Liberty Guard Digital Forensic Intelligence Portal"><span class="cube" data-s="34"></span><span><b>LIBERTY GUARD</b><small>DIGITAL FORENSIC INTELLIGENCE PORTAL</small></span></a>
     <nav aria-label="Main"><a href="#evidence">Repository</a><a href="#technology">Technology</a><a href="#access">Agreement</a></nav>
-    <a class="btn" href="#access">Investigator sign in</a>
+    <a class="btn" href="#signin">Investigator sign in</a>
   </div>
 </header>
 
@@ -297,7 +319,7 @@ section.apply{padding:0;border-top:0}
 
  <div class="astep" data-step="5" hidden><div class="wrap">
   <p class="sh">VERIFICATION</p><h2>Application submitted</h2>
-  <div class="card vcard"><div style="max-width:680px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>Your documents are encrypted and stored securely. You will be contacted at your official email address once verification is complete.</p></div></div>
+  <div class="card vcard"><div style="max-width:680px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>Your documents are encrypted and stored securely. You will be contacted at your official email address once verification is complete.</p><div id="ap-link" hidden><p class="sec" style="margin-top:18px">YOUR PRIVATE STATUS LINK</p><p style="margin:0">Save this link. It is the only way to check your application and set up your account once you are approved.</p><div class="xlink"><span id="ap-link-t"></span><button class="btn" type="button" id="ap-link-c">Copy</button></div></div></div></div>
  </div></div>
 
  <div class="astep" data-step="4" hidden><div class="wrap">
@@ -305,6 +327,43 @@ section.apply{padding:0;border-top:0}
   <div class="card vcard"><div style="max-width:620px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>No payment or professional credential shall independently establish legal entitlement to evidence.</p></div><button class="btn p" type="button" id="submit-go">Submit for verification</button></div>
   <p class="aerr" hidden></p>
   <div class="next"><button class="btn" type="button" data-back="3">Back</button><span></span></div>
+ </div></div>
+</section>
+
+
+<section class="xview" id="signin" hidden>
+ <div class="bgcube" aria-hidden="true"><span class="cube" data-s="300" data-w="1"></span></div>
+ <div class="wrap"><div class="xbox">
+  <div class="kick">VERIFIED INVESTIGATORS ONLY</div>
+  <h1>Investigator sign in</h1>
+  <form class="lgcard" id="si-form" autocomplete="on">
+   <div class="bc" aria-hidden="true" style="opacity:.28"><span class="cube" data-s="150" data-w="1"></span></div>
+   <div class="in">
+    <label class="u"><span>OFFICIAL EMAIL</span><input class="f" id="si-email" type="email" autocomplete="username" required></label>
+    <label class="u"><span>PASSWORD</span><input class="f" id="si-pw" type="password" autocomplete="current-password" required></label>
+    <label class="u"><span>VERIFICATION CODE</span><input class="f" id="si-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Google Authenticator" required></label>
+    <div class="xact"><button class="btn p" type="submit" id="si-go">Sign in</button></div>
+    <p class="aerr" id="si-err" hidden></p>
+   </div>
+  </form>
+  <p class="xnote">Every sign-in is recorded in the audit log.<br><a href="#account">Check application status</a></p>
+ </div></div>
+</section>
+
+<section class="xview" id="account" hidden>
+ <div class="bgcube" aria-hidden="true"><span class="cube" data-s="300" data-w="1"></span></div>
+ <div class="wrap"><div class="xbox wide">
+  <div class="kick">APPLICATION STATUS</div>
+  <h1 id="ac-title">Your application</h1>
+  <div class="lgcard"><div class="bc" aria-hidden="true" style="opacity:.28"><span class="cube" data-s="150" data-w="1"></span></div><div class="in" id="ac-body"></div></div>
+ </div></div>
+</section>
+
+<section class="xview" id="workspace" hidden>
+ <div class="wrap"><div class="xbox wide">
+  <div class="kick">EXAMINATION WORKSPACE</div>
+  <h1 id="ws-name">Signed in</h1>
+  <div class="card"><p id="ws-who" style="color:var(--muted);margin:0 0 14px"></p><button class="btn" type="button" id="ws-out">Sign out</button></div>
  </div></div>
 </section>
 
@@ -336,7 +395,7 @@ section.apply{padding:0;border-top:0}
 <script>
 (function(){
   var ap=document.getElementById('apply');if(!ap)return;
-  var others=[].slice.call(document.body.children).filter(function(e){return e.tagName!=='HEADER'&&e.tagName!=='FOOTER'&&e.tagName!=='SCRIPT'&&e!==ap});
+  var others=[].slice.call(document.body.children).filter(function(e){return e.tagName!=='HEADER'&&e.tagName!=='FOOTER'&&e.tagName!=='SCRIPT'&&e!==ap&&!e.classList.contains('xview')});
   var steps=[].slice.call(ap.querySelectorAll('.astep')),jur='us';
   function show(n){steps.forEach(function(s){s.hidden=+s.getAttribute('data-step')!==n});window.scrollTo(0,0);}
   function route(){var h=location.hash,done=h.indexOf('#apply-done')===0,on=h==='#apply'||done;ap.hidden=!on;others.forEach(function(e){e.hidden=on});if(on){show(done?5:1);}}
@@ -401,10 +460,155 @@ section.apply{padding:0;border-top:0}
     var names=['doc_id','doc_licence','doc_auth'];[].forEach.call(s1.querySelectorAll('.f-doc'),function(f,i){if(f.files[0])fd.append(names[i],f.files[0],f.files[0].name)});
     sending=true;btn.textContent='Submitting…';err(s4,'');
     fetch(API,{method:'POST',body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
-    .then(function(j){if(j.diditUrl){location.href=j.diditUrl}else{location.hash='#apply-done'}})
+    .then(function(j){try{if(j.statusToken)localStorage.setItem('dfip_status',j.statusToken)}catch(e){}if(j.diditUrl){location.href=j.diditUrl}else{location.hash='#apply-done'}})
     .catch(function(e){err(s4,(e&&e.message?e.message+'. ':'')+'Your application couldn’t be sent. Check your connection and try again.')})
     .then(function(){sending=false;btn.textContent='Submit for verification'});});
   setRing();
+})();
+</script>
+
+<script>
+/* Small QR encoder (byte mode, error correction M, versions 1-10). Based on the public QR algorithm (ISO/IEC 18004). */
+function lgQR(text){
+  var data=[],i,j;var u=unescape(encodeURIComponent(text));for(i=0;i<u.length;i++)data.push(u.charCodeAt(i));
+  var ECC=[0,10,16,26,18,24,16,18,22,22,26],BLK=[0,1,1,1,2,2,4,4,4,5,5],ALN=[[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  function raw(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+  var ver=0;for(var v=1;v<=10;v++){var cap=Math.floor(raw(v)/8)-ECC[v]*BLK[v];if(4+(v<10?8:16)+data.length*8<=cap*8){ver=v;break;}}
+  if(!ver)throw new Error('QR text too long');
+  var cc=ver<10?8:16,bits=[];function put(x,n){for(var k=n-1;k>=0;k--)bits.push((x>>>k)&1);}
+  put(4,4);put(data.length,cc);data.forEach(function(b){put(b,8)});
+  var dcw=Math.floor(raw(ver)/8)-ECC[ver]*BLK[ver];put(0,Math.min(4,dcw*8-bits.length));while(bits.length%8)bits.push(0);
+  for(var pad=0xEC;bits.length<dcw*8;pad^=0xEC^0x11)put(pad,8);
+  var cw=[];for(i=0;i<bits.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b);}
+  // Reed-Solomon
+  var EXP=[],LOG=[],x=1;for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D;}
+  function mul(a,b){return a&&b?EXP[(LOG[a]+LOG[b])%255]:0;}
+  function gen(d){var g=[1];for(var k=0;k<d;k++){var ng=[];for(var m=0;m<=g.length;m++)ng[m]=(m<g.length?g[m]:0)^(m>0?mul(g[m-1],EXP[k]):0);g=ng;}return g;}
+  function rs(msg,d){var g=gen(d),r=msg.concat(new Array(d).fill(0));for(var k=0;k<msg.length;k++){var c=r[k];if(c)for(var m=0;m<g.length;m++)r[k+m]^=mul(g[m],c);}return r.slice(msg.length);}
+  var nb=BLK[ver],e=ECC[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),blocks=[],eccs=[],p=0;
+  for(i=0;i<nb;i++){var dl=sl-e+(i<ns?0:1);var d=cw.slice(p,p+dl);p+=dl;blocks.push(d);eccs.push(rs(d,e));}
+  var fin=[];for(i=0;i<sl-e+1;i++)for(j=0;j<nb;j++)if(i<blocks[j].length)fin.push(blocks[j][i]);
+  for(i=0;i<e;i++)for(j=0;j<nb;j++)fin.push(eccs[j][i]);
+  var N=17+4*ver,M=[],F=[];for(i=0;i<N;i++){M.push(new Array(N).fill(0));F.push(new Array(N).fill(false));}
+  function set(r,c,v){M[r][c]=v?1:0;F[r][c]=true;}
+  function finder(r,c){for(var a=-1;a<=7;a++)for(var b=-1;b<=7;b++){var rr=r+a,ccc=c+b;if(rr<0||ccc<0||rr>=N||ccc>=N)continue;var on=(a>=0&&a<=6&&(b===0||b===6))||(b>=0&&b<=6&&(a===0||a===6))||(a>=2&&a<=4&&b>=2&&b<=4);set(rr,ccc,on);}}
+  finder(0,0);finder(0,N-7);finder(N-7,0);
+  for(i=8;i<N-8;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  var al=ALN[ver];al.forEach(function(r){al.forEach(function(c){if((r===6&&c===6)||(r===6&&c===N-7)||(r===N-7&&c===6))return;for(var a=-2;a<=2;a++)for(var b=-2;b<=2;b++)set(r+a,c+b,Math.max(Math.abs(a),Math.abs(b))!==1);});});
+  function fmt(mask){var dat=(0<<3)|mask,rem=dat;for(var k=0;k<10;k++)rem=(rem<<1)^((rem>>>9)*0x537);var f=((dat<<10)|rem)^0x5412;
+    for(k=0;k<=5;k++)set(k,8,(f>>>k)&1);set(7,8,(f>>>6)&1);set(8,8,(f>>>7)&1);set(8,7,(f>>>8)&1);for(k=9;k<15;k++)set(8,14-k,(f>>>k)&1);
+    for(k=0;k<8;k++)set(8,N-1-k,(f>>>k)&1);for(k=8;k<15;k++)set(N-15+k,8,(f>>>k)&1);set(N-8,8,1);}
+  fmt(0);
+  if(ver>=7){var rem=ver;for(var k=0;k<12;k++)rem=(rem<<1)^((rem>>>11)*0x1F25);var vb=(ver<<12)|rem;for(k=0;k<18;k++){var bit=(vb>>>k)&1,a=N-11+k%3,b2=Math.floor(k/3);set(a,b2,bit);set(b2,a,bit);}}
+  var idx=0,tot=fin.length*8;
+  for(var right=N-1;right>=1;right-=2){if(right===6)right=5;for(var vert=0;vert<N;vert++)for(j=0;j<2;j++){var c2=right-j,up=((right+1)&2)===0,r2=up?N-1-vert:vert;if(!F[r2][c2]&&idx<tot){M[r2][c2]=(fin[idx>>>3]>>>(7-(idx&7)))&1;idx++;}}}
+  var MASKS=[function(r,c){return(r+c)%2===0},function(r){return r%2===0},function(r,c){return c%3===0},function(r,c){return(r+c)%3===0},function(r,c){return(Math.floor(r/2)+Math.floor(c/3))%2===0},function(r,c){return r*c%2+r*c%3===0},function(r,c){return(r*c%2+r*c%3)%2===0},function(r,c){return((r+c)%2+r*c%3)%2===0}];
+  function apply(m){for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!F[r][c]&&MASKS[m](r,c))M[r][c]^=1;}
+  function penalty(){var s=0,r,c,run,dark=0;for(r=0;r<N;r++){run=1;for(c=1;c<N;c++){if(M[r][c]===M[r][c-1]){run++;if(run===5)s+=3;else if(run>5)s++;}else run=1;}}
+    for(c=0;c<N;c++){run=1;for(r=1;r<N;r++){if(M[r][c]===M[r-1][c]){run++;if(run===5)s+=3;else if(run>5)s++;}else run=1;}}
+    for(r=0;r<N-1;r++)for(c=0;c<N-1;c++){var q=M[r][c];if(q===M[r][c+1]&&q===M[r+1][c]&&q===M[r+1][c+1])s+=3;}
+    for(r=0;r<N;r++)for(c=0;c<N;c++)dark+=M[r][c];s+=Math.floor(Math.abs(dark*20-N*N*10)/(N*N))*10;return s;}
+  var best=0,bs=1e9;for(var m=0;m<8;m++){apply(m);fmt(m);var pn=penalty();if(pn<bs){bs=pn;best=m;}apply(m);}
+  apply(best);fmt(best);return M;
+}
+function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(N+2*q)+' '+(N+2*q)+'" width="'+px+'" height="'+px+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="';
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(M[r][c])s+='M'+(c+q)+' '+(r+q)+'h1v1h-1z';return s+'" fill="#000"/></svg>';}
+
+
+(function(){
+  var API='https://api.libertyguardapp.com/api/inv/',views=['signin','account','workspace'];
+  var mainEls=[].slice.call(document.body.children).filter(function(e){return e.tagName!=='HEADER'&&e.tagName!=='FOOTER'&&e.tagName!=='SCRIPT'&&!e.classList.contains('xview')});
+  function $(id){return document.getElementById(id)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function post(p,b){return fetch(API+p,{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j})})}
+  function getJ(p){return fetch(API+p,{credentials:'include'}).then(function(r){return r.ok?r.json():null})}
+  var b2u=function(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  var u2b=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
+  function createPasskey(o){o=JSON.parse(JSON.stringify(o));o.challenge=u2b(o.challenge);o.user.id=u2b(o.user.id);(o.excludeCredentials||[]).forEach(function(c){c.id=u2b(c.id)});
+    return navigator.credentials.create({publicKey:o}).then(function(c){return{id:c.id,clientDataJSON:b2u(c.response.clientDataJSON),attestationObject:b2u(c.response.attestationObject)}})}
+  function usePasskey(o){o=JSON.parse(JSON.stringify(o));o.challenge=u2b(o.challenge);(o.allowCredentials||[]).forEach(function(c){c.id=u2b(c.id)});
+    return navigator.credentials.get({publicKey:o}).then(function(c){return{id:c.id,clientDataJSON:b2u(c.response.clientDataJSON),authenticatorData:b2u(c.response.authenticatorData),signature:b2u(c.response.signature)}})}
+  function devLabel(){var u=navigator.userAgent;return /iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android device':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows PC':'Device'}
+  function err(el,m){el.textContent=m||'';el.hidden=!m}
+
+  // ---------- routing ----------
+  function route(){
+    var h=location.hash.slice(1),name=h.split('=')[0],on=views.indexOf(name)>=0;
+    views.forEach(function(v){$(v).hidden=v!==name});
+    if(on){mainEls.forEach(function(e){e.hidden=true});window.scrollTo(0,0)}
+    if(name==='account')account(h.indexOf('=')>0?h.slice(h.indexOf('=')+1):null);
+    if(name==='workspace')workspace();
+    if(location.hash.indexOf('#apply-done')===0){var t=null;try{t=localStorage.getItem('dfip_status')}catch(e){}if(t){var l=location.origin+'/#account='+t;$('ap-link-t').textContent=l;$('ap-link').hidden=false}}
+  }
+  window.addEventListener('hashchange',route);
+  $('ap-link-c').addEventListener('click',function(){var b=this;navigator.clipboard.writeText($('ap-link-t').textContent).then(function(){b.textContent='Copied'})});
+
+  // ---------- sign in ----------
+  var newDev=null;
+  $('si-form').addEventListener('submit',function(e){e.preventDefault();var go=$('si-go'),er=$('si-err');if(go.disabled)return;err(er,'');go.disabled=true;
+    if(newDev){var nd=newDev;newDev=null;go.textContent='Registering…';
+      createPasskey(nd.publicKey).then(function(c){return post('device/register',{regId:nd.regId,credential:c,label:devLabel()})})
+      .then(function(){err(er,'Device registered. It will work once Liberty Guard approves it.')}).catch(function(y){err(er,y.message||'This device could not be registered.')})
+      .then(function(){go.textContent='Sign in';go.disabled=false});return}
+    go.textContent='Checking…';
+    post('login',{email:$('si-email').value,password:$('si-pw').value,code:$('si-code').value}).then(function(j){
+      go.textContent='Confirm on this device…';
+      if(!j.publicKey.allowCredentials.length)throw Object.assign(new Error(''),{newDevice:j.newDevice});
+      return usePasskey(j.publicKey).catch(function(x){if(x&&x.name==='NotAllowedError')throw Object.assign(new Error(''),{newDevice:j.newDevice});throw x})
+        .then(function(cred){return post('login/device',{loginId:j.loginId,credential:cred})});
+    }).then(function(){$('si-pw').value='';$('si-code').value='';go.textContent='Sign in';go.disabled=false;location.hash='#workspace'})
+    .catch(function(x){go.disabled=false;
+      if(x&&x.newDevice){newDev=x.newDevice;go.textContent='Register this device';
+        err(er,'This device is not registered for your account. Register it now; Liberty Guard must approve it before you can sign in from it.');return}
+      go.textContent='Sign in';err(er,x&&x.message?x.message:'Sign-in failed.')});
+  });
+
+  // ---------- application status + account setup ----------
+  function account(tok){
+    var body=$('ac-body');
+    if(!tok){try{tok=localStorage.getItem('dfip_status')}catch(e){}}
+    if(!tok){body.innerHTML='<p class="xmsg">Open the private status link you saved when you applied.</p>';return}
+    try{localStorage.setItem('dfip_status',tok)}catch(e){}
+    body.innerHTML='<p class="xmsg">Checking…</p>';
+    post('status',{token:tok}).then(function(s){
+      var label={approved:['APPROVED','ok'],rejected:['NOT APPROVED','no'],needs_review:['UNDER REVIEW',''],id_pending:['IDENTITY CHECK PENDING',''],submitted:['SUBMITTED','']}[s.status]||['IN PROGRESS',''];
+      $('ac-title').textContent=s.name;
+      var h='<span class="xstat '+label[1]+'">'+label[0]+'</span>';
+      if(s.status==='approved'&&s.accountReady){h+='<p class="xmsg">Your account is set up.</p><div class="xact"><a class="btn p" href="#signin">Sign in</a></div>';body.innerHTML=h;return}
+      if(s.status!=='approved'){h+='<p class="xmsg">'+(s.status==='rejected'?'Your application was not approved.':'Your credentials are being verified. Check this page again later.')+'</p>';body.innerHTML=h;return}
+      h+='<p class="xmsg">Set up your account. You will need the Google Authenticator app on your phone.</p><div class="xact"><button class="btn p" type="button" id="ac-start">Set up account</button></div><p class="aerr" id="ac-err" hidden></p>';
+      body.innerHTML=h;$('ac-start').onclick=function(){setup(tok,s)};
+    }).catch(function(x){body.innerHTML='<p class="aerr">'+esc(x.message)+'</p>'});
+  }
+  function setup(tok,s){
+    var body=$('ac-body');
+    post('setup/start',{token:tok}).then(function(j){
+      body.innerHTML='<p class="sec" style="margin-top:0">1 · GOOGLE AUTHENTICATOR</p><p class="xmsg">In Google Authenticator, tap + and scan this code.</p>'+
+        '<div class="xqr"><div class="q">'+lgQRsvg(j.otpauth,168)+'</div><p class="xkey">Or enter this key:<br><b>'+esc(j.secret.replace(/(.{4})/g,'$1 ').trim())+'</b></p></div>'+
+        '<p class="sec">2 · PASSWORD</p><label class="u"><span>OFFICIAL EMAIL</span><input class="f" type="email" value="'+esc(s.email)+'" autocomplete="username" readonly></label>'+
+        '<label class="u"><span>NEW PASSWORD</span><input class="f" id="ac-pw" type="password" autocomplete="new-password" placeholder="12 or more characters"></label>'+
+        '<label class="u"><span>VERIFICATION CODE</span><input class="f" id="ac-code" inputmode="numeric" maxlength="6" placeholder="Code from Google Authenticator"></label>'+
+        '<p class="sec">3 · THIS DEVICE</p><p class="xmsg">You will be asked to confirm with Face ID, fingerprint or your device PIN. Only registered devices can open the portal.</p>'+
+        '<div class="xact"><button class="btn p" type="button" id="ac-fin">Finish setup</button></div><p class="aerr" id="ac-err" hidden></p>';
+      $('ac-fin').onclick=function(){var b=this,er=$('ac-err');if(b.disabled)return;b.disabled=true;err(er,'');
+        post('setup/finish',{setupId:j.setupId,password:$('ac-pw').value,code:$('ac-code').value})
+        .then(function(r){return createPasskey(r.publicKey).then(function(c){return post('device/register',{regId:r.regId,credential:c,label:devLabel()})})})
+        .then(function(){body.innerHTML='<span class="xstat ok">ACCOUNT READY</span><p class="xmsg">Your account and this device are set up.</p><div class="xact"><a class="btn p" href="#signin">Sign in</a></div>'})
+        .catch(function(x){err(er,x.message||'Setup could not be finished.');b.disabled=false})};
+    }).catch(function(x){err($('ac-err'),x.message)});
+  }
+
+  // ---------- workspace (signed in) ----------
+  var idle=null;
+  function workspace(){
+    getJ('me').then(function(m){
+      if(!m){location.hash='#signin';return}
+      $('ws-name').textContent=m.name;$('ws-who').textContent=m.agency+' · #'+m.badge+' · signed in';
+      clearInterval(idle);idle=setInterval(function(){getJ('me').then(function(x){if(!x){clearInterval(idle);location.hash='#signin'}})},60000);
+    });
+  }
+  $('ws-out').addEventListener('click',function(){post('logout').then(function(){clearInterval(idle);location.hash='#signin'})});
+  route();
 })();
 </script>
 </body>

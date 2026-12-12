@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { makeClient } = require('./s3');
+const makeInvestigators = require('./inv');
 
 // ---------- config ----------
 function loadEnv(file) {
@@ -308,7 +309,8 @@ async function submit(req, res) {
   if (didit) { record.didit = { sessionId: didit.sessionId, status: 'Not Started', updatedAt: new Date().toISOString() }; record.status = 'id_pending'; }
   await putJSON(`applications/${appId}/record.json`, record);
   await audit(appId, 'applicant', 'submitted', `${docs.length} documents, signature, plan ${f.plan}`, req);
-  send(res, 201, { id: appId, diditUrl: didit ? didit.url : null }, cors(req));
+  const statusToken = await inv.newStatusToken(appId);
+  send(res, 201, { id: appId, diditUrl: didit ? didit.url : null, statusToken }, cors(req));
 }
 
 async function diditWebhook(req, res) {
@@ -370,6 +372,10 @@ async function admin(req, res, parts) {
     if (rec.decision && rec.decision.by === 'automatic') { rec.decision = null; await putJSON(k, rec); }
     await audit(id, 'admin', 'automatic_check_rerun', '', req); await autoVerify(id, null); return send(res, 200, { ok: true });
   }
+  if (req.method === 'POST' && parts[2] === 'setup-link') {
+    if (rec.status !== 'approved') return send(res, 400, { error: 'Only approved applicants can get a setup link' });
+    return send(res, 200, { url: await inv.adminSetupLink(id, req) });
+  }
   if (req.method === 'POST' && parts[2] === 'grants') {
     const b = JSON.parse((await readBody(req, 20000)).toString() || '{}');
     const role = b.role === 'member_attorney' ? 'member_attorney' : b.role === 'company_attorney' ? 'company_attorney' : '';
@@ -397,6 +403,15 @@ async function grant(req, res, parts) {
   send(res, 404, { error: 'not found' });
 }
 
+const inv = makeInvestigators({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, audit, clientIp, limited, PORTAL });
+
+async function adminInvestigators(req, res) {
+  if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
+  if (req.method === 'GET') return send(res, 200, await inv.listAccounts());
+  if (req.method === 'POST') { let b; try { b = JSON.parse((await readBody(req, 20000)).toString() || '{}'); } catch (e) { b = {}; } const r = await inv.adminAction(req, b); return send(res, r.status, r.body); }
+  send(res, 404, { error: 'not found' });
+}
+
 function cors(req) {
   return req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, vary: 'Origin' } : {};
 }
@@ -415,6 +430,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
     if (req.method === 'POST' && url.pathname === '/api/applications') return await submit(req, res);
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
+    if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
     if (parts[0] === 'api' && parts[1] === 'grant') return await grant(req, res, ['x'].concat(parts.slice(2)));
     if (req.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/review')) {
