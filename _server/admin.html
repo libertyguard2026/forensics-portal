@@ -25,6 +25,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;b
 <div id="app" hidden>
  <div class="card"><table><thead><tr><th>SUBMITTED</th><th>NAME</th><th>AGENCY</th><th>COUNTRY</th><th>ID CHECK</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
  <div id="detail" class="card" hidden></div>
+ <div class="card"><p class="k">CASE REQUESTS (LEGAL AUTHORIZATION)</p><table><thead><tr><th>SUBMITTED</th><th>CASE</th><th>INVESTIGATOR</th><th>LEGAL BASIS</th><th>STATUS</th></tr></thead><tbody id="cases"></tbody></table><div id="case" hidden style="margin-top:14px"></div></div>
  <div class="card"><p class="k">INVESTIGATOR ACCOUNTS AND DEVICES</p><table><thead><tr><th>NAME</th><th>AGENCY</th><th>STATUS</th><th>DEVICES</th><th></th></tr></thead><tbody id="inv"></tbody></table></div>
 </div>
 <script>
@@ -59,6 +60,22 @@ function invs(){api('/api/admin/investigators').then(function(r){return r.ok?r.j
   [].forEach.call(document.querySelectorAll('#inv button'),function(b){b.onclick=function(){var act=b.getAttribute('data-a');if((act==='remove_device'||act==='suspend')&&!confirm(act==='suspend'?'Suspend this investigator and end their session now?':'Remove this device from the account?'))return;
    api('/api/admin/investigators',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:b.getAttribute('data-e'),device:b.getAttribute('data-d'),action:act})}).then(invs)}});
  })}
-var _start=start;start=function(){_start();invs()};
+function cases(){api('/api/admin/cases').then(function(r){return r.ok?r.json():[]}).then(function(list){
+  document.getElementById('cases').innerHTML=list.map(function(c){return '<tr class="row" data-c="'+esc(c.id)+'"><td>'+esc(c.createdAt.slice(0,16).replace('T',' '))+'</td><td>'+esc(c.caseNumber)+'</td><td>'+esc(c.investigator)+'<br><span style="color:#6f6b88">'+esc(c.agency)+'</span></td><td>'+esc(c.legalBasis)+'</td><td><span class="st '+esc(c.status)+'">'+esc(c.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6f6b88">No case requests yet.</td></tr>';
+  [].forEach.call(document.querySelectorAll('#cases tr.row'),function(t){t.onclick=function(){caseDetail(t.getAttribute('data-c'))}});})}
+function caseDetail(id){api('/api/admin/cases/'+id).then(function(r){return r.json()}).then(function(d){var c=d.case,v=c.review||{},el=document.getElementById('case');el.hidden=false;
+  el.innerHTML='<p class="k">CASE REQUEST '+esc(c.id)+' · '+esc(c.status.toUpperCase())+'</p><div class="g">'+
+   [['Investigator',c.investigator.name+' · '+c.investigator.agency+' · #'+c.investigator.badge],['Case number',c.caseNumber],['Legal basis',c.legalBasis],['Issuing authority',c.issuingAuthority],['Authorization reference',c.authorizationRef],['Issued / expires',c.issuedOn+' / '+(c.expiresOn||'not stated')],
+    ['Requested evidence',c.evidence.mode==='bystander'?c.evidence.refs.join(', '):'Private recordings of '+c.evidence.memberEmail+', '+c.evidence.from+' to '+c.evidence.to],['Categories',c.scope.join(', ')],['Purpose',c.purpose],['Member must not be told (claimed)',c.nondisclosureClaimed?'Yes':'No'],
+    ['AI review',(v.recommendation||'—')+' · '+(v.summary||'')],['Order forbids telling the member (AI)',v.nondisclosureOrdered?'Yes':'No'],['Reasons for review',(c.reasons||[]).join(' ')||'—'],['Access',c.access?(c.access.refs.length+' recordings until '+c.access.expiresAt.slice(0,10)):'—'],['Member notice',c.memberNotice||'—']]
+   .map(function(x){return '<div><span>'+esc(x[0].toUpperCase())+'</span>'+esc(x[1])+'</div>'}).join('')+'</div>'+
+   '<p style="margin-top:12px"><button id="cdoc">Open legal document</button></p><div id="cview"></div>'+
+   '<p class="k" style="margin-top:14px">DECISION</p><textarea id="cnote" rows="2" placeholder="Note (reason for decision)"></textarea><label style="display:block;font-size:13px;margin:0 0 10px"><input type="checkbox" id="cquiet" style="width:auto;margin-right:8px">Do not notify the member (only if the court order forbids it)</label>'+
+   '<button class="p" id="capp">Approve</button> <button class="no" id="crej">Reject</button> <button class="no" id="crev">Revoke access</button>';
+  document.getElementById('cdoc').onclick=function(){api('/api/admin/cases/'+id+'/document').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){document.getElementById('cview').innerHTML='<iframe src="'+URL.createObjectURL(b)+'"></iframe>'}).catch(function(){alert('Could not open the document.')})};
+  function dec(v){api('/api/admin/cases/'+id+'/decision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({decision:v,note:document.getElementById('cnote').value,notify:document.getElementById('cquiet').checked?'no':'yes'})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);caseDetail(id);cases()})}
+  document.getElementById('capp').onclick=function(){dec('approved')};document.getElementById('crej').onclick=function(){dec('rejected')};document.getElementById('crev').onclick=function(){if(confirm('Revoke this investigator\'s access for this case now?'))dec('revoked')};
+ })}
+var _start=start;start=function(){_start();invs();cases()};
 if(KEY)start();
 </script></div></body></html>

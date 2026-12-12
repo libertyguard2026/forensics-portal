@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { makeClient } = require('./s3');
 const makeInvestigators = require('./inv');
+const makeCases = require('./cases');
 
 // ---------- config ----------
 function loadEnv(file) {
@@ -405,6 +406,8 @@ async function grant(req, res, parts) {
 
 const inv = makeInvestigators({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, audit, clientIp, limited, PORTAL });
 
+const cases = makeCases({ E, putJSON, getJSON, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, audit, inv, PORTAL });
+
 async function adminInvestigators(req, res) {
   if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
   if (req.method === 'GET') return send(res, 200, await inv.listAccounts());
@@ -430,7 +433,13 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
     if (req.method === 'POST' && url.pathname === '/api/applications') return await submit(req, res);
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
+    if (parts[0] === 'api' && parts[1] === 'inv' && (parts[2] === 'cases' || parts[2] === 'index') && req.method !== 'OPTIONS') {
+      if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
+      if (limited('cases:' + clientIp(req), 200, 900e3)) return send(res, 429, { error: 'Too many requests' });
+      return await cases.route(req, res, parts.slice(2));
+    }
     if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'cases') { if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' }); return await cases.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
     if (parts[0] === 'api' && parts[1] === 'grant') return await grant(req, res, ['x'].concat(parts.slice(2)));
