@@ -152,7 +152,7 @@ Use "pass" only if every check is true and there are no red flags. If anything c
     const live = r.status === 'approved' && r.access && Date.parse(r.access.expiresAt) > Date.now();
     return { id: r.id, caseNumber: r.caseNumber, legalBasis: r.legalBasis, createdAt: r.createdAt, status: r.status === 'approved' && !live ? 'expired' : r.status,
       evidence: r.evidence.mode === 'bystander' ? { mode: 'bystander', refs: r.evidence.refs } : { mode: 'private', from: r.evidence.from, to: r.evidence.to },
-      access: live ? { refs: r.access.refs, expiresAt: r.access.expiresAt } : null, reasons: r.status === 'rejected' ? (r.reasons || []) : [] };
+      authorizationRef: r.authorizationRef, purpose: r.purpose, access: live ? { refs: r.access.refs, expiresAt: r.access.expiresAt } : null, reasons: r.status === 'rejected' ? (r.reasons || []) : [] };
   }
   async function listMine(email) {
     const keys = (await store.list(BUCKET, 'cases/')).filter((k) => k.endsWith('/record.json')); const outl = [];
@@ -178,7 +178,31 @@ Use "pass" only if every check is true and there are no red flags. If anything c
       await audit('investigator-' + s.appId, who, 'discovery_index_search', q.toString(), req);
       try { return out(req, res, 200, await bridge('/index?' + q.toString())); } catch (e) { return out(req, res, 503, { error: e.message }); }
     }
-    if (req.method === 'GET' && parts[0] === 'cases' && parts[2] === 'evidence' && parts[3]) {
+    // Video for viewing in the workspace only (byte ranges for the player). Never offered as a download.
+    if (req.method === 'GET' && parts[0] === 'cases' && parts[2] === 'evidence' && parts[3] && parts[4] === 'video' && parts.length === 5) {
+      const r = await authorized(s, parts[1], parts[3]);
+      if (!r) { await audit('case-' + parts[1], who, 'evidence_access_refused', clean(parts[3], 40), req); return out(req, res, 403, { error: 'This recording is not covered by an approved, current authorization.' }); }
+      if (!E.DFIP_BRIDGE_KEY) return out(req, res, 503, { error: 'The evidence connection is not set up.' });
+      const u = new URL(req.url, 'http://x'); const part = Math.max(0, Math.min(99, parseInt(u.searchParams.get('part') || '0', 10) || 0));
+      const range = String(req.headers.range || ''); const h = { 'x-dfip-bridge-key': E.DFIP_BRIDGE_KEY }; if (/^bytes=\d*-\d*$/.test(range)) h.range = range;
+      let up; try { up = await fetch(BRIDGE + '/evidence/' + encodeURIComponent(parts[3]) + '/video?part=' + part, { headers: h }); } catch (e) { return out(req, res, 503, { error: 'Evidence connection error' }); }
+      if (!(up.status === 200 || up.status === 206)) return out(req, res, up.status === 416 ? 416 : 404, { error: 'Video not available.' });
+      if (!range || /^bytes=0-/.test(range)) await audit('case-' + r.id, who, 'evidence_video_viewed', parts[3] + ' part ' + (part + 1), req);
+      const hd = Object.assign({ 'content-type': up.headers.get('content-type') || 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'no-store, private', 'content-disposition': 'inline',
+        'x-content-type-options': 'nosniff', 'cross-origin-resource-policy': 'same-site' }, corsC(req));
+      for (const k of ['content-length', 'content-range', 'x-dfip-parts']) { const v = up.headers.get(k); if (v) hd[k] = v; }
+      if (hd['x-dfip-parts'] && corsC(req)['access-control-allow-origin']) hd['access-control-expose-headers'] = 'x-dfip-parts';
+      res.writeHead(up.status, hd);
+      const { Readable } = require('stream'); return Readable.fromWeb(up.body).on('error', () => res.destroy()).pipe(res);
+    }
+    // Integrity check: the app re-hashes the stored files now and compares them with the fingerprints saved at upload.
+    if (req.method === 'GET' && parts[0] === 'cases' && parts[2] === 'evidence' && parts[3] && parts[4] === 'verify' && parts.length === 5) {
+      const r = await authorized(s, parts[1], parts[3]); if (!r) return out(req, res, 403, { error: 'This recording is not covered by an approved, current authorization.' });
+      let v; try { v = await bridge('/evidence/' + encodeURIComponent(parts[3]) + '/verify'); } catch (e) { return out(req, res, 503, { error: e.message }); }
+      await audit('case-' + r.id, who, 'evidence_integrity_checked', parts[3] + ': ' + (v && v.outcome), req);
+      return out(req, res, 200, { outcome: v.outcome, at: v.at, files: (v.files || []).map((f) => ({ filename: f.filename, status: f.status, fingerprint: f.computedFingerprint })) });
+    }
+    if (req.method === 'GET' && parts[0] === 'cases' && parts[2] === 'evidence' && parts[3] && parts.length === 4) {
       const r = await authorized(s, parts[1], parts[3]);
       if (!r) { await audit('case-' + parts[1], who, 'evidence_access_refused', clean(parts[3], 40), req); return out(req, res, 403, { error: 'This recording is not covered by an approved, current authorization.' }); }
       const ev = await bridge('/evidence/' + encodeURIComponent(parts[3])); if (!ev) return out(req, res, 404, { error: 'Recording not found.' });
