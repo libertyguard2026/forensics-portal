@@ -529,6 +529,103 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .rr-fp{font-size:11.5px;color:#8b8899;margin-top:12px;word-break:break-all}
 .rr-rev{font-size:12px;color:#8b8899;margin-top:14px}.rr-rev div{padding:4px 0;border-top:1px solid #121019}
 .rr-foot{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.rr-msg{font-size:12px;color:#8b8899;margin-left:auto}
+/* ---------- Requests ---------- */
+.rq-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.rq-new{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px 10px 14px;background:#b9a8ff;color:#000;font:13px Arial,Helvetica,sans-serif;cursor:pointer}
+.rq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.rq-card{border:1px solid #1f1d2b;border-radius:18px;padding:16px 18px;background:linear-gradient(180deg,#0b0a12,#06060b)}
+.rq-card.go{cursor:pointer}.rq-card.go:hover{border-color:rgba(185,168,255,.45)}
+.rq-ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.rq-ch b{font-weight:400;color:#fff;font-size:15px}
+.rq-cs{font-size:12px;color:#8b8899;margin-top:2px}
+.rq-trk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.rq-trk i{display:block;height:4px;border-radius:2px;background:#1f1d2b}.rq-trk i.ok{background:#4ade80}.rq-trk i.cur{background:#b9a8ff;box-shadow:0 0 8px rgba(185,168,255,.6)}.rq-trk i.no{background:#f0857a}
+.rq-trl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10.5px;color:#6f6b88;margin-top:6px;letter-spacing:.04em}
+.rq-foot{font-size:12px;color:#c9c6d8;margin-top:12px}.rq-foot.g{color:#4ade80}.rq-foot.r{color:#f0857a}
+.rq-wiz{display:grid;grid-template-columns:210px 1fr;border:1px solid #1f1d2b;border-radius:18px;overflow:hidden;background:#05050a}
+.rq-rail{padding:20px 14px;border-right:1px solid #16141f;background:linear-gradient(180deg,#0b0a12,#06060b)}
+.rq-rail .ws-k{margin-bottom:14px}
+.rq-st{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;padding:7px 6px;border-radius:12px;color:#6f6b88;font-size:12.5px;position:relative}
+.rq-st.can{cursor:pointer}
+.rq-st:not(:last-child):not([data-g="6"]):after{content:"";position:absolute;left:18px;top:31px;width:1.5px;height:14px;background:#1f1d2b}
+.rq-st b{width:24px;height:24px;border-radius:50%;border:1.5px solid #2a2840;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:11px;color:#6f6b88;background:#000}
+.rq-st.done b{border-color:#4ade80;color:#4ade80}.rq-st.done{color:#c9c6d8}.rq-st.cur{color:#fff;background:#110f1b}.rq-st.cur b{border-color:#b9a8ff;color:#fff;box-shadow:0 0 12px rgba(185,168,255,.55)}
+.rq-cancel{margin-top:18px;background:none;border:0;color:#6f6b88;font:12px Arial,Helvetica,sans-serif;cursor:pointer;padding:6px}
+.rq-pane{padding:24px 26px 20px;min-height:600px;display:flex;flex-direction:column;min-width:0}
+.rq-pane h3{margin:2px 0 4px;font-size:20px;font-weight:400;color:#fff}.rq-lead{color:#8b8899;font-size:12.5px;margin:0 0 16px}
+.rq-lab{font-size:10px;letter-spacing:.16em;color:#7d79a0;margin:18px 0 8px}
+.rq-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rq-fld{position:relative;display:block;border:1px solid #23203a;border-radius:14px;background:#0a0911;padding:8px 14px;min-height:54px;cursor:text}
+.rq-fld:focus-within{border-color:rgba(185,168,255,.6)}
+.rq-fld>span{display:block;font-size:9.5px;letter-spacing:.14em;color:#7d79a0;margin-bottom:3px;line-height:1.4}
+.rq-fld.ro{cursor:default;background:#08070d}.rq-fld.ro em{font-style:normal;color:#fff;font-size:13.5px}
+.rq input,.rq textarea{-webkit-appearance:none;appearance:none;display:block;width:100%;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;color:#fff;font:13.5px Arial,Helvetica,sans-serif;padding:2px 0;margin:0;color-scheme:dark}
+.rq textarea{resize:vertical;min-height:64px;line-height:1.5}
+.rq input::placeholder,.rq textarea::placeholder{color:#4d4a68}
+.rq-split{display:grid;grid-template-columns:minmax(230px,1fr) 1.25fr;gap:18px}
+@media(max-width:980px){.rq-split{grid-template-columns:1fr}}
+.rq-rlist{border:1px solid #1f1d2b;border-radius:16px;overflow:hidden}
+.rq-ri{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #16141f;cursor:pointer;font-size:12.5px;color:#c9c6d8}.rq-ri:first-child{border-top:0}
+.rq-ri i{width:16px;height:16px;border-radius:50%;border:1.5px solid #3a3850;flex:0 0 auto}.rq-ri.on{background:#110f1b;color:#fff}.rq-ri.on i{border-color:#b9a8ff;box-shadow:inset 0 0 0 3.5px #110f1b;background:#b9a8ff}
+.rq-doc{border:1px solid rgba(185,168,255,.35);border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#100f1a,#0a0911);margin-top:12px}
+.rq-doc .ic{width:42px;height:50px;border-radius:8px;border:1px solid #3a3850;display:flex;align-items:flex-end;justify-content:center;font-size:9px;letter-spacing:.1em;color:#b9a8ff;padding-bottom:6px;background:#06060b;flex:0 0 auto}
+.rq-doc .s{font-size:11.5px;color:#8b8899}.rq-doc .fnm{color:#fff;word-break:break-all}.rq-doc>div:nth-child(2){flex:1}.rq-doc label{margin-left:auto;color:#8b8899;font-size:12px;cursor:pointer;white-space:nowrap}
+.rq-up{display:flex;align-items:center;gap:14px;margin-top:12px;border:1px dashed #3a3850;border-radius:16px;padding:16px;cursor:pointer;color:#c9c6d8;font-size:12.5px}
+.rq-up small{display:block;color:#8b8899;font-size:11.5px}
+.rq-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rq-tg{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid #1f1d2b;border-radius:14px;cursor:pointer;font-size:12.5px;color:#c9c6d8}
+.rq-sw{width:38px;height:22px;border-radius:999px;background:#1f1d2b;position:relative;flex:0 0 auto;transition:background .2s}.rq-sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#6f6b88;transition:all .2s}
+.on>.rq-sw,.rq-sw.on{background:rgba(185,168,255,.45)}.on>.rq-sw:after,.rq-sw.on:after{left:19px;background:#fff}
+.rq-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rq-mc{border:1px solid #23203a;border-radius:16px;padding:14px;cursor:pointer;background:#0a0911}.rq-mc b{font-weight:400;color:#fff;display:block}.rq-mc span{font-size:11.5px;color:#8b8899}
+.rq-mc.on{border-color:rgba(185,168,255,.6);background:#110f1b;box-shadow:0 0 18px rgba(185,168,255,.12)}
+.rq-tokens{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #23203a;border-radius:14px;padding:10px;background:#0a0911;align-items:center}
+.rq-tok{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 8px 5px 12px;background:#17142a;border:1px solid rgba(185,168,255,.35);font-size:12px;color:#fff}
+.rq-tok button{background:none;border:0;color:#8b8899;cursor:pointer;font-size:12px;padding:0 2px}
+.rq-tokin{flex:1;min-width:170px;display:flex;align-items:center;gap:8px}
+.rq-tokin input{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.rq-add{border:1px dashed #3a3850;background:transparent;border-radius:999px;color:#8b8899;padding:5px 12px;font:12px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
+.rq-note{font-size:11.5px;color:#8b8899;margin:8px 0 0}
+.rq-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rq-grp{border:1px solid #1f1d2b;border-radius:16px;padding:12px 14px;background:#08070d}
+.rq-gh{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:#7d79a0;margin-bottom:6px}.rq-gh button{background:none;border:0;letter-spacing:.04em;color:#b9a8ff;cursor:pointer;font:11px Arial,Helvetica,sans-serif;padding:0}
+.rq-it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12.5px;color:#c9c6d8;cursor:pointer}.rq-it.on{color:#fff}
+.rq-slider{display:flex;align-items:center;gap:14px;margin-top:4px}.rq .rq-slider input{flex:1;-webkit-appearance:auto;appearance:auto;accent-color:#b9a8ff;padding:0}.rq-slider b{font-weight:400;color:#fff;min-width:70px;text-align:right}
+.rq-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.rq-tile{border:1px solid #23203a;border-radius:16px;padding:14px;background:#0a0911;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:112px;transition:border-color .2s,background .2s}
+.rq-tile .tt{display:flex;justify-content:space-between;align-items:flex-start}.rq-tile svg{opacity:.7}
+.rq-tile p{margin:0;font-size:12.5px;color:#c9c6d8}.rq-tile small{font-size:10.5px;color:#8b8899}
+.rq-tile.on{border-color:rgba(185,168,255,.55);background:linear-gradient(180deg,#14112a,#0b0a14);box-shadow:0 0 16px rgba(185,168,255,.12)}.rq-tile.on p{color:#fff}.rq-tile.on svg{opacity:1}
+.rq-cnt{color:#b9a8ff}
+.rq-hdr{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.rq-ring{position:relative;width:64px;height:64px;flex:0 0 auto}.rq-ring svg{transform:rotate(-90deg)}.rq-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:13px;color:#fff}
+.rq-hdr p{margin:0;color:#8b8899;font-size:12.5px}
+.rq-all{margin-left:auto;background:none;border:0;font:12px Arial,Helvetica,sans-serif;color:#b9a8ff;cursor:pointer;white-space:nowrap}
+.rq-dl{display:flex;flex-direction:column;gap:8px}
+.rq-dr{display:grid;grid-template-columns:28px 1fr 40px;gap:12px;align-items:center;padding:12px 14px;border:1px solid #1f1d2b;border-radius:14px;background:#08070d;cursor:pointer;font-size:12.5px;color:#c9c6d8;transition:border-color .2s,background .2s}
+.rq-dr .dn{font-size:11px;color:#6f6b88;letter-spacing:.06em}
+.rq-dr.on{border-color:rgba(185,168,255,.45);background:linear-gradient(180deg,#13112a,#0b0a14);color:#fff}.rq-dr.on .dn{color:#b9a8ff}
+.rq-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rq-sc{border:1px solid #1f1d2b;border-radius:16px;padding:12px 14px;background:#08070d;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rq-sc .h{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:#7d79a0}.rq-sc .h button{background:none;border:0;letter-spacing:.02em;color:#b9a8ff;cursor:pointer;font:11.5px Arial,Helvetica,sans-serif;padding:0}
+.rq-sc .v{color:#fff;font-size:13px;word-break:break-word}.rq-sc .s{color:#8b8899;font-size:11.5px;word-break:break-word}
+.rq-ok{color:#4ade80}.rq-warn{color:#b9a8ff}
+.rq-sign{margin-top:16px;border:1px solid #23203a;border-radius:18px;padding:16px 18px;background:linear-gradient(180deg,#0d0c18,#08070d)}
+.rq-sign>span{font-size:10px;letter-spacing:.16em;color:#7d79a0}
+.rq .rq-sign input{margin:8px 0 6px;border-bottom:1px solid #3a3850!important;font:italic 26px Georgia,serif;padding:4px 0 8px}
+.rq .rq-sign input::placeholder{color:#3d3a58}
+.rq-srow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#8b8899}
+.rq-nav{margin-top:auto;padding-top:22px}.rq-navr{display:flex;align-items:center;gap:14px}
+.rq-ar{width:46px;height:46px;border-radius:50%;border:1px solid #2a2640;background:#0f0e16;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s;flex:0 0 auto;padding:0}
+.rq-ar.p{border-color:#b9a8ff;background:#b9a8ff}.rq-ar:active{transform:scale(.95)}.rq-ar.hide{visibility:hidden}.rq-ar.off{opacity:.35}
+.rq-ar.sub{width:auto;padding:0 18px 0 14px;gap:8px;border-radius:999px;color:#000;font:13px Arial,Helvetica,sans-serif}
+.rq-dots{flex:1;display:flex;justify-content:center;gap:8px;align-items:center}
+.rq-dots button{width:7px;height:7px;border-radius:50%;background:#2a2840;transition:all .3s;border:0;padding:0;cursor:pointer}.rq-dots button.done{background:#4ade80}.rq-dots button.cur{width:26px;border-radius:4px;background:#b9a8ff;box-shadow:0 0 10px rgba(185,168,255,.6)}
+.rq-navl{display:flex;justify-content:space-between;font-size:11px;color:#6f6b88;margin-top:8px;letter-spacing:.06em}
+.rq-hint{font-size:11.5px;color:#b9a8ff;text-align:center;min-height:18px;margin-top:6px}
+.rq-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px 10px}
+.rq-big{width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 28% 22%,rgba(255,255,255,.35),rgba(74,222,128,.25) 45%,rgba(20,60,40,.6));box-shadow:0 0 30px rgba(74,222,128,.35)}
+.rq-done p{margin:0;color:#8b8899;max-width:480px}
+.rq-pills{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}.rq-pills span{border:1px solid #1f1d2b;border-radius:999px;padding:6px 12px;font-size:11.5px;color:#8b8899}.rq-pills span.on{border-color:rgba(185,168,255,.5);color:#b9a8ff}.rq-pills span.ok{border-color:rgba(74,222,128,.5);color:#4ade80}
 </style>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
 <div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button></div>
@@ -793,8 +890,138 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   $('ws-out').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');location.hash='#signin'})});
   [].forEach.call($('ws-nav').children,function(b){b.addEventListener('click',function(){wsTab(b.getAttribute('data-t'))})});
   function wsTab(t){WS.tab=t;stopPanel();stopPlayer();[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
-    if(t==='cases')return caseList();
+    clearTimeout(RQT);if(t==='cases')return caseList();
+    if(t==='requests')return requestsView();
     $('ws-main').innerHTML='<p class="ws-msg">This section is being built.</p>'}
+  // ---------- Requests: case request list and the seven-page form ----------
+  var RQ=null,RQT=null;
+  var RQS=['Investigator','Investigation','Legal basis','Evidence scope','Forensic tools','Declaration','Sign and submit'];
+  var RQB=['Judicial warrant','Court order','Statutory investigative authority','Subpoena or production order','Valid individual authorization or consent','Legally permitted emergency disclosure','Other legally recognized authorization'];
+  var RQG=[['MEDIA',['Original video recording','Original audio recording']],['DATA',['Recording metadata','Incident timestamps','Geographical information','Cryptographic integrity fingerprints','Chain-of-custody documentation']],['ANALYSIS',['Existing analytical reports','Existing transcripts','Other specifically identified evidence']]];
+  var RQI={play:'<path d="M7 5v14l11-7z"/>',tl:'<path d="M3 12h18M7 8v8M12 6v12M17 9v6"/>',spk:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 6c2 1 2 5 0 6M19 3c4 2 4 9 0 11"/>',vp:'<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>',enh:'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>',tr:'<path d="M4 6h16M4 11h12M4 16h9"/>',ev:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',md:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>',rp:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',ig:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+  var RQT10=[['Interactive forensic video player','play','Playback'],['Interactive audio timeline','tl','Playback'],['Speaker diarization','spk','Audio'],['Voiceprint analysis, where legally permitted','vp','Audio · needs legal permission'],['Audio enhancement','enh','Audio'],['Automated transcription','tr','Audio'],['Event detection','ev','Analysis'],['Metadata analysis','md','Analysis'],['Forensic report generation','rp','Analysis'],['Evidence integrity verification tools','ig','Analysis']];
+  var RQD=['I declare that the requested evidence is sought for a legitimate and lawful investigative purpose.','I acknowledge that my professional credentials do not independently authorize unrestricted access to evidence.','I declare that the information supplied in support of this request is accurate to the best of my knowledge.','I understand that Liberty Guard may independently verify my credentials, supporting authorization and requested scope.','I agree not to utilize the requested information for unauthorized purposes or knowingly disclose it to unauthorized recipients.','I acknowledge that automated forensic analysis may contain inaccuracies and shall not be treated as conclusive proof of identity, criminal responsibility or guilt.','I agree to preserve the integrity of original evidence and maintain appropriate chain-of-custody documentation for evidence lawfully exported into my possession.','I acknowledge that payment for forensic technology does not expand my legal authority.','I understand that materially false declarations or unauthorized conduct may result in access restrictions and other lawful consequences.'];
+  function rqSvg(p,c,w){return '<svg width="'+(w||20)+'" height="'+(w||20)+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#b9a8ff')+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+  function rqNew(){return {step:0,f:{caseNumber:'',classification:'',area:'',purpose:'',relevance:'',legalBasis:1,issuingAuthority:'',authorizationRef:'',issuedOn:'',expiresOn:'',nd:false,mode:'bystander',refs:[],memberEmail:'',from:'',to:'',otherEvidence:'',days:30,sig:''},file:null,scope:{},tools:{},decl:{},sent:null,busy:false}}
+  function rqNorm(x){return String(x||'').toLowerCase().replace(/\s+/g,' ').trim()}
+  function rqToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function rqSize(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function rqJur(j){j=String(j||'').toLowerCase();return j==='us'?'United States':j==='uk'?'United Kingdom':String(j||'').toUpperCase()}
+  function rqN(o){return Object.keys(o).filter(function(k){return o[k]}).length}
+  function rqDate(s){if(!s)return '';var d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+
+  function requestsView(){clearTimeout(RQT);var m=$('ws-main');if(RQ&&!RQ.sent)return rqWizard();m.innerHTML='<p class="ws-msg">Loading…</p>';
+    getJ('cases').then(function(j){if(WS.tab!=='requests')return;
+      if(!j){m.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
+      var cs=j.cases||[];
+      m.innerHTML='<div class="rq-top"><p class="ws-k">YOUR CASE REQUESTS</p><button type="button" class="rq-new" id="rq-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',16)+'New case request</button></div>'+
+        (cs.length?'<div class="rq-cards">'+cs.map(function(c,i){return rqCard(c,i)}).join('')+'</div>':'<p class="ws-msg">No case requests yet.</p>');
+      $('rq-new').onclick=function(){RQ=rqNew();rqWizard()};
+      [].forEach.call(m.querySelectorAll('.rq-card.go'),function(r){r.onclick=function(){openCase(cs[+r.getAttribute('data-i')])}});
+      if(cs.some(function(c){return c.status==='reviewing'}))RQT=setTimeout(function(){if(WS.tab==='requests'&&(!RQ||RQ.sent))requestsView()},15000);
+    });
+  }
+  function rqCard(c,i){var st=c.status,a=['ok','cur',''],lab=['Submitted','AFIA review','Decision'],foot='',fc='';
+    if(st==='needs_review'){a=['ok','cur',''];lab[1]='With a reviewer';foot='AFIA could not confirm everything. A Liberty Guard reviewer is checking it.'}
+    else if(st==='reviewing'){foot='AFIA is checking your document.'}
+    else if(st==='approved'&&c.access){a=['ok','ok','ok'];foot='Access granted · until '+dateTxt(c.access.expiresAt);fc=' g'}
+    else if(st==='rejected'){a=['ok','ok','no'];foot='Not approved'+((c.reasons||[]).length?': '+c.reasons.join(' '):'.');fc=' r'}
+    else if(st==='expired'||st==='revoked'){a=['ok','ok','ok'];foot='Access ended.'}
+    var ev=c.evidence||{},what=ev.mode==='private'?'A member’s recordings · '+rqDate(ev.from)+' – '+rqDate(ev.to):((ev.refs||[]).length+' recording'+((ev.refs||[]).length===1?'':'s'));
+    var go=st==='approved'&&c.access&&c.access.refs.length;
+    return '<div class="rq-card'+(go?' go':'')+'" data-i="'+i+'"><div class="rq-ch"><div><b>'+esc(c.caseNumber)+'</b><div class="rq-cs">'+esc(c.legalBasis)+(c.authorizationRef?' '+esc(c.authorizationRef):'')+' · '+esc(what)+'</div><div class="rq-cs">Submitted '+esc(dateTxt(c.createdAt))+'</div></div><span class="ws-lab'+(st==='approved'?' a':'')+'">'+(STATUS[st]||'')+'</span></div>'+
+      '<div class="rq-trk">'+a.map(function(x){return '<i class="'+x+'"></i>'}).join('')+'</div><div class="rq-trl">'+lab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
+      (foot?'<div class="rq-foot'+fc+'">'+esc(foot)+'</div>':'')+'</div>'}
+
+  function rqValid(i){var f=RQ.f;
+    if(i===1){if(!f.caseNumber.trim())return 'Enter the official case or investigation number.';if(!f.purpose.trim())return 'Describe the investigative purpose.'}
+    if(i===2){if(!f.issuingAuthority.trim())return 'Enter the issuing authority.';if(!f.authorizationRef.trim())return 'Enter the authorization reference number.';if(!f.issuedOn)return 'Enter the issuance date.';
+      if(f.issuedOn>rqToday())return 'The issuance date cannot be in the future.';if(f.expiresOn&&f.expiresOn<rqToday())return 'This authorization has already expired.';if(!RQ.file)return 'Upload the warrant, court order, subpoena or consent document.'}
+    if(i===3){if(f.mode==='bystander'&&!f.refs.length)return 'Add at least one incident reference (LG-…).';
+      if(f.mode==='private'&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.memberEmail.trim())||!f.from||!f.to||f.from>f.to))return 'Enter the member’s email and a date range.';
+      if(!rqN(RQ.scope))return 'Select at least one evidence category.';if(RQ.scope['Other specifically identified evidence']&&!f.otherEvidence.trim())return 'Describe the other evidence you are requesting.'}
+    if(i===5&&rqN(RQ.decl)<9)return 'Confirm all nine statements to continue.';
+    if(i===6){if(rqN(RQ.decl)<9)return 'Confirm all nine statements on page 6 first.';if(rqNorm(f.sig)!==rqNorm(ME&&ME.name))return 'Type your full legal name exactly as verified.'}
+    return ''}
+  function rqReach(i){for(var k=0;k<i;k++)if(rqValid(k))return false;return true}
+  function rqFld(label,key,ph,type,area){var v=RQ.f[key]||'';return '<label class="rq-fld"><span>'+label+'</span>'+(area?'<textarea data-f="'+key+'" rows="3" placeholder="'+esc(ph||'')+'">'+esc(v)+'</textarea>':'<input data-f="'+key+'" type="'+(type||'text')+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off">')+'</label>'}
+  function rqRo(label,v){return '<div class="rq-fld ro"><span>'+label+'</span><em>'+esc(v||'—')+'</em></div>'}
+  function rqRing(){var c=2*Math.PI*27,n=rqN(RQ.decl),v=n/9;return '<div class="rq-ring"><svg width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="#1f1d2b" stroke-width="5" fill="none"/><circle cx="32" cy="32" r="27" stroke="'+(v===1?'#4ade80':'#b9a8ff')+'" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'"/></svg><b>'+n+'/9</b></div>'}
+  var RQP=[
+    function(){var m=ME||{};return '<h3>Investigator</h3><p class="rq-lead">Section 1 · Investigator identification · Filled in from your verified account.</p><div class="rq-g2">'+rqRo('FULL LEGAL NAME',m.name)+rqRo('PROFESSIONAL TITLE',m.classification)+rqRo('INVESTIGATIVE ORGANIZATION',m.agency)+rqRo('BADGE OR PROFESSIONAL IDENTIFICATION NUMBER',m.badge)+rqRo('APPLICABLE JURISDICTION',rqJur(m.jurisdiction))+'</div>'},
+    function(){return '<h3>Investigation</h3><p class="rq-lead">Section 2 · Investigation information</p><div class="rq-g2">'+rqFld('OFFICIAL CASE OR INVESTIGATION NUMBER','caseNumber','e.g. MPD-2026-0211')+rqFld('INVESTIGATION CLASSIFICATION','classification','e.g. Hit and run')+'</div><div style="height:12px"></div>'+rqFld('RELEVANT GEOGRAPHICAL AREA','area','e.g. Oak Street and 5th Avenue')+'<div style="height:12px"></div>'+rqFld('INVESTIGATIVE PURPOSE','purpose','',null,true)+'<div style="height:12px"></div>'+rqFld('EXPLANATION OF RELEVANCE AND NECESSITY','relevance','',null,true)},
+    function(){var f=RQ.f,fl=RQ.file;return '<h3>Legal basis</h3><p class="rq-lead">Section 3 · Legal basis for access</p><div class="rq-split"><div><p class="rq-lab" style="margin-top:0">TYPE OF AUTHORIZATION</p><div class="rq-rlist" role="radiogroup">'+RQB.map(function(b,i){return '<div class="rq-ri'+(i===f.legalBasis?' on':'')+'" data-b="'+i+'" role="radio" aria-checked="'+(i===f.legalBasis)+'"><i></i>'+b+'</div>'}).join('')+'</div></div>'+
+      '<div><p class="rq-lab" style="margin-top:0">AUTHORIZATION DETAILS</p><div class="rq-g2">'+rqFld('ISSUING AUTHORITY','issuingAuthority','')+rqFld('REFERENCE NUMBER','authorizationRef','')+rqFld('ISSUANCE DATE','issuedOn','','date')+rqFld('EXPIRATION DATE, WHERE APPLICABLE','expiresOn','','date')+'</div>'+
+      '<input type="file" id="rq-file" class="rq-file" accept="application/pdf,image/jpeg,image/png,image/heic,image/webp">'+
+      (fl?'<div class="rq-doc"><div class="ic">'+(/pdf/i.test(fl.type)||/\.pdf$/i.test(fl.name)?'PDF':'IMG')+'</div><div style="min-width:0"><div class="fnm">'+esc(fl.name)+'</div><div class="s">'+rqSize(fl.size)+' · fingerprint taken on upload</div></div><label for="rq-file">Replace</label></div>'
+        :'<label class="rq-up" for="rq-file">'+rqSvg('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')+'<span>Upload the warrant, court order, subpoena or consent document<small>PDF or photo · up to 12 MB</small></span></label>')+
+      '<div class="rq-tg'+(f.nd?' on':'')+'" id="rq-nd" role="switch" aria-checked="'+f.nd+'"><span class="rq-sw"></span>The document orders that the person who recorded must not be told about this request</div></div></div>'},
+    function(){var f=RQ.f,n=rqN(RQ.scope);return '<h3>Evidence scope</h3><p class="rq-lead">Section 4 · Requested evidence scope</p><div class="rq-mode"><div class="rq-mc'+(f.mode==='bystander'?' on':'')+'" data-m="bystander"><b>Incident references</b><span>Specific recordings found in the Discovery index</span></div><div class="rq-mc'+(f.mode==='private'?' on':'')+'" data-m="private"><b>A member’s recordings</b><span>All recordings by one member within a date range</span></div></div>'+
+      (f.mode==='bystander'?'<p class="rq-lab">INCIDENT REFERENCE NUMBERS</p><div class="rq-tokens">'+f.refs.map(function(r,i){return '<span class="rq-tok">'+esc(r)+'<button type="button" data-x="'+i+'" aria-label="Remove '+esc(r)+'">✕</button></span>'}).join('')+'<span class="rq-tokin"><input id="rq-ref" placeholder="LG-…" maxlength="15" autocomplete="off" autocapitalize="characters"><button type="button" class="rq-add" id="rq-add">＋ Add reference</button></span></div><p class="rq-note" id="rq-refmsg">Find references in the Discovery index.</p>'
+        :'<p class="rq-lab">MEMBER AND DATES</p><div class="rq-g2">'+rqFld('MEMBER’S EMAIL','memberEmail','','email')+rqFld('FROM','from','','date')+rqFld('TO','to','','date')+'</div>')+
+      '<p class="rq-lab">EVIDENCE CATEGORIES · <span class="rq-cnt">'+n+' SELECTED</span></p><div class="rq-groups">'+RQG.map(function(g,gi){return '<div class="rq-grp"><div class="rq-gh">'+g[0]+'<button type="button" data-all="'+gi+'">Select all</button></div>'+g[1].map(function(x){return '<div class="rq-it'+(RQ.scope[x]?' on':'')+'" data-s="'+esc(x)+'" role="switch" aria-checked="'+!!RQ.scope[x]+'">'+x+'<span class="rq-sw'+(RQ.scope[x]?' on':'')+'"></span></div>'}).join('')+'</div>'}).join('')+'</div>'+
+      (RQ.scope['Other specifically identified evidence']?'<div style="height:12px"></div>'+rqFld('OTHER SPECIFICALLY IDENTIFIED EVIDENCE','otherEvidence','',null,true):'')+
+      '<p class="rq-lab">ACCESS PERIOD REQUESTED</p><div class="rq-slider"><input type="range" min="1" max="90" value="'+f.days+'" id="rq-days" aria-label="Access period in days"><b id="rq-dv">'+f.days+' days</b></div>'},
+    function(){var n=rqN(RQ.tools);return '<h3>Forensic tools</h3><p class="rq-lead">Section 5 · Optional forensic technology access · <span class="rq-cnt" id="rq-tc">'+n+' of 10 selected</span></p><div class="rq-tiles">'+RQT10.map(function(t,i){return '<div class="rq-tile'+(RQ.tools[t[0]]?' on':'')+'" data-t="'+i+'" role="switch" aria-checked="'+!!RQ.tools[t[0]]+'"><div class="tt">'+rqSvg(RQI[t[1]])+'<span class="rq-sw'+(RQ.tools[t[0]]?' on':'')+'"></span></div><p>'+t[0]+'</p><small>'+t[2]+'</small></div>'}).join('')+'</div><p class="rq-note" style="margin-top:14px">Payment for optional technology shall not constitute authorization to obtain restricted evidence.</p>'},
+    function(){var n=rqN(RQ.decl);return '<h3>Declaration</h3><p class="rq-lead">Section 6 · Professional and legal declaration</p><div class="rq-hdr">'+rqRing()+'<p>Read each statement and switch it on to confirm it. All nine are required.</p><button type="button" class="rq-all" id="rq-all">'+(n===9?'Clear all':'Confirm all nine')+'</button></div><div class="rq-dl">'+
+      RQD.map(function(t,i){return '<div class="rq-dr'+(RQ.decl[i]?' on':'')+'" data-d="'+i+'" role="switch" aria-checked="'+!!RQ.decl[i]+'"><span class="dn">0'+(i+1)+'</span><span>'+t+'</span><span class="rq-sw"></span></div>'}).join('')+'</div>'},
+    function(){var f=RQ.f,ev=f.mode==='bystander'?[f.refs.length+' recording'+(f.refs.length===1?'':'s')+' · '+rqN(RQ.scope)+' categories',f.refs.join(', ')]:['A member’s recordings · '+rqN(RQ.scope)+' categories',f.memberEmail+' · '+rqDate(f.from)+' – '+rqDate(f.to)],nt=rqN(RQ.tools),n=rqN(RQ.decl);
+      var tiles=[['CASE',f.caseNumber,[f.classification,f.area].filter(Boolean).join(' · ')||'—',1],['LEGAL BASIS',RQB[f.legalBasis]+' '+f.authorizationRef,f.issuingAuthority+' · issued '+rqDate(f.issuedOn),2],['DOCUMENT',RQ.file?RQ.file.name:'—',RQ.file?rqSize(RQ.file.size)+' · fingerprint taken on upload':'',2],['EVIDENCE',ev[0],ev[1]+' · '+f.days+' days of access',3],['FORENSIC TOOLS',nt+' of 10 selected',RQ.tools['Voiceprint analysis, where legally permitted']?'Voiceprint analysis requested':'Voiceprint analysis not requested',4],['DECLARATION',n+' of 9 confirmed',null,5]];
+      return '<h3>Sign and submit</h3><p class="rq-lead">Section 7 · Digital signature · check your request before signing</p><div class="rq-sum">'+tiles.map(function(r){return '<div class="rq-sc"><div class="h">'+r[0]+'<button type="button" data-go="'+r[3]+'">Edit</button></div><div class="v">'+esc(r[1])+'</div><div class="s">'+(r[2]===null?(n===9?'<span class="rq-ok">✓ Complete</span>':'<span class="rq-warn">Confirm all nine to submit</span>'):esc(r[2]))+'</div></div>'}).join('')+'</div>'+
+      '<label class="rq-sign"><span>TYPE YOUR FULL LEGAL NAME TO SIGN</span><input id="rq-sig" data-f="sig" value="'+esc(f.sig)+'" placeholder="'+esc(ME&&ME.name||'')+'" autocomplete="off" autocapitalize="words" spellcheck="false"><div class="rq-srow"><span id="rq-mt"></span><span id="rq-now"></span></div></label>'}
+  ];
+  function rqSigMsg(){var e=$('rq-mt');if(!e)return;var s=RQ.f.sig,ok=rqNorm(s)===rqNorm(ME&&ME.name);e.className=s?(ok?'rq-ok':'rq-warn'):'';e.textContent=s?(ok?'✓ Matches your verified name':'Must match your verified name: '+(ME&&ME.name||'')):'Your verified name: '+(ME&&ME.name||'');
+    var n=$('rq-now');if(n)n.textContent=new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});var sb=$('rq-sub');if(sb)sb.classList.toggle('off',!!rqValid(6))}
+  function rqNav(){var c=RQ.step,last=c===6,blocked=c===5&&rqN(RQ.decl)<9;
+    return '<div class="rq-nav"><div class="rq-navr"><button type="button" class="rq-ar'+(c?'':' hide')+'" id="rq-bk" aria-label="Back">'+rqSvg('<path d="M15 6l-6 6 6 6"/>','#c9c6d8')+'</button><div class="rq-dots">'+RQS.map(function(s,i){return '<button type="button" data-g="'+i+'" class="'+(i<c?'done':i===c?'cur':'')+'" aria-label="Step '+(i+1)+': '+s+'"></button>'}).join('')+'</div>'+
+      (last?'<button type="button" class="rq-ar p sub'+(rqValid(6)?' off':'')+'" id="rq-sub">'+rqSvg('<path d="M5 12l5 5 9-10"/>','#000')+(RQ.busy?'Submitting…':'Submit request')+'</button>':'<button type="button" class="rq-ar p'+(blocked?' off':'')+'" id="rq-nx" aria-label="Continue">'+rqSvg('<path d="M9 6l6 6-6 6"/>','#000')+'</button>')+'</div>'+
+      '<div class="rq-navl"><span>'+(c?'Back':'')+'</span><span>Step '+(c+1)+' of 7 · '+RQS[c]+'</span><span>'+(last?'':'Continue')+'</span></div><div class="rq-hint" id="rq-hint" role="status"></div></div>'}
+  function rqHint(t){var h=$('rq-hint');if(h)h.textContent=t||''}
+  function rqGo(i){if(i<RQ.step||rqReach(i)){RQ.step=i;rqWizard();window.scrollTo(0,0)}else{for(var k=0;k<i;k++){var v=rqValid(k);if(v){rqHint(v);return}}}}
+  function rqWizard(){var m=$('ws-main'),c=RQ.step;
+    if(RQ.sent)return rqDone();
+    m.innerHTML='<div class="rq rq-wiz"><div class="rq-rail"><p class="ws-k">NEW CASE REQUEST</p>'+RQS.map(function(s,i){var can=i<c||rqReach(i);return '<div class="rq-st'+(i<c?' done':i===c?' cur':'')+(can?' can':'')+'" data-g="'+i+'"><b>'+(i<c?'✓':i+1)+'</b><span>'+s+'</span></div>'}).join('')+'<button type="button" class="rq-cancel" id="rq-x">Back to your requests</button></div><div class="rq-pane">'+RQP[c]()+rqNav()+'</div></div>';
+    var q=function(s){return [].slice.call(m.querySelectorAll(s))};
+    q('[data-g]').forEach(function(e){e.onclick=function(){rqGo(+e.getAttribute('data-g'))}});
+    $('rq-x').onclick=function(){requestsView()};
+    q('[data-f]').forEach(function(e){e.oninput=function(){RQ.f[e.getAttribute('data-f')]=e.value;rqHint('');if(e.id==='rq-sig')rqSigMsg()}});
+    var bk=$('rq-bk');if(bk)bk.onclick=function(){if(RQ.step){RQ.step--;rqWizard()}};
+    var nx=$('rq-nx');if(nx)nx.onclick=function(){var v=rqValid(RQ.step);if(v)return rqHint(v);RQ.step++;rqWizard();window.scrollTo(0,0)};
+    var sb=$('rq-sub');if(sb)sb.onclick=rqSubmit;
+    q('[data-b]').forEach(function(e){e.onclick=function(){RQ.f.legalBasis=+e.getAttribute('data-b');rqWizard()}});
+    var nd=$('rq-nd');if(nd)nd.onclick=function(){RQ.f.nd=!RQ.f.nd;rqWizard()};
+    var fi=$('rq-file');if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;if(f.size>12*1048576)return rqHint('The document is larger than 12 MB.');if(f.type&&!/^(application\/pdf|image\/(jpeg|png|heic|heif|webp))$/.test(f.type))return rqHint('The document must be a PDF or a photo (JPG, PNG, HEIC, WEBP).');RQ.file=f;rqWizard()};
+    q('[data-m]').forEach(function(e){e.onclick=function(){RQ.f.mode=e.getAttribute('data-m');rqWizard()}});
+    q('[data-x]').forEach(function(e){e.onclick=function(){RQ.f.refs.splice(+e.getAttribute('data-x'),1);rqWizard()}});
+    var ri=$('rq-ref');if(ri){var add=function(){var v=ri.value.trim().toUpperCase().replace(/\s+/g,'');if(!v)return ri.focus();if(!/^LG-[0-9A-F]{12}$/.test(v)){$('rq-refmsg').textContent='References look like LG- followed by 12 letters and numbers.';return}if(RQ.f.refs.indexOf(v)<0){if(RQ.f.refs.length>=20){$('rq-refmsg').textContent='Up to 20 references per request.';return}RQ.f.refs.push(v)}rqWizard();var n=$('rq-ref');if(n)n.focus()};
+      $('rq-add').onclick=add;ri.onkeydown=function(e){if(e.key==='Enter'||e.key===','){e.preventDefault();add()}}}
+    q('[data-s]').forEach(function(e){e.onclick=function(){var k=e.getAttribute('data-s');RQ.scope[k]=!RQ.scope[k];rqWizard()}});
+    q('[data-all]').forEach(function(e){e.onclick=function(){var g=RQG[+e.getAttribute('data-all')][1],all=g.every(function(x){return RQ.scope[x]});g.forEach(function(x){RQ.scope[x]=!all});rqWizard()}});
+    var dr=$('rq-days');if(dr)dr.oninput=function(){RQ.f.days=+dr.value;$('rq-dv').textContent=RQ.f.days+' days'};
+    q('[data-t]').forEach(function(e){e.onclick=function(){var k=RQT10[+e.getAttribute('data-t')][0];RQ.tools[k]=!RQ.tools[k];rqWizard()}});
+    q('[data-d]').forEach(function(e){e.onclick=function(){var i=e.getAttribute('data-d');RQ.decl[i]=!RQ.decl[i];rqWizard()}});
+    var al=$('rq-all');if(al)al.onclick=function(){var v=rqN(RQ.decl)<9;RQD.forEach(function(_,i){RQ.decl[i]=v});rqWizard()};
+    q('[data-go]').forEach(function(e){e.onclick=function(){RQ.step=+e.getAttribute('data-go');rqWizard();window.scrollTo(0,0)}});
+    if(c===6)rqSigMsg();
+  }
+  function rqSubmit(){if(RQ.busy)return;var v='';for(var k=0;k<7;k++){v=rqValid(k);if(v)break}if(v)return rqHint(v);
+    var f=RQ.f,fd=new FormData();
+    var put=function(k,x){fd.append(k,x==null?'':String(x))};
+    put('caseNumber',f.caseNumber.trim());put('classification',f.classification.trim());put('area',f.area.trim());put('purpose',f.purpose.trim());put('relevance',f.relevance.trim());
+    put('legalBasis',RQB[f.legalBasis]);put('issuingAuthority',f.issuingAuthority.trim());put('authorizationRef',f.authorizationRef.trim());put('issuedOn',f.issuedOn);put('expiresOn',f.expiresOn);put('nondisclosure',f.nd?'yes':'no');
+    put('mode',f.mode);if(f.mode==='bystander')put('refs',f.refs.join(','));else{put('memberEmail',f.memberEmail.trim());put('from',f.from);put('to',f.to)}
+    put('scope',JSON.stringify(Object.keys(RQ.scope).filter(function(x){return RQ.scope[x]})));put('otherEvidence',RQ.scope['Other specifically identified evidence']?f.otherEvidence.trim():'');
+    put('tools',JSON.stringify(Object.keys(RQ.tools).filter(function(x){return RQ.tools[x]})));put('accessDays',f.days);
+    put('declarations',JSON.stringify(RQD.map(function(_,i){return !!RQ.decl[i]})));put('signatureName',f.sig.trim());
+    fd.append('document',RQ.file,RQ.file.name);
+    RQ.busy=true;rqWizard();
+    fetch(API+'cases',{method:'POST',credentials:'include',body:fd}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(x){RQ.busy=false;
+      if(x.ok&&x.j.id){RQ.sent=x.j.id;return rqDone()}
+      rqWizard();rqHint(x.status===401?'Your session ended. Sign in again.':(x.j.error||'The request could not be submitted. Try again.'))
+    }).catch(function(){RQ.busy=false;rqWizard();rqHint('The request could not be submitted. Check your connection and try again.')})}
+  function rqDone(){var m=$('ws-main');
+    m.innerHTML='<div class="rq rq-wiz"><div class="rq-rail"><p class="ws-k">NEW CASE REQUEST</p>'+RQS.map(function(s){return '<div class="rq-st done"><b>✓</b><span>'+s+'</span></div>'}).join('')+'</div><div class="rq-pane"><div class="rq-done"><div class="rq-big">'+rqSvg('<path d="M5 12l5 5 9-10"/>','#fff',30)+'</div><h3>Request submitted</h3><p>Reference '+esc(RQ.sent)+'. AFIA is checking your document now. You’ll see the result on this page; anything unclear goes to a Liberty Guard reviewer.</p><div class="rq-pills"><span class="ok">✓ Submitted</span><span class="on">AFIA review</span><span>Decision</span></div><button type="button" class="ws-btn p" id="rq-back" style="margin-top:18px">Back to your requests</button></div></div></div>';
+    $('rq-back').onclick=function(){RQ=null;requestsView()}}
   var STATUS={approved:'ACCESS GRANTED',reviewing:'BEING REVIEWED',needs_review:'BEING REVIEWED',rejected:'NOT APPROVED',revoked:'ACCESS ENDED',expired:'ACCESS ENDED'};
   function caseList(){stopPanel();stopPlayer();var m=$('ws-main');m.innerHTML='<p class="ws-msg">Loading…</p>';
     getJ('cases').then(function(j){
