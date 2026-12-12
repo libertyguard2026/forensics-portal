@@ -369,9 +369,9 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .ws-brand{display:flex;align-items:center;gap:10px}.ws-brand b{font-weight:400;letter-spacing:.2em;font-size:11px;color:#fff}
 .ws-me{display:flex;align-items:center;gap:18px;font-size:12px;color:#8b8899}
 .ws-me button{background:none;border:0;padding:0;color:#8b8899;font:12px Arial,Helvetica,sans-serif;cursor:pointer}.ws-me button:hover{color:#fff}
-.ws-nav{display:flex;gap:26px;padding:0 28px;border-bottom:1px solid #16141f;font-size:12px}
-.ws-nav button{background:none;border:0;border-bottom:1px solid transparent;padding:12px 0;color:#8b8899;font:12px Arial,Helvetica,sans-serif;cursor:pointer}
-.ws-nav button.on{color:#fff;border-bottom-color:#b9a8ff}
+.ws-nav{display:flex;gap:6px;padding:10px 28px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+.ws-nav button{background:none;border:0;border-radius:999px;padding:7px 14px;color:#8b8899;font:12px Arial,Helvetica,sans-serif;cursor:pointer}.ws-nav button:hover{color:#fff}
+.ws-nav button.on{color:#fff;background:rgba(185,168,255,.12);box-shadow:inset 0 0 0 1px rgba(185,168,255,.3)}
 .ws-main{max-width:1180px;margin:0 auto;padding:26px 28px 60px}
 .ws-k{font-size:11px;letter-spacing:.18em;color:#8b8899;margin:0}
 .ws-t{font-size:20px;color:#fff;margin:4px 0 2px;font-weight:400}
@@ -684,6 +684,69 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .rl-open{border:1px solid #2e2a48;background:#0e0d16;color:#fff;border-radius:10px;padding:7px 12px;font:12px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap}
 .rl-open.p{background:#b9a8ff;color:#000;border-color:#b9a8ff}.rl-ended{font-size:11px;color:#6f6b88}
 .rl-srch input{width:210px}
+/* ---------- Cases page (sleek) ---------- */
+.cs{position:relative}
+.cs-gl{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.cs-gl.a{width:520px;height:380px;left:-160px;top:20px;background:rgba(150,120,255,.15)}.cs-gl.b{width:520px;height:420px;right:-180px;top:420px;background:rgba(80,140,255,.09)}
+.cs>*:not(.cs-gl){position:relative;z-index:1}
+.cs-g{border:1px solid transparent;border-radius:22px;background:linear-gradient(180deg,rgba(20,19,30,.92),rgba(11,11,17,.92)) padding-box,linear-gradient(140deg,rgba(185,168,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 70%,rgba(124,196,255,.22)) border-box;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cs-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.cs-hd h3{margin:0;font-size:30px;font-weight:400;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.cs-cnt{font-size:12px;color:#b9a8ff;border:1px solid rgba(185,168,255,.35);border-radius:999px;padding:2px 10px}
+.cs-hd p{margin:6px 0 0;font-size:13px;color:#8b8899}
+.cs-ctl{display:flex;gap:10px}
+.cs-sr{display:flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.cs-sr:focus-within{border-color:rgba(185,168,255,.5)}
+.cs-sr input{-webkit-appearance:none;appearance:none;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fff;font:12.5px Arial,Helvetica,sans-serif;padding:0;margin:0;width:190px}
+.cs-sr input::placeholder{color:#5d5a78}
+.cs-nb{border:0;border-radius:999px;background:linear-gradient(135deg,#d9ceff,#b9a8ff 45%,#8f7cf0);color:#000;padding:0 18px;min-height:40px;font:12.5px Arial,Helvetica,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 24px rgba(185,168,255,.35)}
+.cs-r1{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.cs-hero{padding:20px 22px;display:flex;gap:20px;align-items:center;position:relative;overflow:hidden;min-width:0}
+.cs-hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--hc,rgba(240,179,94,.22)),transparent 70%);pointer-events:none}
+.cs-hero .k{font-size:10px;letter-spacing:.16em;color:var(--hk,#f0b35e);display:flex;align-items:center;gap:6px}.cs-hero .k i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.cs-hero>svg,.cs-left>svg{flex:0 0 auto}
+.cs-hero h4{margin:6px 0 2px;font-size:22px;font-weight:400;color:#fff}.cs-hero p{margin:0;font-size:12.5px;color:#8b8899}
+.cs-ghost{margin-top:14px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font:12px Arial,Helvetica,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.cs-ghost:hover{background:rgba(185,168,255,.18)}
+.cs-stat{padding:18px 18px 14px;display:flex;flex-direction:column;min-width:0}
+.cs-stat .k{font-size:10px;letter-spacing:.16em;color:#8b8899}
+.cs-stat .v{font-size:34px;color:#fff;line-height:1.1;margin-top:8px;letter-spacing:-.01em}
+.cs-stat .s{font-size:11.5px;color:#8b8899}
+.cs-stat .c{margin-top:auto;padding-top:10px;height:56px}
+.cs-r2{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-bottom:22px}
+.cs-pn{padding:18px 20px;min-width:0}
+.cs-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cs-ph b{font-weight:400;font-size:15px;color:#fff}.cs-ph span{font-size:11.5px;color:#8b8899}
+.cs-tl{position:relative;padding-top:20px}
+.cs-tr{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;margin-bottom:12px;font-size:12px;color:#c9c6d8}
+.cs-tr .lb{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-tr .lb i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.cs-lane{position:relative;height:26px;border-radius:999px;background:rgba(255,255,255,.03)}
+.cs-bar{position:absolute;top:3px;bottom:3px;border-radius:999px;display:flex;align-items:center;padding:0 10px;font-size:10.5px;color:#05050a;white-space:nowrap;overflow:hidden;min-width:6px}
+.cs-today{position:absolute;top:18px;bottom:0;width:1.5px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));pointer-events:none}
+.cs-today b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-weight:400;font-size:10px;color:#000;background:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.cs-mx{display:grid;grid-template-columns:132px 1fr;gap:14px;font-size:10px;color:#5d5a78;margin-top:2px}.cs-mx div{position:relative;height:14px}.cs-mx div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cs-stw{display:flex;flex-direction:column;align-items:center}
+.cs-lg{display:flex;justify-content:space-between;width:100%;font-size:12px;color:#c9c6d8;padding:7px 0;border-top:1px solid rgba(255,255,255,.04)}.cs-lg:first-child{border-top:0}.cs-lg span{display:flex;align-items:center;gap:8px}.cs-lg i{width:8px;height:8px;border-radius:50%}.cs-lg em{font-style:normal;color:#fff}
+.cs-lh{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.cs-lh b{font-weight:400;font-size:15px;color:#fff}
+.cs-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.cs-seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:11.5px Arial,Helvetica,sans-serif;color:#8b8899;cursor:pointer}.cs-seg button.on{background:#fff;color:#000}
+.cs-list{display:flex;flex-direction:column;gap:8px}
+.cs-row{display:grid;grid-template-columns:1.5fr 1.25fr 80px 1.1fr 140px 44px;gap:16px;align-items:center;padding:12px 14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);transition:background .2s,border-color .2s,transform .2s}
+.cs-row.go{cursor:pointer}.cs-row.go:hover{background:rgba(185,168,255,.06);border-color:rgba(185,168,255,.25);transform:translateY(-1px)}
+.cs-row.end{opacity:.55}
+.cs-cf{display:flex;align-items:center;gap:12px;min-width:0}
+.cs-ti{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.cs-cf b{font-weight:400;color:#fff;display:block;font-size:13.5px;letter-spacing:.02em}.cs-sub{display:block;font-size:11px;color:#8b8899}
+.cs-chip{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;color:#f0b35e;margin-top:2px}.cs-chip:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.cs-bas{font-size:12.5px;color:#c9c6d8;min-width:0}.cs-bas small{display:block;color:#8b8899;font-size:11px}
+.cs-rec{display:flex;align-items:center;gap:4px;color:#fff}.cs-rec i{display:inline-block;width:4px;height:14px;border-radius:2px}
+.cs-left{display:flex;align-items:center;gap:10px}.cs-left span{font-size:12.5px;color:#fff}.cs-left small{display:block;font-size:11px;color:#8b8899}
+.cs-rp{font-size:10px;letter-spacing:.12em;border-radius:999px;padding:4px 10px;display:inline-flex;white-space:nowrap}
+.cs-rp.issued{color:#4ade80;background:rgba(74,222,128,.1)}.cs-rp.draft{color:#b9a8ff;background:rgba(185,168,255,.1)}.cs-rp.generating{color:#f0b35e;background:rgba(240,179,94,.1)}.cs-rp.none,.cs-rp.failed{color:#8b8899;background:rgba(255,255,255,.05)}
+.cs-go{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:0;cursor:pointer}
+.cs-row.go:hover .cs-go{background:#b9a8ff;border-color:#b9a8ff}.cs-row.go:hover .cs-go path{stroke:#000}
+.cs-foot{font-size:11px;color:#5d5a78;margin:14px 4px 0;text-align:center}
+.cs-none{padding:26px;color:#8b8899;text-align:center;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+.ws-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#b9a8ff,#6f5bd8);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:10px;vertical-align:middle}
 </style>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
 <div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button></div>
@@ -939,7 +1002,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     document.body.classList.add('ws-on');
     getJ('me').then(function(m){
       if(!m){document.body.classList.remove('ws-on');location.hash='#signin';return}
-      ME=m;$('ws-who').textContent=m.name+' · '+m.agency;
+      ME=m;$('ws-who').innerHTML=esc(m.name+' · '+m.agency)+'<span class="ws-av" aria-hidden="true">'+esc(String(m.name||'').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase())+'</span>';
       clearInterval(idle);idle=setInterval(function(){getJ('me').then(function(x){if(!x){clearInterval(idle);stopPlayer();document.body.classList.remove('ws-on');location.hash='#signin'}})},60000);
       wsTab(WS.tab);
     });
@@ -955,8 +1018,8 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     $('ws-main').innerHTML='<p class="ws-msg">This section is being built.</p>'}
   // ---------- Discovery index (dashboard) ----------
   var DI=null;
-  var DIT={Traffic:'#7cc4ff',Assault:'#f0857a',Disturbance:'#f0b35e',Theft:'#b9a8ff','Police interaction':'#4ade80',Other:'#8b8899'};
-  var DII={Traffic:'<rect x="4" y="10" width="16" height="7" rx="2"/><path d="M6 10l2-4h8l2 4"/>',Assault:'<path d="M12 4l8 15H4z"/><path d="M12 10v4"/>',Disturbance:'<path d="M5 10v4M9 7v10M13 4v16M17 7v10"/>',Theft:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>','Police interaction':'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',Other:'<circle cx="12" cy="12" r="7"/>'};
+  var DIT={Homicide:'#ff5c7a','Shooting or weapon':'#facc15','Sexual offence':'#2dd4bf',Abduction:'#a3e635',Robbery:'#e879f9',Assault:'#f0857a',Traffic:'#7cc4ff',Theft:'#b9a8ff',Disturbance:'#f0b35e','Police interaction':'#4ade80',Other:'#8b8899'};
+  var DII={Homicide:'<path d="M3 12h4l2-5 3 10 2-5h7"/>','Shooting or weapon':'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>','Sexual offence':'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/>',Abduction:'<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6M14 14h7M18 11l3 3-3 3"/>',Robbery:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 13v3"/>',Assault:'<path d="M12 4l8 15H4z"/><path d="M12 10v4"/>',Traffic:'<rect x="4" y="10" width="16" height="7" rx="2"/><path d="M6 10l2-4h8l2 4"/>',Theft:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',Disturbance:'<path d="M5 10v4M9 7v10M13 4v16M17 7v10"/>','Police interaction':'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',Other:'<circle cx="12" cy="12" r="7"/>'};
   function diYmd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function diDays(a,b){return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5)+1}
   function diDur(s){s=Math.max(0,Math.round(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+r).slice(-2)}
@@ -1197,16 +1260,80 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     m.innerHTML='<div class="rq rq-wiz"><div class="rq-rail"><p class="ws-k">NEW CASE REQUEST</p>'+RQS.map(function(s){return '<div class="rq-st done"><b>✓</b><span>'+s+'</span></div>'}).join('')+'</div><div class="rq-pane"><div class="rq-done"><div class="rq-big">'+rqSvg('<path d="M5 12l5 5 9-10"/>','#fff',30)+'</div><h3>Request submitted</h3><p>Reference '+esc(RQ.sent)+'. AFIA is checking your document now. You’ll see the result on this page; anything unclear goes to a Liberty Guard reviewer.</p><div class="rq-pills"><span class="ok">✓ Submitted</span><span class="on">AFIA review</span><span>Decision</span></div><button type="button" class="ws-btn p" id="rq-back" style="margin-top:18px">Back to your requests</button></div></div></div>';
     $('rq-back').onclick=function(){RQ=null;requestsView()}}
   var STATUS={approved:'ACCESS GRANTED',reviewing:'BEING REVIEWED',needs_review:'BEING REVIEWED',rejected:'NOT APPROVED',revoked:'ACCESS ENDED',expired:'ACCESS ENDED'};
+  // ---------- Cases page (sleek dashboard) ----------
+  var CS={seg:'All',q:''};
+  function csType(cls){var t=String(cls||'').toLowerCase();
+    if(/homicide|murder|manslaughter|killing|fatal shooting|death investigation/.test(t))return 'Homicide';
+    if(/sexual|rape|indecen/.test(t))return 'Sexual offence';
+    if(/abduct|kidnap|hostage/.test(t))return 'Abduction';
+    if(/robber|mugging|carjack/.test(t))return 'Robbery';
+    if(/shoot|gun|firearm|weapon|knife|stab/.test(t))return 'Shooting or weapon';
+    if(/assault|battery|attack|wounding|grievous/.test(t))return 'Assault';
+    if(/traffic|hit and run|hit-and-run|collision|crash|driving|vehicle|road/.test(t))return 'Traffic';
+    if(/theft|burglar|shoplift|stolen|larceny/.test(t))return 'Theft';
+    if(/disturb|fight|riot|disorder|affray|public order|harass/.test(t))return 'Disturbance';
+    if(/police|officer|arrest|use of force/.test(t))return 'Police interaction';
+    return 'Other'}
+  function csRing(v,size,st,c,txt,sub){var r=(size-st)/2,C=2*Math.PI*r,id='cr'+Math.random().toString(36).slice(2,8);v=Math.max(0,Math.min(1,v));
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="'+st+'"/>'+(v>0?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+st+'" stroke-linecap="round" stroke-dasharray="'+(C*v).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+
+      (txt!=null?'<text x="'+size/2+'" y="'+(size/2+(sub?2:5))+'" text-anchor="middle" fill="#fff" font-size="'+(size>60?22:12)+'" font-family="Arial">'+txt+'</text>':'')+(sub?'<text x="'+size/2+'" y="'+(size/2+18)+'" text-anchor="middle" fill="#8b8899" font-size="10" font-family="Arial">'+sub+'</text>':'')+'</svg>'}
+  function csCurve(vals,c){var w=200,h=46;if(vals.length<2)vals=[0].concat(vals.length?vals:[0]);var mx=Math.max.apply(null,vals)||1,st=w/(vals.length-1),p=vals.map(function(v,i){return [i*st,h-4-(v/mx)*(h-12)]}),id='cc'+Math.random().toString(36).slice(2,8);
+    var d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1)+' '+p.slice(1).map(function(q,i){var pr=p[i],cx=((pr[0]+q[0])/2).toFixed(1);return 'C'+cx+','+pr[1].toFixed(1)+' '+cx+','+q[1].toFixed(1)+' '+q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
+    return '<svg width="100%" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".4"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+w+','+h+' L0,'+h+'Z" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+  function csDays(a,b){return Math.ceil((Date.parse(b)-Date.parse(a))/864e5)}
   function caseList(){stopPanel();stopPlayer();var m=$('ws-main');m.innerHTML='<p class="ws-msg">Loading…</p>';
-    getJ('cases').then(function(j){
+    Promise.all([getJ('cases'),getJ('reports').catch(function(){return null})]).then(function(x){if(WS.tab!=='cases')return;var j=x[0];
       if(!j){m.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
-      var cs=j.cases||[];
-      if(!cs.length){m.innerHTML='<p class="ws-k">CASES</p><p class="ws-msg">No case requests yet.</p>';return}
-      m.innerHTML='<p class="ws-k" style="margin-bottom:10px">CASES</p><div class="ws-list">'+cs.map(function(c,i){
-        return '<div class="ws-row" data-i="'+i+'"><div><div class="ws-rt">'+esc(c.caseNumber)+'</div><div class="ws-rs">'+esc(c.legalBasis)+(c.access?' · access until '+esc(dateTxt(c.access.expiresAt)):'')+'</div></div><span class="ws-lab'+(c.status==='approved'?' a':'')+'">'+(STATUS[c.status]||'')+'</span></div>'}).join('')+'</div>';
-      [].forEach.call(m.querySelectorAll('.ws-row'),function(r){r.onclick=function(){var c=cs[+r.getAttribute('data-i')];if(c.status==='approved'&&c.access&&c.access.refs.length)openCase(c)}});
-    });
-  }
+      var all=j.cases||[],rep={};((x[1]&&x[1].reports)||[]).forEach(function(r){rep[r.caseId]=r});
+      CS.all=all;CS.rep=rep;CS.weeks=(x[1]&&x[1].weeks)||{};csRender()})}
+  function csRender(){var m=$('ws-main'),now=Date.now(),nowIso=new Date().toISOString(),all=CS.all,rep=CS.rep;
+    var app=all.filter(function(c){return c.period&&['approved','expired','revoked'].indexOf(c.status)>=0}).map(function(c){var act=c.status==='approved'&&!!c.access,tot=Math.max(1,csDays(c.period.from,c.period.to)),left=act?Math.max(0,csDays(nowIso,c.period.to)):0,r=rep[c.id];
+      return {c:c,type:csType(c.classification),act:act,tot:tot,left:left,soon:act&&left<=7,n:c.period.recordings||0,rep:r?(r.latest.status==='generating'?{k:'generating',t:'BEING GENERATED'}:r.shown?{k:r.shown.status,t:'V'+r.shown.v+' · '+(r.shown.status==='issued'?'ISSUED':'DRAFT')}:{k:'failed',t:'GENERATION FAILED'}):{k:'none',t:'NOT STARTED'}}});
+    var act=app.filter(function(a){return a.act}).sort(function(a,b){return a.c.period.to<b.c.period.to?-1:1});
+    var reviewing=all.filter(function(c){return c.status==='reviewing'||c.status==='needs_review'}).length,rejected=all.filter(function(c){return c.status==='rejected'}).length,ended=app.length-act.length;
+    var recs=act.reduce(function(a,x){return a+x.n},0),drafts=app.filter(function(a){return a.rep.k==='draft'||a.rep.k==='generating'}).length,issued=app.filter(function(a){return a.rep.k==='issued'}).length;
+    var h=act[0],hero;
+    if(h){var sk=h.soon,ed=dateTxt(h.c.period.to),need=h.rep.k!=='issued';
+      hero='<div class="cs-g cs-hero" style="'+(sk?'':'--hc:rgba(185,168,255,.2);--hk:#b9a8ff')+'">'+csRing(h.left/h.tot,96,9,sk?'#f0b35e':'#b9a8ff',String(h.left),h.left===1?'day left':'days left')+'<div style="position:relative;z-index:1;min-width:0"><span class="k"><i></i>'+(sk?'ACCESS ENDING SOON':'NEXT ACCESS END')+'</span><h4>'+esc(h.c.caseNumber)+'</h4><p>'+esc(h.type)+' · access ends '+esc(ed)+'.'+(need?' Finish and issue its report before then.':'')+'</p><button type="button" class="cs-ghost" id="cs-hgo">Open case '+rqSvg('<path d="M9 6l6 6-6 6"/>','#fff',12)+'</button></div></div>'}
+    else hero='<div class="cs-g cs-hero" style="--hc:rgba(185,168,255,.2);--hk:#b9a8ff"><div style="position:relative;z-index:1"><span class="k"><i></i>NO ACTIVE CASES</span><h4>Nothing open right now</h4><p>Find recordings in the Discovery index, then submit a case request.</p><button type="button" class="cs-ghost" id="cs-hnew">New case request '+rqSvg('<path d="M9 6l6 6-6 6"/>','#fff',12)+'</button></div></div>';
+    var wk=[],i;for(i=7;i>=0;i--)wk.push(now-i*7*864e5);
+    var actOver=wk.map(function(t){var iso=new Date(t).toISOString();return app.filter(function(a){return a.c.period.from<=iso&&a.c.period.to>iso}).length});
+    var repOver=(function(){var a=0,ws=Object.keys(CS.weeks).sort();return wk.map(function(t){var iso=new Date(t).toISOString().slice(0,10);a=0;ws.forEach(function(w){if(w<=iso)a+=CS.weeks[w].generated||0});return a})})();
+    var dots='<div style="display:flex;gap:6px;align-items:flex-end;height:46px">'+(act.length?act.slice(0,8).map(function(a){var c=DIT[a.type];return '<span style="flex:1;display:flex;flex-direction:column;gap:3px;justify-content:flex-end">'+Array.from({length:Math.min(4,Math.max(1,a.n))}).map(function(){return '<i style="display:block;height:10px;border-radius:4px;background:linear-gradient(90deg,'+c+','+c+'88)"></i>'}).join('')+'</span>'}).join(''):'<span style="flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.05)"></span>')+'</div>';
+    // timeline range
+    var lanes=app.slice().sort(function(a,b){return a.c.period.from<b.c.period.from?-1:1}).slice(-8),t0=now-60*864e5,t1=now+30*864e5;
+    lanes.forEach(function(a){var f=Date.parse(a.c.period.from),e=Date.parse(a.c.period.to);if(f<t0&&f>now-200*864e5)t0=f;if(e>t1)t1=e});
+    t0-=3*864e5;t1+=3*864e5;var pc=function(t){return Math.max(0,Math.min(100,(t-t0)/(t1-t0)*100))};
+    var months=[],d=new Date(t0);d.setDate(1);d.setMonth(d.getMonth()+1);while(d.getTime()<t1){months.push(d.getTime());d.setMonth(d.getMonth()+1)}
+    var rng=new Date(t0).toLocaleDateString('en-GB',{month:'short',year:'numeric'})+' – '+new Date(t1).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+    var tl=lanes.length?lanes.map(function(a){var f=Date.parse(a.c.period.from),e=Date.parse(a.c.period.to),c=!a.act?'#3a3850':a.soon?'#f0b35e':DIT[a.type];
+      return '<div class="cs-tr"><span class="lb"><i style="background:'+DIT[a.type]+'"></i>'+esc(a.c.caseNumber)+'</span><div class="cs-lane"><div class="cs-bar" style="left:'+pc(f).toFixed(2)+'%;width:'+Math.max(.8,pc(e)-pc(f)).toFixed(2)+'%;background:linear-gradient(90deg,'+c+'cc,'+c+')">'+(a.act?'Until '+esc(new Date(e).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'<span style="color:#c9c6d8">Ended</span>')+'</div></div></div>'}).join('')+'<div class="cs-today" style="left:calc(146px + (100% - 146px) * '+(pc(now)/100).toFixed(4)+')"><b>Today</b></div>'
+      :'<p class="ws-msg" style="margin:6px 0 10px">Access periods appear here once a case request is approved.</p>';
+    var parts=[['Access open','#4ade80',act.length],['Access ended','#3a3850',ended],['Request being reviewed','#b9a8ff',reviewing]].concat(rejected?[['Not approved','#f0857a',rejected]]:[]),tot=all.length;
+    m.innerHTML='<div class="cs"><div class="cs-gl a"></div><div class="cs-gl b"></div>'+
+      '<div class="cs-hd"><div><h3>Cases <span class="cs-cnt">'+tot+'</span></h3><p>Cases with approved access. Each one opens only within its authorized period.</p></div><div class="cs-ctl"><label class="cs-sr">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#b9a8ff',14)+'<input type="text" id="cs-q" value="'+esc(CS.q)+'" placeholder="Search case number" autocomplete="off"></label><button type="button" class="cs-nb" id="cs-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',14)+'New case request</button></div></div>'+
+      '<div class="cs-r1">'+hero+
+        '<div class="cs-g cs-stat"><span class="k">ACTIVE CASES</span><span class="v">'+act.length+'</span><span class="s">access open now</span><div class="c">'+csCurve(actOver,'#b9a8ff')+'</div></div>'+
+        '<div class="cs-g cs-stat"><span class="k">RECORDINGS</span><span class="v">'+recs+'</span><span class="s">to examine</span><div class="c">'+dots+'</div></div>'+
+        '<div class="cs-g cs-stat"><span class="k">REPORTS</span><span class="v">'+drafts+'</span><span class="s">in progress · '+issued+' issued</span><div class="c">'+csCurve(repOver,'#7cc4ff')+'</div></div></div>'+
+      '<div class="cs-r2"><div class="cs-g cs-pn"><div class="cs-ph"><b>Access periods</b><span>'+esc(rng)+'</span></div><div class="cs-tl">'+tl+'</div>'+(lanes.length?'<div class="cs-mx"><span></span><div>'+months.map(function(t){return '<span style="left:'+pc(t).toFixed(2)+'%">'+esc(new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span>'}).join('')+'</div></div>':'')+'</div>'+
+        '<div class="cs-g cs-pn"><div class="cs-ph"><b>Case status</b></div><div class="cs-stw">'+diDonut(parts.map(function(p){return [p[2],p[1]]}),150,12,'<text x="75" y="76" text-anchor="middle" fill="#fff" font-size="28" font-family="Arial">'+tot+'</text><text x="75" y="95" text-anchor="middle" fill="#8b8899" font-size="11" font-family="Arial">case'+(tot===1?'':'s')+'</text>')+'<div style="width:100%;margin-top:10px">'+parts.map(function(p){return '<div class="cs-lg"><span><i style="background:'+p[1]+'"></i>'+p[0]+'</span><em>'+p[2]+'</em></div>'}).join('')+'</div></div></div></div>'+
+      '<div class="cs-lh"><b>Your cases</b><div class="cs-seg" id="cs-seg"></div></div><div class="cs-list" id="cs-list"></div><p class="cs-foot">Access ends automatically on its end date. To keep working on a case after that, submit a new case request.</p></div>';
+    CS.app=app;
+    var hg=$('cs-hgo');if(hg)hg.onclick=function(){openCase(h.c)};
+    var nw=function(){RQ=rqNew();wsTab('requests')};$('cs-new').onclick=nw;var hn=$('cs-hnew');if(hn)hn.onclick=nw;
+    $('cs-q').oninput=function(){CS.q=this.value;csRows()};
+    csRows()}
+  function csRows(){var q=CS.q.trim().toLowerCase(),sg=$('cs-seg'),ls=$('cs-list');if(!sg||!ls)return;
+    sg.innerHTML=['All','Active','Ending soon','Ended'].map(function(t){return '<button type="button" class="'+(t===CS.seg?'on':'')+'" data-s="'+t+'">'+t+'</button>'}).join('');
+    var rows=CS.app.filter(function(a){return (CS.seg==='All'||(CS.seg==='Active'&&a.act)||(CS.seg==='Ending soon'&&a.soon)||(CS.seg==='Ended'&&!a.act))&&(!q||String(a.c.caseNumber).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.act!==b.act?(a.act?-1:1):(a.c.period.to<b.c.period.to?(a.act?-1:1):(a.act?1:-1))});
+    ls.innerHTML=rows.length?rows.map(function(a,i){var c=DIT[a.type],rc=a.soon?'#f0b35e':'#4ade80';
+      return '<div class="cs-row'+(a.act?' go':' end')+'" data-i="'+i+'"'+(a.act?' role="button" tabindex="0"':'')+'><div class="cs-cf"><span class="cs-ti" style="background:linear-gradient(145deg,'+c+'33,'+c+'0d);box-shadow:inset 0 0 0 1px '+c+'55">'+rqSvg(DII[a.type],c,18)+'</span><div style="min-width:0"><b>'+esc(a.c.caseNumber)+'</b><span class="cs-sub">'+esc(a.c.classification||a.type)+'</span>'+(a.soon?'<span class="cs-chip">ENDING SOON</span>':'')+'</div></div>'+
+        '<span class="cs-bas">'+esc(a.c.legalBasis)+'<small>'+esc(a.c.authorizationRef||'')+'</small></span><span class="cs-rec">'+Array.from({length:Math.min(6,a.n)}).map(function(){return '<i style="background:'+c+'"></i>'}).join('')+'&nbsp;'+a.n+'</span>'+
+        '<div class="cs-left">'+(a.act?csRing(a.left/a.tot,34,4,rc)+'<div><span>'+a.left+' day'+(a.left===1?'':'s')+' left</span><small>of '+a.tot+'</small></div>':'<span style="color:#8b8899">Access ended</span>')+'</div>'+
+        '<span><span class="cs-rp '+a.rep.k+'">'+a.rep.t+'</span></span>'+(a.act?'<span class="cs-go" aria-hidden="true">'+rqSvg('<path d="M9 6l6 6-6 6"/>','#fff',14)+'</span>':'<span></span>')+'</div>'}).join(''):'<div class="cs-none">'+(CS.app.length?'No cases match.':'No cases with approved access yet.')+'</div>';
+    [].forEach.call(sg.querySelectorAll('[data-s]'),function(e){e.onclick=function(){CS.seg=e.getAttribute('data-s');csRows()}});
+    [].forEach.call(ls.querySelectorAll('.cs-row.go'),function(e){var a=rows[+e.getAttribute('data-i')],go=function(){openCase(a.c)};e.onclick=go;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
   function dateTxt(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
   function openCase(c,ref,tab){
     ref=ref||c.access.refs[0];var m=$('ws-main');stopPanel();stopPlayer();
