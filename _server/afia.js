@@ -31,22 +31,33 @@ module.exports = function makeAfia(ctx) {
 
   /** Recorder track [[t,x,y,heading|null]] from the GPS path, in metres around the first point (x east, y south). */
   function recorderTrack(ev) {
+    const log = ev.reconstructionLog && Array.isArray(ev.reconstructionLog.samples) ? ev.reconstructionLog.samples : [];
     const g = (ev.gpsPath || []).filter((p) => isFinite(p.latitude) && isFinite(p.longitude));
-    const center = (ev.cctv && ev.cctv.center) || (g[0] && { latitude: g[0].latitude, longitude: g[0].longitude }) || null;
-    if (!center) return { located: false, origin: null, toXY: null, track: [[0, 0, 0, null]] };
-    const toXY = localFrame(center.latitude, center.longitude); const tr = [];
-    for (const p of g) { const t = rel(p.timestamp, ev.startDate); if (isNaN(t)) continue; const [x, y] = toXY(p.latitude, p.longitude); tr.push([t, x, y, null, p.accuracyMeters || null]); }
+    const firstLog = log.find((x) => isFinite(x.lat) && isFinite(x.lon));
+    const center = (ev.cctv && ev.cctv.center) || (firstLog && { latitude: firstLog.lat, longitude: firstLog.lon }) || (g[0] && { latitude: g[0].latitude, longitude: g[0].longitude }) || null;
+    const toXY = center ? localFrame(center.latitude, center.longitude) : null; const tr = [];
+    if (log.length) {
+      let pos = toXY ? toXY(center.latitude, center.longitude) : [0, 0];
+      for (const x of log) { const t = rel(x.at, ev.startDate); if (isNaN(t)) continue; if (toXY && isFinite(x.lat) && isFinite(x.lon)) pos = toXY(x.lat, x.lon);
+        tr.push([t, pos[0], pos[1], isFinite(x.cameraHeading) ? Number(x.cameraHeading) : null, isFinite(x.acc) ? x.acc : null, isFinite(x.cameraHeading) ? 'compass' : null]); }
+    } else if (toXY) {
+      for (const p of g) { const t = rel(p.timestamp, ev.startDate); if (isNaN(t)) continue; const [x, y] = toXY(p.latitude, p.longitude); tr.push([t, x, y, isFinite(p.headingDegrees) ? Number(p.headingDegrees) : null, p.accuracyMeters || null, isFinite(p.headingDegrees) ? 'compass' : null]); }
+    }
     tr.sort((a, b) => a[0] - b[0]);
+    const compass = tr.some((p) => p[5] === 'compass');
+    // seconds without a compass reading: use the nearest compass reading, else the walking direction
     let lastH = null;
-    for (let i = 0; i < tr.length; i++) { const n = tr[i + 1]; if (n && Math.hypot(n[1] - tr[i][1], n[2] - tr[i][2]) > 1.5) lastH = bearing([tr[i][1], tr[i][2]], [n[1], n[2]]); tr[i][3] = lastH; }
-    if (!tr.length) { const [x, y] = toXY(center.latitude, center.longitude); tr.push([0, x, y, null, null]); }
-    return { located: true, origin: center, toXY, track: tr };
+    for (let i = 0; i < tr.length; i++) { if (tr[i][3] != null) { lastH = tr[i][3]; continue; } const n = tr[i + 1];
+      if (!compass && n && Math.hypot(n[1] - tr[i][1], n[2] - tr[i][2]) > 1.5) lastH = bearing([tr[i][1], tr[i][2]], [n[1], n[2]]); tr[i][3] = lastH; tr[i][5] = lastH != null ? (compass ? 'compass' : 'movement') : null; }
+    if (compass) { let nextH = null; for (let i = tr.length - 1; i >= 0; i--) { if (tr[i][3] != null) nextH = tr[i][3]; else if (nextH != null) { tr[i][3] = nextH; tr[i][5] = 'compass'; } } }
+    if (!tr.length) { const p0 = toXY ? toXY(center.latitude, center.longitude) : [0, 0]; tr.push([0, p0[0], p0[1], null, null, null]); }
+    return { located: !!center, origin: center, toXY, track: tr, compass };
   }
   function atTrack(tr, t) { let i = 0; while (i < tr.length - 1 && tr[i + 1][0] <= t) i++; const a = tr[i], b = tr[Math.min(i + 1, tr.length - 1)]; if (b[0] === a[0]) return a; const f = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))); return [t, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, a[3] != null ? a[3] : b[3]]; }
 
   /** Turns the AI's camera-relative observations into map positions. */
   function place(raw, ev) {
-    const R = recorderTrack(ev); const headingKnown = R.track.some((p) => p[3] != null);
+    const R = recorderTrack(ev); const headingKnown = R.track.some((p) => p[3] != null); const headingSource = R.compass ? 'compass' : headingKnown ? 'movement' : 'none';
     const H = (t) => { const p = atTrack(R.track, t); return p[3] != null ? p[3] : 0; };
     const ents = []; const colours = [];
     const conv = (e, kind, i) => {
@@ -67,7 +78,7 @@ module.exports = function makeAfia(ctx) {
       cams.push({ id: 'seen-' + (i + 1), name: clean(c.description, 60) || 'Camera seen in recording', x: +(r[1] + Math.sin(th) * d).toFixed(1), y: +(r[2] - Math.cos(th) * d).toFixed(1), dir: isFinite(Number(c.facingDeg)) ? (H(t) + Number(c.facingDeg) + 360) % 360 : null, source: 'seen', seenAt: hms(t) }); }
     const chapters = (raw.chapters || []).slice(0, 12).map((c) => ({ start: rel(c.start, ev.startDate), end: rel(c.end, ev.startDate), title: clean(c.title, 40).toUpperCase(), description: clean(c.description, 600) })).filter((c) => !isNaN(c.start) && !isNaN(c.end) && c.end > c.start).sort((a, b) => a.start - b.start);
     const events = (raw.events || []).slice(0, 60).map((e) => ({ t: rel(e.t, ev.startDate), title: clean(e.title, 120), detail: clean(e.detail, 300), label: lab(e.label, 'AI FINDING'), short: clean(e.short || e.title, 18) })).filter((e) => !isNaN(e.t)).sort((a, b) => a.t - b.t);
-    return { located: R.located, headingKnown, origin: R.origin, accuracyM: Math.round(Math.max(4, ...R.track.map((p) => p[4] || 0))),
+    return { located: R.located, headingKnown, headingSource, origin: R.origin, accuracyM: Math.round(Math.max(4, ...R.track.map((p) => p[4] || 0))),
       recorder: { id: 'rec', kind: 'recorder', name: 'Recorder', k: R.track.map((p) => [p[0], +p[1].toFixed(2), +p[2].toFixed(2), p[3] != null ? +p[3].toFixed(0) : 0, 'unknown', R.located ? 'MEASURED' : 'ESTIMATE']) },
       entities: ents, cameras: cams, chapters, events, limitations: (raw.limitations || []).slice(0, 12).map((x) => clean(x, 300)) };
   }
@@ -119,7 +130,8 @@ DATA: ${JSON.stringify({ transcript: (ev.transcript || []).slice(0, 400).map((x)
       if (rec.located) { try { rec.map = await mapFeatures(rec.origin, recorderTrack(ev).toXY); } catch (e) { rec.map = null; rec.limitations.push('Street and building outlines could not be loaded: ' + clean(e.message, 120)); } }
       if ((ev.videoParts || 1) > 1) rec.limitations.unshift(`Only part 1 of ${ev.videoParts} of this recording was analysed.`);
       if (!rec.located) rec.limitations.unshift('No GPS location was saved with this recording: positions are relative to the recorder and the map is not tied to real streets.');
-      else if (!rec.headingKnown) rec.limitations.unshift('The direction the phone was pointing was not recorded: the map orientation is estimated.');
+      if (rec.headingSource === 'movement') rec.limitations.unshift('The phone’s compass direction was not recorded: the camera direction is estimated from the recorder’s movement.');
+      else if (rec.headingSource === 'none') rec.limitations.unshift('The direction the phone was pointing was not recorded: the map orientation is estimated.');
       Object.assign(rec, { status: 'ready', ref, builtAt: new Date().toISOString(), model: ai.model(), durationSeconds: ev.durationSeconds || 0 });
       await putJSON(key, rec); await audit('case-' + c.id, who, 'afia_reconstruction_built', ref, req);
     } catch (e) {

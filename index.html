@@ -995,7 +995,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   function rpbView(c,ref,R,host,st){
     var base=caseBase(c),mode='3d',ang=-.75,tilt=.52,showD=true,Z=1,follow=null,dead=false,raf=0,T=PL?PL.time():0,scope='moment',busy=false;
     var DUR=Math.max(R.durationSeconds||0,1,(R.chapters.length?R.chapters[R.chapters.length-1].end:0),(R.events.length?R.events[R.events.length-1].t+2:0));
-    var used={};var ENT=[{id:'rec',name:'Recorder',kind:'recorder',c:'#ffffff',k:R.recorder.k,src:R.located?'phone GPS':'reference point'}];var pi=0;
+    var used={};var ENT=[{id:'rec',name:'Recorder',kind:'recorder',c:'#ffffff',k:R.recorder.k,src:R.headingSource==='compass'?'phone GPS and compass':R.located?'phone GPS':'reference point'}];var pi=0;
     R.entities.forEach(function(e){var col;if(e.kind==='vehicle')col='#b9a8ff';else{var m=/Speaker ([A-Z])/.exec(e.speaker||'');var ix=m?m[1].charCodeAt(0)-65:-1;if(ix<0||used[ix]){while(used[pi])pi++;ix=pi}used[ix]=1;col=VOICE[ix%VOICE.length][1]}
       ENT.push({id:e.id,name:e.speaker&&e.kind==='person'?e.speaker:e.name,desc:e.name,kind:e.kind,c:col,k:e.k,src:e.description})});
     var CAMS=(R.cameras||[]).filter(function(x){return isFinite(x.x)});var MAPF=R.map||{buildings:[],roads:[]};
