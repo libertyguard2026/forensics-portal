@@ -9,8 +9,8 @@ setv(){ if grep -q "^$2=" "$1"; then sed -i "s|^$2=.*|$2=$3|" "$1"; else echo "$
 APORT="$(grep -E '^PORT=' "$APPENV" | tail -1 | cut -d= -f2 | tr -d '"'"'"' ')"; APORT="${APORT:-3000}"
 setv "$APPENV" DFIP_BRIDGE_KEY "$KEY"; setv "$DENV" DFIP_BRIDGE_KEY "$KEY"; setv "$DENV" APP_BRIDGE_URL "http://127.0.0.1:$APORT/internal/dfip"
 chmod 600 "$DENV"
-cd "$HOME/Liberty-guard-" && git pull --ff-only >/dev/null && pm2 restart liberty-guard >/dev/null
-cd "$DIR/.." && git pull --ff-only >/dev/null && pm2 restart dfip-api >/dev/null
+cd "$HOME/Liberty-guard-"; if ! git pull --ff-only >/dev/null; then echo "STOPPED: the app update could not be downloaded from GitHub. Send a screenshot of this."; exit 1; fi; pm2 restart liberty-guard >/dev/null
+cd "$DIR/.."; git pull --ff-only >/dev/null; pm2 restart dfip-api >/dev/null
 echo "Waiting for the app to start…"; for i in $(seq 1 60); do
   C="$(curl -s -o /dev/null -w '%{http_code}' -H "x-dfip-bridge-key: $KEY" "http://127.0.0.1:$APORT/internal/dfip/index" || true)"
   [ "$C" = "200" ] && { echo "DONE: evidence connection works."; exit 0; }; sleep 3; done
