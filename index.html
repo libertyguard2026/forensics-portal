@@ -747,6 +747,49 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .cs-foot{font-size:11px;color:#5d5a78;margin:14px 4px 0;text-align:center}
 .cs-none{padding:26px;color:#8b8899;text-align:center;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
 .ws-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#b9a8ff,#6f5bd8);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:10px;vertical-align:middle}
+/* ---------- sleek pieces shared by Discovery index, Requests, Reports ---------- */
+.sk-cap{display:flex;align-items:center;gap:8px;border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.sk-cap:focus-within{border-color:rgba(185,168,255,.5)}
+.sk-cap small{display:block;font-size:9px;letter-spacing:.14em;color:#7d79a0}
+.sk-cap input{-webkit-appearance:none;appearance:none;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fff;font:12.5px Arial,Helvetica,sans-serif;padding:0;margin:0;color-scheme:dark}
+.sk-cap input[type=text]{width:160px}.sk-cap input[type=date]{width:118px}.sk-cap input::placeholder{color:#5d5a78}
+.sk-chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.sk-chips button{border:0;background:none;border-radius:999px;padding:4px 10px;font:11px Arial,Helvetica,sans-serif;color:#8b8899;cursor:pointer;display:flex;align-items:center;gap:6px}.sk-chips i{width:6px;height:6px;border-radius:50%}.sk-chips button.on{background:#fff;color:#000}
+.cs .di-tip{border-color:rgba(185,168,255,.35);border-radius:14px;backdrop-filter:blur(10px)}
+.sk-st{font-size:10px;letter-spacing:.12em;border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.sk-st:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.sk-st.ok{color:#4ade80;background:rgba(74,222,128,.1)}.sk-st.rs{color:#f0b35e;background:rgba(240,179,94,.1)}.sk-st.dr{color:#b9a8ff;background:rgba(185,168,255,.1)}.sk-st.no{color:#f0857a;background:rgba(240,133,122,.1)}.sk-st.gy{color:#8b8899;background:rgba(255,255,255,.05)}
+.sk-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid #3a3850;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.cs-row.sel{background:rgba(185,168,255,.09);border-color:rgba(185,168,255,.45)}.cs-row.sel .sk-ck{background:#b9a8ff;border-color:#b9a8ff}
+.cs-row.sk-di{grid-template-columns:30px 1.5fr 1.1fr 1.1fr 160px 120px}
+.cs-row.sk-rq{grid-template-columns:1.4fr 1.3fr 1.6fr 150px 44px}
+.cs-row.sk-rl{grid-template-columns:1.4fr 1.15fr 150px 1.3fr 1fr 60px 90px}
+.sk-pdf{font-size:9px;letter-spacing:.1em;color:#b9a8ff;background:linear-gradient(145deg,rgba(185,168,255,.2),rgba(185,168,255,.05));box-shadow:inset 0 0 0 1px rgba(185,168,255,.35)}
+.sk-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}.sk-bar i{display:block;height:100%;border-radius:3px}
+.sk-trk{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sk-trk i{height:4px;border-radius:2px;background:rgba(255,255,255,.07)}.sk-trk i.t-d{background:#4ade80}.sk-trk i.t-c{background:#b9a8ff;box-shadow:0 0 8px rgba(185,168,255,.6)}.sk-trk i.t-x{background:#f0857a}
+.cs-ph b{white-space:nowrap}
+.cs-r1+.cs-lh{margin-top:22px}
+.sk-trl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:10px;color:#6f6b88;margin-top:5px}
+.sk-dock{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(22,20,36,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 30px rgba(185,168,255,.18);transition:opacity .3s,transform .3s;white-space:nowrap;z-index:40}
+.sk-dock.off{opacity:0;transform:translateX(-50%) translateY(20px);pointer-events:none}
+.sk-dock .t{font-size:12.5px;color:#fff}.sk-dock .x{background:none;border:0;color:#8b8899;font:12px Arial,Helvetica,sans-serif;cursor:pointer;padding:8px}
+.cs .rl-pb{display:flex;flex-direction:column;gap:5px}.cs .rl-pb span{font-size:12px;color:#fff}.cs .rl-pb small{color:#8b8899;font-size:11px}
+.cs-cf .cs-ti.sk-pdf{display:flex;align-items:center;justify-content:center}
+/* request form: glass panel like the dashboards */
+.rq-wiz{border:1px solid transparent!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(18,17,28,.94),rgba(8,8,13,.94)) padding-box,linear-gradient(140deg,rgba(185,168,255,.35),rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 70%,rgba(124,196,255,.22)) border-box!important;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rq-rail{background:rgba(255,255,255,.015)!important;border-right-color:rgba(255,255,255,.05)!important}
+/* Cases: smooth case wheel */
+.cs-wheel{display:flex;align-items:center;gap:12px}
+.cs-wcol{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.cs-find{display:flex;align-items:center;gap:6px;font-size:12px;color:#8b8899;border-bottom:1px solid transparent;padding:2px 0}
+.cs-find:focus-within{border-bottom-color:rgba(185,168,255,.6)}
+.cs-find input{-webkit-appearance:none;appearance:none;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fff;font:12px Arial,Helvetica,sans-serif;padding:0;margin:0;width:86px}
+.cs-find input::placeholder{color:#6f6b88}
+.cs-pos{font-size:10px;color:#5d5a78;letter-spacing:.08em;min-height:14px}
+.cs-view{position:relative;width:250px;height:104px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 66%,transparent 100%);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:0}
+.cs-view:active{cursor:grabbing}
+.cs-wi{position:absolute;left:0;right:0;top:50%;height:30px;margin-top:-15px;display:flex;align-items:center;gap:9px;padding:0 4px;font-size:12.5px;white-space:nowrap;will-change:transform,opacity;transform-origin:left center}
+.cs-wi i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.cs-wi b{font-weight:400;letter-spacing:.02em;color:#9a97ad}.cs-wi small{margin-left:auto;font-size:10.5px}
+.cs-wi.c{cursor:pointer}.cs-wi.c b{color:#fff;text-shadow:0 0 18px rgba(185,168,255,.55)}.cs-wi mark{background:none;color:#b9a8ff}
+.cs-msg{font-size:12px;color:#b9a8ff;min-height:0;margin:-12px 0 12px 2px}
 </style>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
 <div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button></div>
@@ -1030,13 +1073,23 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   function diDonut(parts,size,stroke,center){var r=(size-stroke)/2,c=2*Math.PI*r,o=0,tot=parts.reduce(function(a,p){return a+p[0]},0),s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#1c1a28" stroke-width="'+stroke+'"/>';
     if(tot)parts.forEach(function(p){if(!p[0])return;var len=c*p[0]/tot-(parts.filter(function(q){return q[0]}).length>1?3:0);s+='<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+p[1]+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+Math.max(0,len).toFixed(1)+' '+c.toFixed(1)+'" stroke-dashoffset="'+(-o).toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>';o+=c*p[0]/tot});
     return s+center+'</svg>'}
+  // ---------- shared sleek pieces (Discovery index, Requests, Reports) ----------
+  function skPills(vals,c){var mx=Math.max.apply(null,vals.concat([0]))||1;return '<div style="display:flex;align-items:flex-end;gap:4px;height:46px">'+(vals.length?vals:[0]).map(function(v){return '<i style="flex:1;border-radius:999px;height:'+(v?24+76*v/mx:10)+'%;background:'+(v?'linear-gradient(180deg,'+c+','+c+'44)':'rgba(255,255,255,.05)')+'"></i>'}).join('')+'</div>'}
+  function skStat(k,v,s,c){return '<div class="cs-g cs-stat"><span class="k">'+k+'</span><span class="v">'+v+'</span><span class="s">'+s+'</span><div class="c">'+c+'</div></div>'}
+  function skHero(hc,hk,ring,k,h,p,btn,id){return '<div class="cs-g cs-hero" style="--hc:'+hc+';--hk:'+hk+'">'+(ring||'')+'<div style="position:relative;z-index:1;min-width:0"><span class="k"><i></i>'+k+'</span><h4>'+h+'</h4><p>'+p+'</p>'+(btn?'<button type="button" class="cs-ghost" id="'+id+'">'+btn+' '+rqSvg('<path d="M9 6l6 6-6 6"/>','#fff',12)+'</button>':'')+'</div></div>'}
+  function skLegend(rows){return '<div style="width:100%;margin-top:10px">'+rows.map(function(x){return '<div class="cs-lg"><span><i style="background:'+x[1]+'"></i>'+x[0]+'</span><em>'+x[2]+'</em></div>'}).join('')+'</div>'}
+  function skTi(type,c){c=c||DIT[type]||'#8b8899';return '<span class="cs-ti" style="background:linear-gradient(145deg,'+c+'33,'+c+'0d);box-shadow:inset 0 0 0 1px '+c+'55">'+rqSvg(DII[type]||DII.Other,c,18)+'</span>'}
+  var SK_GO='<span class="cs-go" aria-hidden="true">'+'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>';
+  function skWrap(inner){return '<div class="cs"><div class="cs-gl a"></div><div class="cs-gl b"></div>'+inner+'</div>'}
+
+  // ---------- Discovery index (sleek) ----------
   function discoveryView(){if(!DI){var t=new Date(),f=new Date(t.getTime()-13*864e5);DI={from:diYmd(f),to:diYmd(t),area:'',res:null,cf:'All',sel:{},err:''}}
     var m=$('ws-main');
-    m.innerHTML='<div class="di-hd"><div><h3>Discovery index</h3><p>Bystander recordings only. Details are limited until a case request is approved.</p></div>'+
-      '<form class="di-ctl" id="di-f"><label class="di-pl">'+rqSvg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','#b9a8ff',14)+'<span><small>GENERAL AREA</small><input type="text" id="di-area" value="'+esc(DI.area)+'" placeholder="Neighbourhood or city" autocomplete="off"></span></label>'+
-      '<label class="di-pl">'+rqSvg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','#b9a8ff',14)+'<span><small>FROM</small><input type="date" id="di-from" value="'+DI.from+'"></span></label>'+
-      '<label class="di-pl"><span><small>TO</small><input type="date" id="di-to" value="'+DI.to+'"></span></label>'+
-      '<button type="submit" class="di-sbtn">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#000',14)+'Search</button></form></div><p class="di-err" id="di-err" role="status"></p><div id="di-body"></div>';
+    m.innerHTML=skWrap('<div class="cs-hd"><div><h3>Discovery index <span class="cs-cnt" id="di-cnt">'+(DI.res?DI.res.length:'·')+'</span></h3><p>Bystander recordings only. Details are limited until a case request is approved.</p></div>'+
+      '<form class="cs-ctl" id="di-f"><label class="sk-cap">'+rqSvg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','#b9a8ff',14)+'<span><small>GENERAL AREA</small><input type="text" id="di-area" value="'+esc(DI.area)+'" placeholder="Neighbourhood or city" autocomplete="off"></span></label>'+
+      '<label class="sk-cap">'+rqSvg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','#b9a8ff',14)+'<span><small>FROM</small><input type="date" id="di-from" value="'+DI.from+'"></span></label>'+
+      '<label class="sk-cap"><span><small>TO</small><input type="date" id="di-to" value="'+DI.to+'"></span></label>'+
+      '<button type="submit" class="cs-nb">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#000',14)+'Search</button></form></div><p class="di-err" id="di-err" role="status"></p><div id="di-body"></div>');
     $('di-f').onsubmit=function(e){e.preventDefault();var a=$('di-area').value.trim(),f=$('di-from').value,t=$('di-to').value,er=$('di-err');
       if(!f||!t||f>t){er.textContent='Choose a start date before the end date.';return}if(diDays(f,t)>92){er.textContent='Search up to 92 days at a time.';return}
       er.textContent='';DI.area=a;DI.from=f;DI.to=t;DI.sel={};diSearch()};
@@ -1046,90 +1099,93 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       if(x.st===401){b.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
       if(x.st!==200){b.innerHTML='<p class="ws-msg">The Discovery index is not available right now. Try again shortly.</p>';return}
       DI.res=(x.j.results||[]).map(function(r){r.h=diHour(r);r.day=r.h.day||r.date;return r});diRender()}).catch(function(){b.innerHTML='<p class="ws-msg">The Discovery index is not available right now. Try again shortly.</p>'})}
-  function diRender(){var b=$('di-body');if(!b)return;var R=DI.res||[],L='#b9a8ff';
-    if(!R.length){b.innerHTML='<div class="di-card di-empty">No bystander recordings match this search.</div>';return}
+  function diRender(){var b=$('di-body');if(!b)return;var R=DI.res||[];var cn=$('di-cnt');if(cn)cn.textContent=R.length;
+    if(!R.length){b.innerHTML='<div class="cs-none">No bystander recordings match this search.</div>';return}
     var nd=diDays(DI.from,DI.to),days=[],i;for(i=0;i<nd;i++)days.push(diYmd(new Date(Date.parse(DI.from+'T12:00:00')+i*864e5)));
-    var per=days.map(function(d){return R.filter(function(r){return r.day===d}).length}),avail=R.filter(function(r){return !r.restricted}).length,dw=per.filter(Boolean).length,tot=R.reduce(function(a,r){return a+(r.durationSeconds||0)},0);
+    var per=days.map(function(d){return R.filter(function(r){return r.day===d}).length}),avail=R.filter(function(r){return !r.restricted}).length,rs=R.length-avail,dw=per.filter(Boolean).length,tot=R.reduce(function(a,r){return a+(r.durationSeconds||0)},0);
     var foot=[],acc=0;days.forEach(function(d){R.forEach(function(r){if(r.day===d)acc+=r.durationSeconds||0});foot.push(acc)});
     var cnt={};R.forEach(function(r){cnt[r.type]=(cnt[r.type]||0)+1});var ks=Object.keys(DIT).filter(function(t){return cnt[t]});if(DI.cf!=='All'&&!cnt[DI.cf])DI.cf='All';
-    b.innerHTML='<div class="di-kpis">'+
-      '<div class="di-card di-kpi"><span class="di-kl">RECORDINGS FOUND</span><span class="di-kv">'+R.length+'</span><span class="di-ks">in this search</span><div class="di-kc">'+diSpark(per,200,54,L)+'</div></div>'+
-      '<div class="di-card di-kpi split"><div style="flex:1;min-width:0"><span class="di-kl">AVAILABLE</span><div class="di-kv">'+avail+' of '+R.length+'</div><span class="di-ks">'+(R.length-avail?(R.length-avail)+' restricted (sensitive)':'None restricted')+'</span></div>'+diDonut([[avail,'#4ade80'],[R.length-avail,'#f0b35e']],92,10,'<text x="46" y="51" text-anchor="middle" fill="#fff" font-size="17" font-family="Arial">'+Math.round(100*avail/R.length)+'%</text>')+'</div>'+
-      '<div class="di-card di-kpi"><span class="di-kl">DAYS WITH RECORDINGS</span><span class="di-kv">'+dw+'</span><span class="di-ks">of '+nd+' days searched</span><div class="di-kc">'+diBars(per,54,L)+'</div></div>'+
-      '<div class="di-card di-kpi"><span class="di-kl">TOTAL FOOTAGE</span><span class="di-kv">'+diDur(tot)+'</span><span class="di-ks">'+(tot>=3600?'hours':'minutes')+' across all recordings</span><div class="di-kc">'+diSpark(foot,200,54,'#7cc4ff')+'</div></div></div>'+
-      '<div class="di-row2"><div class="di-card di-ch"><div class="di-chh"><b>Recordings per day</b><div class="di-tabs" id="di-tabs"></div></div><div class="di-plot" id="di-plot"></div></div>'+
-      '<div class="di-card di-ch"><div class="di-chh"><b>Incident types</b></div><div style="display:flex;justify-content:center">'+diDonut(ks.map(function(t){return [cnt[t],DIT[t]]}),150,14,'<text x="75" y="74" text-anchor="middle" fill="#fff" font-size="24" font-family="Arial">'+R.length+'</text><text x="75" y="93" text-anchor="middle" fill="#8b8899" font-size="11" font-family="Arial">recordings</text>')+'</div><div class="di-leg">'+ks.map(function(t){return '<div class="di-lg"><span><i style="background:'+DIT[t]+'"></i>'+t+'</span><em>'+cnt[t]+'</em></div>'}).join('')+'</div></div></div>'+
-      '<div class="di-card di-tbl"><div class="di-th"><b>Recordings</b><div class="di-req"><span id="di-sc"></span><button type="button" class="di-go" id="di-go">Start a case request'+rqSvg('<path d="M9 6l6 6-6 6"/>','#000',14)+'</button></div></div><div id="di-rows"></div><p class="di-note">Every search is recorded in the audit log. Search only for what your investigation needs.</p></div>';
+    b.innerHTML='<div class="cs-r1">'+skHero('rgba(74,222,128,.18)','#4ade80',csRing(avail/R.length,96,9,'#4ade80',avail+'/'+R.length,'available'),'EVIDENCE AVAILABLE',avail+' of '+R.length+' recording'+(R.length===1?'':'s'),rs?rs+(rs===1?' is':' are')+' restricted (sensitive). Requests that include '+(rs===1?'it':'them')+' go to a Liberty Guard reviewer.':'None restricted.')+
+        skStat('RECORDINGS FOUND',R.length,'in this search',csCurve(per,'#b9a8ff'))+skStat('DAYS WITH RECORDINGS',dw,'of '+nd+' days searched',skPills(per.length>31?per.slice(-31):per,'#b9a8ff'))+skStat('TOTAL FOOTAGE',diDur(tot),(tot>=3600?'hours':'minutes')+' across all recordings',csCurve(foot,'#7cc4ff'))+'</div>'+
+      '<div class="cs-r2"><div class="cs-g cs-pn"><div class="cs-ph"><b>Recordings per day</b><div class="sk-chips" id="di-tabs"></div></div><div class="di-plot" id="di-plot"></div></div>'+
+        '<div class="cs-g cs-pn"><div class="cs-ph"><b>Incident types</b></div><div class="cs-stw">'+diDonut(ks.map(function(t){return [cnt[t],DIT[t]]}),150,12,'<text x="75" y="76" text-anchor="middle" fill="#fff" font-size="28" font-family="Arial">'+R.length+'</text><text x="75" y="95" text-anchor="middle" fill="#8b8899" font-size="11" font-family="Arial">recordings</text>')+skLegend(ks.map(function(t){return [t,DIT[t],cnt[t]]}))+'</div></div></div>'+
+      '<div class="cs-lh"><b>Recordings</b><span style="font-size:11.5px;color:#8b8899">Newest first · click to select</span></div><div class="cs-list" id="di-rows"></div><p class="cs-foot">Every search is recorded in the audit log. Search only for what your investigation needs.</p>'+
+      '<div class="sk-dock off" id="di-dock"><span class="t" id="di-sc"></span><button type="button" class="x" id="di-clr">Clear</button><button type="button" class="cs-nb" id="di-go" style="min-height:38px">Start a case request'+rqSvg('<path d="M9 6l6 6-6 6"/>','#000',14)+'</button></div>';
     $('di-go').onclick=function(){var s=Object.keys(DI.sel).filter(function(k){return DI.sel[k]});if(!s.length)return;RQ=rqNew();RQ.f.mode='bystander';RQ.f.refs=s.slice(0,20);DI.sel={};wsTab('requests')};
+    $('di-clr').onclick=function(){DI.sel={};diParts(days,ks)};
     diParts(days,ks)}
   function diParts(days,ks){var R=DI.res,cf=DI.cf;
-    $('di-tabs').innerHTML=['All'].concat(ks).map(function(t){return '<button type="button" class="di-tab'+(t===cf?' on':'')+'" data-c="'+esc(t)+'">'+(t==='All'?'':'<i style="background:'+DIT[t]+'"></i>')+t+'</button>'}).join('');
-    var W=620,H=220,pl=28,pb=24,n=days.length,bw=(W-pl)/n,rows=R.filter(function(r){return cf==='All'||r.type===cf}),per=days.map(function(d){return rows.filter(function(r){return r.day===d})}),mx=Math.max(2,Math.max.apply(null,per.map(function(p){return p.length}))),step=Math.ceil(n/12),o='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Recordings per day">';
-    var gs=mx<=4?1:Math.ceil(mx/4);for(var g=0;g<=mx;g+=gs){var y=H-pb-(H-pb-14)*g/mx;o+='<line x1="'+pl+'" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#1c1a28"/><text x="'+(pl-8)+'" y="'+(y+4).toFixed(1)+'" fill="#6f6b88" font-size="10" text-anchor="end" font-family="Arial">'+g+'</text>'}
-    per.forEach(function(rs,i){var x=pl+i*bw+bw*.2,w=Math.max(2,bw*.6),base=H-pb,hg=(H-pb-14)/mx;
+    $('di-tabs').innerHTML=['All'].concat(ks).map(function(t){return '<button type="button" class="'+(t===cf?'on':'')+'" data-c="'+esc(t)+'">'+(t==='All'?'':'<i style="background:'+DIT[t]+'"></i>')+t+'</button>'}).join('');
+    var W=620,H=ks.length>5?290:210,pl=28,pb=24,n=days.length,bw=(W-pl)/n,rows=R.filter(function(r){return cf==='All'||r.type===cf}),per=days.map(function(d){return rows.filter(function(r){return r.day===d})}),mx=Math.max(2,Math.max.apply(null,per.map(function(p){return p.length}))),step=Math.ceil(n/12),o='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Recordings per day">';
+    var gs=mx<=4?1:Math.ceil(mx/4);for(var g=0;g<=mx;g+=gs){var y=H-pb-(H-pb-14)*g/mx;o+='<line x1="'+pl+'" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.05)"/><text x="'+(pl-8)+'" y="'+(y+4).toFixed(1)+'" fill="#5d5a78" font-size="10" text-anchor="end" font-family="Arial">'+g+'</text>'}
+    per.forEach(function(rs,i){var w=Math.max(2,bw*.5),x=pl+i*bw+(bw-w)/2,base=H-pb,hg=(H-pb-14)/mx;
       o+='<rect class="di-hit" data-i="'+i+'" x="'+(pl+i*bw).toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+(H-pb)+'" fill="transparent"/>';
-      rs.forEach(function(r){var hh=Math.max(1,hg-(hg>6?3:0));o+='<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="'+Math.min(5,w/2).toFixed(1)+'" fill="'+DIT[r.type]+'" opacity=".9" pointer-events="none"/>';base-=hg});
-      if(i%step===0)o+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-6)+'" fill="#6f6b88" font-size="10" text-anchor="middle" font-family="Arial">'+new Date(days[i]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</text>'});
+      rs.forEach(function(r){var hh=Math.max(1,hg-(hg>6?3:0));o+='<rect x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="'+Math.min(w/2,hh/2).toFixed(1)+'" fill="'+DIT[r.type]+'" pointer-events="none"/>';base-=hg});
+      if(i%step===0)o+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-6)+'" fill="#5d5a78" font-size="10" text-anchor="middle" font-family="Arial">'+new Date(days[i]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</text>'});
     var P=$('di-plot');P.innerHTML=o+'</svg><div class="di-tip" id="di-tip"></div>';var tip=$('di-tip');
     [].forEach.call(P.querySelectorAll('.di-hit'),function(e){var show=function(){var i=+e.getAttribute('data-i'),rs=per[i],pr=P.getBoundingClientRect(),er=e.getBoundingClientRect();
       tip.innerHTML='<b>'+esc(new Date(days[i]+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))+'</b><div class="big">'+rs.length+' recording'+(rs.length===1?'':'s')+'</div>'+rs.map(function(r){return '<div>'+esc(r.h.txt||'')+' · '+esc(r.type)+'</div>'}).join('');
       var left=er.left-pr.left+er.width+6;if(left>pr.width-180)left=Math.max(0,er.left-pr.left-180);tip.style.left=left+'px';tip.style.top='10px';tip.style.opacity=1};e.onmouseenter=show;e.onclick=show;e.onmouseleave=function(){tip.style.opacity=0}});
-    $('di-rows').innerHTML='<div class="di-r h"><span></span><span>REFERENCE</span><span>DATE AND TIME</span><span>GENERAL AREA</span><span>LENGTH</span><span>EVIDENCE</span></div>'+rows.map(function(r){var s=DI.sel[r.ref],c=DIT[r.type]||'#8b8899',dl=new Date(r.day+'T12:00:00');
-      return '<div class="di-r'+(s?' sel':'')+'" data-r="'+esc(r.ref)+'" role="checkbox" aria-checked="'+!!s+'" tabindex="0"><span class="di-ck">'+(s?rqSvg('<path d="M5 12l5 5 9-10"/>','#000',11):'')+'</span><div class="di-rf"><span class="di-ti" style="border-color:'+c+'66;background:'+c+'18">'+rqSvg(DII[r.type]||DII.Other,c,16)+'</span><div><b>'+esc(r.ref)+'</b><small>'+esc(r.type)+'</small></div></div>'+
-        '<span>'+esc(dl.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))+'<span class="di-sub">'+esc([r.h.wd,r.h.txt].filter(Boolean).join(' · '))+'</span></span><span>'+esc(r.area)+'</span>'+
-        '<div class="di-wv"><span>'+diDur(r.durationSeconds)+'</span>'+(r.levels&&r.levels.length>1?'<div style="width:90px">'+diSpark(r.levels,90,24,c)+'</div>':'')+'</div><span class="di-av'+(r.restricted?' x':'')+'">'+(r.restricted?'RESTRICTED':'AVAILABLE')+'</span></div>'}).join('');
-    var n2=Object.keys(DI.sel).filter(function(k){return DI.sel[k]}).length;$('di-sc').textContent=n2+' selected';$('di-go').classList.toggle('off',!n2);
+    $('di-rows').innerHTML=rows.map(function(r){var s=DI.sel[r.ref],c=DIT[r.type]||'#8b8899',dl=new Date(r.day+'T12:00:00');
+      return '<div class="cs-row go sk-di'+(s?' sel':'')+'" data-r="'+esc(r.ref)+'" role="checkbox" aria-checked="'+!!s+'" tabindex="0"><span class="sk-ck">'+(s?rqSvg('<path d="M5 12l5 5 9-10"/>','#000',11):'')+'</span><div class="cs-cf">'+skTi(r.type)+'<div style="min-width:0"><b>'+esc(r.ref)+'</b><span class="cs-sub">'+esc(r.type)+'</span></div></div>'+
+        '<span style="color:#fff">'+esc(dl.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))+'<span class="cs-sub">'+esc([r.h.wd,r.h.txt].filter(Boolean).join(' · '))+'</span></span><span class="cs-bas">'+esc(r.area)+'</span>'+
+        '<div class="di-wv"><span>'+diDur(r.durationSeconds)+'</span>'+(r.levels&&r.levels.length>1?'<div style="width:90px">'+csCurve(r.levels,c)+'</div>':'')+'</div><span><span class="sk-st '+(r.restricted?'rs':'ok')+'">'+(r.restricted?'RESTRICTED':'AVAILABLE')+'</span></span></div>'}).join('');
+    var n2=Object.keys(DI.sel).filter(function(k){return DI.sel[k]}).length;$('di-sc').textContent=n2+' recording'+(n2===1?'':'s')+' selected';$('di-dock').classList.toggle('off',!n2);
     [].forEach.call(document.querySelectorAll('#di-tabs [data-c]'),function(e){e.onclick=function(){DI.cf=e.getAttribute('data-c');diParts(days,ks)}});
     [].forEach.call(document.querySelectorAll('#di-rows [data-r]'),function(e){var t=function(){var k=e.getAttribute('data-r');DI.sel[k]=!DI.sel[k];diParts(days,ks)};e.onclick=t;e.onkeydown=function(ev){if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();t()}}})}
-  // ---------- Reports page (every CDFIR across the investigator's cases) ----------
+
+  // ---------- Reports (sleek) ----------
   var RP={tab:'All',q:''};
   function rpStatus(r){return r.latest.status==='generating'?'generating':r.shown?r.shown.status:'failed'}
   function rpWeek(d){d=new Date(d);d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.toISOString().slice(0,10)}
   function rpFp(h){h=String(h||'');return h?h.slice(0,4)+' '+h.slice(4,8)+' … '+h.slice(-4):'—'}
   function reportsView(){var m=$('ws-main');
-    m.innerHTML='<div class="di-hd"><div><h3>Reports</h3><p>Every Comprehensive Digital Forensic Intelligence Report (CDFIR) across your cases.</p></div><label class="di-pl rl-srch">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#b9a8ff',14)+'<input type="text" id="rl-q" value="'+esc(RP.q)+'" placeholder="Search report or case number" autocomplete="off"></label></div><div id="rl-body"><p class="ws-msg">Loading…</p></div>';
+    m.innerHTML=skWrap('<div class="cs-hd"><div><h3>Reports <span class="cs-cnt" id="rl-cnt">·</span></h3><p>Every Comprehensive Digital Forensic Intelligence Report (CDFIR) across your cases.</p></div><div class="cs-ctl"><label class="sk-cap">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#b9a8ff',14)+'<input type="text" id="rl-q" value="'+esc(RP.q)+'" placeholder="Search report or case number" autocomplete="off" style="width:200px"></label></div></div><div id="rl-body"><p class="ws-msg">Loading…</p></div>');
     getJ('reports').then(function(j){if(WS.tab!=='reports')return;var b=$('rl-body');
       if(!j){b.innerHTML='<p class="ws-msg">Reports could not be loaded. Try again shortly.</p>';return}
-      RP.data=j.reports||[];RP.weeks=j.weeks||{};
-      if(!RP.data.length){b.innerHTML='<div class="di-card di-empty">No reports yet. Open a case and generate its report from the Report tab.</div>';return}
-      rpRender();$('rl-q').oninput=function(){RP.q=this.value;rpRows()}})}
-  function rpRender(){var R=RP.data,b=$('rl-body'),wk=[],i;
+      RP.data=j.reports||[];RP.weeks=j.weeks||{};$('rl-cnt').textContent=RP.data.length;
+      if(!RP.data.length){b.innerHTML='<div class="cs-none">No reports yet. Open a case and generate its report from the Report tab.</div>';return}
+      rlRender();$('rl-q').oninput=function(){RP.q=this.value;rlRows()}})}
+  function rlRender(){var R=RP.data,b=$('rl-body'),wk=[],i;
     for(i=7;i>=0;i--)wk.push(rpWeek(Date.now()-i*7*864e5));
     var G=wk.map(function(w){var x=RP.weeks[w]||{};return [x.generated||0,x.issued||0,x.exported||0]});
     var st={issued:0,draft:0,generating:0,failed:0};R.forEach(function(r){st[rpStatus(r)]++});
-    var vers=R.reduce(function(a,r){return a+r.versions},0),tv=R.reduce(function(a,r){return a+r.toVerify},0),tvR=R.filter(function(r){return r.toVerify>0}).length,ex=R.reduce(function(a,r){return a+r.exports},0);
+    var vers=R.reduce(function(a,r){return a+r.versions},0),ex=R.reduce(function(a,r){return a+r.exports},0);
     var cum=function(k){var a=0;return G.map(function(g){a+=g[k];return a})};
-    b.innerHTML='<div class="di-kpis">'+
-      '<div class="di-card di-kpi"><span class="di-kl">REPORTS</span><span class="di-kv">'+R.length+'</span><span class="di-ks">one per case · '+vers+' version'+(vers===1?'':'s')+' in total</span><div class="di-kc">'+diSpark(cum(0),200,54,'#b9a8ff')+'</div></div>'+
-      '<div class="di-card di-kpi split"><div style="flex:1;min-width:0"><span class="di-kl">ISSUED</span><div class="di-kv">'+st.issued+' of '+R.length+'</div><span class="di-ks">locked with a SHA-256 fingerprint</span></div>'+diDonut([[st.issued,'#4ade80'],[R.length-st.issued,'#b9a8ff']],88,10,'<text x="44" y="49" text-anchor="middle" fill="#fff" font-size="16" font-family="Arial">'+Math.round(100*st.issued/R.length)+'%</text>')+'</div>'+
-      '<div class="di-card di-kpi"><span class="di-kl">FINDINGS TO VERIFY</span><span class="di-kv">'+tv+'</span><span class="di-ks">in '+tvR+' report'+(tvR===1?'':'s')+'</span><div class="di-kc">'+diBars(R.map(function(r){return r.toVerify}),54,'#b9a8ff')+'</div></div>'+
-      '<div class="di-card di-kpi"><span class="di-kl">PDF EXPORTS</span><span class="di-kv">'+ex+'</span><span class="di-ks">every export recorded in the audit log</span><div class="di-kc">'+diSpark(cum(2),200,54,'#7cc4ff')+'</div></div></div>'+
-      '<div class="di-row2"><div class="di-card di-ch"><div class="di-chh"><b>Report activity</b><div class="rl-lgs"><span><i style="background:#b9a8ff"></i>Versions generated</span><span><i style="background:#4ade80"></i>Issued</span><span><i style="background:#7cc4ff"></i>Exported</span></div></div><div class="di-plot" id="rl-plot"></div></div>'+
-      '<div class="di-card di-ch"><div class="di-chh"><b>Report status</b></div><div style="display:flex;justify-content:center">'+diDonut([[st.issued,'#4ade80'],[st.draft,'#b9a8ff'],[st.generating,'#f0b35e'],[st.failed,'#f0857a']],150,14,'<text x="75" y="74" text-anchor="middle" fill="#fff" font-size="24" font-family="Arial">'+R.length+'</text><text x="75" y="93" text-anchor="middle" fill="#8b8899" font-size="11" font-family="Arial">report'+(R.length===1?'':'s')+'</text>')+'</div><div class="di-leg">'+
-        [['Issued','#4ade80',st.issued],['Draft','#b9a8ff',st.draft],['Being generated','#f0b35e',st.generating]].concat(st.failed?[['Generation failed','#f0857a',st.failed]]:[]).map(function(x){return '<div class="di-lg"><span><i style="background:'+x[1]+'"></i>'+x[0]+'</span><em>'+x[2]+'</em></div>'}).join('')+'</div></div></div>'+
-      '<div class="di-card di-tbl"><div class="di-th"><b>All reports</b><div class="di-tabs" id="rl-tabs"></div></div><div id="rl-rows"></div><p class="di-note">Issued versions are locked. To change an issued report, open it and generate a new version.</p></div>';
-    var W=620,H=210,pl=26,pb=24,gw=(W-pl)/wk.length,mx=Math.max(3,Math.max.apply(null,G.map(function(g){return Math.max.apply(null,g)}))),C=['#b9a8ff','#4ade80','#7cc4ff'],o='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Report activity per week">',gs=Math.ceil(mx/4);
-    for(var g=0;g<=mx;g+=gs){var y=H-pb-(H-pb-14)*g/mx;o+='<line x1="'+pl+'" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#1c1a28"/><text x="'+(pl-8)+'" y="'+(y+4).toFixed(1)+'" fill="#6f6b88" font-size="10" text-anchor="end" font-family="Arial">'+g+'</text>'}
+    var top=R.filter(function(r){return r.toVerify>0&&r.open}).sort(function(a,b){return b.toVerify-a.toVerify})[0],hero;
+    if(top)hero=skHero('rgba(185,168,255,.22)','#b9a8ff',csRing((top.findings-top.toVerify)/Math.max(1,top.findings),96,9,'#b9a8ff',String(top.toVerify),'to verify'),'FINDINGS TO VERIFY',esc(top.reportNo),esc((top.classification?top.classification+' · ':'')+top.caseNumber)+'. '+top.toVerify+' AI finding'+(top.toVerify===1?' needs':'s need')+' a person to verify '+(top.toVerify===1?'it':'them')+' before the report can be issued.','Continue report','rl-hgo');
+    else hero=skHero('rgba(74,222,128,.18)','#4ade80',csRing(1,96,9,'#4ade80','✓',null),'ALL FINDINGS VERIFIED','Nothing waiting','Every AI finding in your open reports has been checked by a person.');
+    b.innerHTML='<div class="cs-r1">'+hero+skStat('REPORTS',R.length,'one per case · '+vers+' version'+(vers===1?'':'s')+' in total',csCurve(cum(0),'#b9a8ff'))+
+        '<div class="cs-g cs-stat" style="flex-direction:row;align-items:center;gap:12px"><div style="flex:1;min-width:0"><span class="k">ISSUED</span><span class="v" style="display:block">'+st.issued+' of '+R.length+'</span><span class="s">locked with a SHA-256 fingerprint</span></div>'+csRing(st.issued/R.length,78,8,'#4ade80',Math.round(100*st.issued/R.length)+'%')+'</div>'+
+        skStat('PDF EXPORTS',ex,'every export recorded in the audit log',csCurve(cum(2),'#7cc4ff'))+'</div>'+
+      '<div class="cs-r2"><div class="cs-g cs-pn"><div class="cs-ph"><b>Report activity</b><span class="rl-lgs"><span><i style="background:#b9a8ff"></i>Versions generated</span><span><i style="background:#4ade80"></i>Issued</span><span><i style="background:#7cc4ff"></i>Exported</span></span></div><div class="di-plot" id="rl-plot"></div></div>'+
+      '<div class="cs-g cs-pn"><div class="cs-ph"><b>Report status</b></div><div class="cs-stw">'+diDonut([[st.issued,'#4ade80'],[st.draft,'#b9a8ff'],[st.generating,'#f0b35e'],[st.failed,'#f0857a']],150,12,'<text x="75" y="76" text-anchor="middle" fill="#fff" font-size="28" font-family="Arial">'+R.length+'</text><text x="75" y="95" text-anchor="middle" fill="#8b8899" font-size="11" font-family="Arial">report'+(R.length===1?'':'s')+'</text>')+
+        skLegend([['Issued','#4ade80',st.issued],['Draft','#b9a8ff',st.draft],['Being generated','#f0b35e',st.generating]].concat(st.failed?[['Generation failed','#f0857a',st.failed]]:[]))+'</div></div></div>'+
+      '<div class="cs-lh"><b>All reports</b><div class="cs-seg" id="rl-tabs"></div></div><div class="cs-list" id="rl-rows"></div><p class="cs-foot">Issued versions are locked. To change an issued report, open it and generate a new version.</p>';
+    var hb=$('rl-hgo');if(hb)hb.onclick=function(){rlOpen(top.caseId,hb)};
+    var W=620,H=200,pl=26,pb=24,gw=(W-pl)/wk.length,mx=Math.max(2,Math.max.apply(null,G.map(function(g){return Math.max.apply(null,g)}))),C=['#b9a8ff','#4ade80','#7cc4ff'],o='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Report activity per week">',gs=Math.ceil(mx/4);
+    for(var g=0;g<=mx;g+=gs){var y=H-pb-(H-pb-14)*g/mx;o+='<line x1="'+pl+'" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.05)"/><text x="'+(pl-8)+'" y="'+(y+4).toFixed(1)+'" fill="#5d5a78" font-size="10" text-anchor="end" font-family="Arial">'+g+'</text>'}
     var lab=function(w){return new Date(w+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-    wk.forEach(function(w,i){var bw=gw*.18,x0=pl+i*gw+gw*.18;o+='<rect class="rl-hit" data-i="'+i+'" x="'+(pl+i*gw).toFixed(1)+'" y="0" width="'+gw.toFixed(1)+'" height="'+(H-pb)+'" fill="transparent"/>';
-      G[i].forEach(function(v,k){var h=Math.max(2,(H-pb-14)*v/mx);o+='<rect x="'+(x0+k*(bw+4)).toFixed(1)+'" y="'+(H-pb-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+Math.min(4,bw/2).toFixed(1)+'" fill="'+(v?C[k]:'#1c1a28')+'" pointer-events="none"/>'});
-      o+='<text x="'+(pl+i*gw+gw/2).toFixed(1)+'" y="'+(H-6)+'" fill="#6f6b88" font-size="10" text-anchor="middle" font-family="Arial">'+lab(w)+'</text>'});
+    wk.forEach(function(w,i){var bw=gw*.15,x0=pl+i*gw+gw*.22;o+='<rect class="rl-hit" data-i="'+i+'" x="'+(pl+i*gw).toFixed(1)+'" y="0" width="'+gw.toFixed(1)+'" height="'+(H-pb)+'" fill="transparent"/>';
+      G[i].forEach(function(v,k){var h=Math.max(6,(H-pb-14)*v/mx);o+='<rect x="'+(x0+k*(bw+4)).toFixed(1)+'" y="'+(H-pb-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+(bw/2).toFixed(1)+'" fill="'+(v?C[k]:'rgba(255,255,255,.05)')+'" pointer-events="none"/>'});
+      o+='<text x="'+(pl+i*gw+gw/2).toFixed(1)+'" y="'+(H-6)+'" fill="#5d5a78" font-size="10" text-anchor="middle" font-family="Arial">'+lab(w)+'</text>'});
     var P=$('rl-plot');P.innerHTML=o+'</svg><div class="di-tip" id="rl-tip"></div>';var tip=$('rl-tip');
     [].forEach.call(P.querySelectorAll('.rl-hit'),function(e){var sh=function(){var i=+e.getAttribute('data-i'),pr=P.getBoundingClientRect(),er=e.getBoundingClientRect();tip.innerHTML='<b>Week of '+esc(lab(wk[i]))+'</b>'+G[i][0]+' generated<br>'+G[i][1]+' issued<br>'+G[i][2]+' exported';var l=er.left-pr.left+er.width*.8;if(l>pr.width-170)l=Math.max(0,er.left-pr.left-160);tip.style.left=l+'px';tip.style.top='10px';tip.style.opacity=1};e.onmouseenter=sh;e.onclick=sh;e.onmouseleave=function(){tip.style.opacity=0}});
-    rpRows()}
-  function rpRows(){var t=$('rl-tabs'),rw=$('rl-rows');if(!t||!rw)return;var q=RP.q.trim().toLowerCase();
-    t.innerHTML=['All','Drafts','Issued','Needs verification'].map(function(x){return '<button type="button" class="di-tab'+(x===RP.tab?' on':'')+'" data-t="'+x+'">'+x+'</button>'}).join('');
+    rlRows()}
+  function rlOpen(id,btn){if(btn)btn.disabled=true;getJ('cases').then(function(j){var c=j&&(j.cases||[]).filter(function(x){return x.id===id})[0];if(!c||!c.access){if(btn){btn.disabled=false;btn.textContent='Access ended'}return}
+    WS.tab='cases';[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')==='cases')});openCase(c,null,'report')})}
+  function rlRows(){var t=$('rl-tabs'),rw=$('rl-rows');if(!t||!rw)return;var q=RP.q.trim().toLowerCase();
+    t.innerHTML=['All','Drafts','Issued','Needs verification'].map(function(x){return '<button type="button" class="'+(x===RP.tab?'on':'')+'" data-t="'+x+'">'+x+'</button>'}).join('');
     var rows=RP.data.filter(function(r){var s=rpStatus(r);return (RP.tab==='All'||(RP.tab==='Drafts'&&s==='draft')||(RP.tab==='Issued'&&s==='issued')||(RP.tab==='Needs verification'&&r.toVerify>0))&&(!q||String(r.reportNo).toLowerCase().indexOf(q)>=0||String(r.caseNumber).toLowerCase().indexOf(q)>=0)});
-    var SL={issued:'ISSUED',draft:'DRAFT',generating:'BEING GENERATED',failed:'GENERATION FAILED'};
-    rw.innerHTML='<div class="rl-r h"><span>REPORT</span><span>CASE</span><span>LATEST VERSION</span><span>FINDINGS VERIFIED</span><span>FINGERPRINT</span><span>EXPORTS</span><span></span></div>'+(rows.length?rows.map(function(r,i){var s=rpStatus(r),v=r.latest.status==='generating'?r.latest.v:(r.shown?r.shown.v:r.latest.v),done=r.findings-r.toVerify,pc=r.findings?done/r.findings:1,full=!r.toVerify;
-      return '<div class="rl-r"><div class="rl-rf"><span class="rl-doc">PDF</span><div style="min-width:0"><b>'+esc(r.reportNo)+'</b><span class="di-sub">Updated '+esc(dateTxt(r.updatedAt))+'</span></div></div><span>'+esc(r.caseNumber)+(r.classification?'<span class="di-sub">'+esc(r.classification)+'</span>':'')+'</span>'+
-        '<span><span class="rl-st '+s+'">V'+v+' · '+SL[s]+'</span></span>'+
-        '<div class="rl-pb">'+(r.findings?'<span>'+done+' of '+r.findings+' <small>'+(full?'all verified':r.toVerify+' to verify')+'</small></span><div class="rl-bar"><i style="width:'+(pc*100).toFixed(0)+'%;background:'+(full?'#4ade80':'#b9a8ff')+'"></i></div>':'<small>No AI findings</small>')+'</div>'+
-        '<span class="rl-fp">'+(s==='issued'?esc(rpFp(r.shown.sha256)):'—')+'</span><span>'+r.exports+'</span>'+
-        (r.open?'<button type="button" class="rl-open'+(s==='issued'?'':' p')+'" data-o="'+esc(r.caseId)+'">'+(s==='issued'?'Open':'Continue')+' ›</button>':'<span class="rl-ended">Access ended</span>')+'</div>'}).join(''):'<p class="di-empty">No reports match.</p>');
-    [].forEach.call(t.querySelectorAll('[data-t]'),function(e){e.onclick=function(){RP.tab=e.getAttribute('data-t');rpRows()}});
-    [].forEach.call(rw.querySelectorAll('[data-o]'),function(e){e.onclick=function(){var id=e.getAttribute('data-o');e.disabled=true;getJ('cases').then(function(j){var c=j&&(j.cases||[]).filter(function(x){return x.id===id})[0];if(!c||!c.access){e.disabled=false;e.textContent='Access ended';return}
-      WS.tab='cases';[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')==='cases')});openCase(c,null,'report')})}})}
+    var SL={issued:['ok','ISSUED'],draft:['dr','DRAFT'],generating:['rs','BEING GENERATED'],failed:['no','GENERATION FAILED']};
+    rw.innerHTML=rows.length?rows.map(function(r){var s=rpStatus(r),v=r.latest.status==='generating'?r.latest.v:(r.shown?r.shown.v:r.latest.v),done=r.findings-r.toVerify,pc=r.findings?done/r.findings:1,full=!r.toVerify,ty=csType(r.classification),c=DIT[ty];
+      return '<div class="cs-row sk-rl'+(r.open?' go':' end')+'" data-o="'+esc(r.caseId)+'"'+(r.open?' role="button" tabindex="0"':'')+'><div class="cs-cf"><span class="cs-ti sk-pdf">PDF</span><div style="min-width:0"><b>'+esc(r.reportNo)+'</b><span class="cs-sub">Updated '+esc(dateTxt(r.updatedAt))+'</span></div></div>'+
+        '<div class="cs-cf" style="gap:10px"><i style="width:8px;height:8px;border-radius:50%;background:'+c+';box-shadow:0 0 8px '+c+';flex:0 0 auto"></i><span style="color:#fff;min-width:0">'+esc(r.caseNumber)+'<span class="cs-sub">'+esc(r.classification||ty)+'</span></span></div>'+
+        '<span><span class="sk-st '+SL[s][0]+'">V'+v+' · '+SL[s][1]+'</span></span>'+
+        '<div class="rl-pb">'+(r.findings?'<span>'+done+' of '+r.findings+' <small>'+(full?'all verified':r.toVerify+' to verify')+'</small></span><div class="sk-bar"><i style="width:'+(pc*100).toFixed(0)+'%;background:'+(full?'linear-gradient(90deg,#4ade80,#86efac)':'linear-gradient(90deg,#8f7cf0,#b9a8ff)')+'"></i></div>':'<small>No AI findings</small>')+'</div>'+
+        '<span class="rl-fp">'+(s==='issued'?esc(rpFp(r.shown.sha256)):'—')+'</span><span style="color:#fff">'+r.exports+'</span>'+(r.open?SK_GO:'<span class="rl-ended">Access ended</span>')+'</div>'}).join(''):'<div class="cs-none">No reports match.</div>';
+    [].forEach.call(t.querySelectorAll('[data-t]'),function(e){e.onclick=function(){RP.tab=e.getAttribute('data-t');rlRows()}});
+    [].forEach.call(rw.querySelectorAll('.cs-row.go'),function(e){var go=function(){rlOpen(e.getAttribute('data-o'),null)};e.onclick=go;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
   // ---------- Requests: case request list and the seven-page form ----------
   var RQ=null,RQT=null;
   var RQS=['Investigator','Investigation','Legal basis','Evidence scope','Forensic tools','Declaration','Sign and submit'];
@@ -1147,29 +1203,42 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   function rqN(o){return Object.keys(o).filter(function(k){return o[k]}).length}
   function rqDate(s){if(!s)return '';var d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 
-  function requestsView(){clearTimeout(RQT);var m=$('ws-main');if(RQ&&!RQ.sent)return rqWizard();m.innerHTML='<p class="ws-msg">Loading…</p>';
+  function requestsView(list){clearTimeout(RQT);var m=$('ws-main');if(!list&&RQ&&!RQ.sent)return rqWizard();m.innerHTML='<p class="ws-msg">Loading…</p>';
     getJ('cases').then(function(j){if(WS.tab!=='requests')return;
       if(!j){m.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
-      var cs=j.cases||[];
-      m.innerHTML='<div class="rq-top"><p class="ws-k">YOUR CASE REQUESTS</p><button type="button" class="rq-new" id="rq-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',16)+'New case request</button></div>'+
-        (cs.length?'<div class="rq-cards">'+cs.map(function(c,i){return rqCard(c,i)}).join('')+'</div>':'<p class="ws-msg">No case requests yet.</p>');
-      $('rq-new').onclick=function(){RQ=rqNew();rqWizard()};
-      [].forEach.call(m.querySelectorAll('.rq-card.go'),function(r){r.onclick=function(){openCase(cs[+r.getAttribute('data-i')])}});
+      var cs=j.cases||[];RQL.cs=cs;rqList();
       if(cs.some(function(c){return c.status==='reviewing'}))RQT=setTimeout(function(){if(WS.tab==='requests'&&(!RQ||RQ.sent))requestsView()},15000);
-    });
-  }
-  function rqCard(c,i){var st=c.status,a=['ok','cur',''],lab=['Submitted','AFIA review','Decision'],foot='',fc='';
-    if(st==='needs_review'){a=['ok','cur',''];lab[1]='With a reviewer';foot='AFIA could not confirm everything. A Liberty Guard reviewer is checking it.'}
-    else if(st==='reviewing'){foot='AFIA is checking your document.'}
-    else if(st==='approved'&&c.access){a=['ok','ok','ok'];foot='Access granted · until '+dateTxt(c.access.expiresAt);fc=' g'}
-    else if(st==='rejected'){a=['ok','ok','no'];foot='Not approved'+((c.reasons||[]).length?': '+c.reasons.join(' '):'.');fc=' r'}
-    else if(st==='expired'||st==='revoked'){a=['ok','ok','ok'];foot='Access ended.'}
-    var ev=c.evidence||{},what=ev.mode==='private'?'A member’s recordings · '+rqDate(ev.from)+' – '+rqDate(ev.to):((ev.refs||[]).length+' recording'+((ev.refs||[]).length===1?'':'s'));
-    var go=st==='approved'&&c.access&&c.access.refs.length;
-    return '<div class="rq-card'+(go?' go':'')+'" data-i="'+i+'"><div class="rq-ch"><div><b>'+esc(c.caseNumber)+'</b><div class="rq-cs">'+esc(c.legalBasis)+(c.authorizationRef?' '+esc(c.authorizationRef):'')+' · '+esc(what)+'</div><div class="rq-cs">Submitted '+esc(dateTxt(c.createdAt))+'</div></div><span class="ws-lab'+(st==='approved'?' a':'')+'">'+(STATUS[st]||'')+'</span></div>'+
-      '<div class="rq-trk">'+a.map(function(x){return '<i class="'+x+'"></i>'}).join('')+'</div><div class="rq-trl">'+lab.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
-      (foot?'<div class="rq-foot'+fc+'">'+esc(foot)+'</div>':'')+'</div>'}
-
+    })}
+  var RQL={seg:'All'};
+  function rqKind(c){return c.status==='approved'&&c.access?'open':c.status==='approved'||c.status==='expired'||c.status==='revoked'?'ended':c.status==='rejected'?'rejected':c.status==='needs_review'?'needs':'reviewing'}
+  function rqList(){var m=$('ws-main'),cs=RQL.cs,now=Date.now();
+    var rev=cs.filter(function(c){var k=rqKind(c);return k==='reviewing'||k==='needs'}),needs=cs.filter(function(c){return rqKind(c)==='needs'}).length,open=cs.filter(function(c){return rqKind(c)==='open'}).length,rej=cs.filter(function(c){return rqKind(c)==='rejected'}).length;
+    var wk=[],i;for(i=6;i>=0;i--)wk.push(now-i*7*864e5);
+    var sub=wk.map(function(t){return cs.filter(function(c){var d=Date.parse(c.createdAt);return d<=t&&d>t-7*864e5}).length});
+    var apr=wk.map(function(t){return cs.filter(function(c){return c.period&&Date.parse(c.period.from)<=t}).length});
+    var rjw=wk.map(function(t){return cs.filter(function(c){var d=Date.parse(c.createdAt);return rqKind(c)==='rejected'&&d<=t&&d>t-7*864e5}).length});
+    var L=cs[0],hero;
+    if(L){var k=rqKind(L),ty=csType(L.classification),K={reviewing:['rgba(185,168,255,.22)','#b9a8ff','LATEST REQUEST · AFIA REVIEW','AFIA is checking your document now.',.55],needs:['rgba(185,168,255,.22)','#b9a8ff','LATEST REQUEST · WITH A REVIEWER','A Liberty Guard reviewer is checking it.',.75],open:['rgba(74,222,128,.18)','#4ade80','LATEST REQUEST · ACCESS GRANTED',L.access?'Access until '+dateTxt(L.access.expiresAt)+'.':'',1],ended:['rgba(185,168,255,.15)','#8b8899','LATEST REQUEST · ACCESS ENDED','Access has ended.',1],rejected:['rgba(240,133,122,.18)','#f0857a','LATEST REQUEST · NOT APPROVED',(L.reasons||[]).join(' ')||'Not approved.',1]}[k];
+      hero=skHero(K[0],K[1],csRing(K[4],96,9,K[1],null,null),K[2],esc(L.caseNumber),esc(ty+' · '+L.legalBasis+(L.authorizationRef?' '+L.authorizationRef:''))+'. '+esc(K[3]),k==='open'?'Open case':'View request','rq-hgo')}
+    else hero=skHero('rgba(185,168,255,.2)','#b9a8ff','','NO REQUESTS YET','Start your first request','Find recordings in the Discovery index, or start a request with the references you already have.','New case request','rq-hnew');
+    m.innerHTML=skWrap('<div class="cs-hd"><div><h3>Requests <span class="cs-cnt">'+cs.length+'</span></h3><p>Your case requests and where each one stands.</p></div><div class="cs-ctl"><button type="button" class="cs-nb" id="rq-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',14)+'New case request</button></div></div>'+
+      '<div class="cs-r1">'+hero+skStat('BEING REVIEWED',rev.length,needs?needs+' with a Liberty Guard reviewer':'checked by AFIA',skPills(sub,'#b9a8ff'))+skStat('APPROVED',open,'access open now',csCurve(apr,'#4ade80'))+skStat('NOT APPROVED',rej,'reasons shown on the request',skPills(rjw,'#f0857a'))+'</div>'+
+      '<div class="cs-lh"><b>Your case requests</b><div class="cs-seg" id="rq-seg"></div></div><div class="cs-list" id="rq-rows"></div>');
+    var nw=function(){RQ=rqNew();rqWizard()};$('rq-new').onclick=nw;var hn=$('rq-hnew');if(hn)hn.onclick=nw;
+    var hg=$('rq-hgo');if(hg)hg.onclick=function(){if(rqKind(L)==='open')return openCase(L);var r=document.querySelector('#rq-rows [data-id="'+L.id+'"]');if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('sel');setTimeout(function(){r.classList.remove('sel')},1600)}};
+    rqRows()}
+  function rqRows(){var sg=$('rq-seg'),rw=$('rq-rows');if(!sg||!rw)return;
+    sg.innerHTML=['All','Being reviewed','Approved','Not approved'].map(function(t){return '<button type="button" class="'+(t===RQL.seg?'on':'')+'" data-s="'+t+'">'+t+'</button>'}).join('');
+    var rows=RQL.cs.filter(function(c){var k=rqKind(c);return RQL.seg==='All'||(RQL.seg==='Being reviewed'&&(k==='reviewing'||k==='needs'))||(RQL.seg==='Approved'&&(k==='open'||k==='ended'))||(RQL.seg==='Not approved'&&k==='rejected')});
+    rw.innerHTML=rows.length?rows.map(function(c){var k=rqKind(c),ty=csType(c.classification),ev=c.evidence||{},n=(ev.refs||[]).length,what=ev.mode==='private'?'A member’s recordings · '+rqDate(ev.from)+' – '+rqDate(ev.to):n+' recording'+(n===1?'':'s');
+      var tr=k==='open'||k==='ended'?['t-d','t-d','t-d']:k==='rejected'?['t-d','t-d','t-x']:['t-d','t-c',''],lb={open:['ok','ACCESS GRANTED'],ended:['gy','ACCESS ENDED'],rejected:['no','NOT APPROVED'],needs:['dr','WITH A REVIEWER'],reviewing:['dr','BEING REVIEWED']}[k];
+      var note=k==='open'?'<span class="cs-sub" style="margin-top:4px;color:#4ade80">Access until '+esc(dateTxt(c.access.expiresAt))+'</span>':k==='rejected'?'<span class="cs-sub" style="margin-top:4px;color:#f0857a">'+esc((c.reasons||[]).join(' ')||'Not approved.')+'</span>':'';
+      return '<div class="cs-row sk-rq'+(k==='open'?' go':'')+'" data-id="'+esc(c.id)+'"'+(k==='open'?' role="button" tabindex="0"':'')+'><div class="cs-cf">'+skTi(ty)+'<div style="min-width:0"><b>'+esc(c.caseNumber)+'</b><span class="cs-sub">'+esc(c.classification||ty)+'</span></div></div>'+
+        '<span class="cs-bas">'+esc(c.legalBasis)+(c.authorizationRef?' '+esc(c.authorizationRef):'')+'<small>'+esc(what)+' · submitted '+esc(dateTxt(c.createdAt))+'</small></span>'+
+        '<div><div class="sk-trk"><i class="'+tr[0]+'"></i><i class="'+tr[1]+'"></i><i class="'+tr[2]+'"></i></div><div class="sk-trl"><span>Submitted</span><span>'+(k==='needs'?'With a reviewer':'AFIA review')+'</span><span>Decision</span></div>'+note+'</div>'+
+        '<span><span class="sk-st '+lb[0]+'">'+lb[1]+'</span></span>'+(k==='open'?SK_GO:'<span></span>')+'</div>'}).join(''):'<div class="cs-none">'+(RQL.cs.length?'No requests here.':'No case requests yet.')+'</div>';
+    [].forEach.call(sg.querySelectorAll('[data-s]'),function(e){e.onclick=function(){RQL.seg=e.getAttribute('data-s');rqRows()}});
+    [].forEach.call(rw.querySelectorAll('.cs-row.go'),function(e){var c=RQL.cs.filter(function(x){return x.id===e.getAttribute('data-id')})[0],go=function(){openCase(c)};e.onclick=go;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
   function rqValid(i){var f=RQ.f;
     if(i===1){if(!f.caseNumber.trim())return 'Enter the official case or investigation number.';if(!f.purpose.trim())return 'Describe the investigative purpose.'}
     if(i===2){if(!f.issuingAuthority.trim())return 'Enter the issuing authority.';if(!f.authorizationRef.trim())return 'Enter the authorization reference number.';if(!f.issuedOn)return 'Enter the issuance date.';
@@ -1220,7 +1289,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     m.innerHTML='<div class="rq rq-wiz"><div class="rq-rail"><p class="ws-k">NEW CASE REQUEST</p>'+RQS.map(function(s,i){var can=i<c||rqReach(i);return '<div class="rq-st'+(i<c?' done':i===c?' cur':'')+(can?' can':'')+'" data-g="'+i+'"><b>'+(i<c?'✓':i+1)+'</b><span>'+s+'</span></div>'}).join('')+'<button type="button" class="rq-cancel" id="rq-x">Back to your requests</button></div><div class="rq-pane">'+RQP[c]()+rqNav()+'</div></div>';
     var q=function(s){return [].slice.call(m.querySelectorAll(s))};
     q('[data-g]').forEach(function(e){e.onclick=function(){rqGo(+e.getAttribute('data-g'))}});
-    $('rq-x').onclick=function(){requestsView()};
+    $('rq-x').onclick=function(){requestsView(true)};
     q('[data-f]').forEach(function(e){e.oninput=function(){RQ.f[e.getAttribute('data-f')]=e.value;rqHint('');if(e.id==='rq-sig')rqSigMsg()}});
     var bk=$('rq-bk');if(bk)bk.onclick=function(){if(RQ.step){RQ.step--;rqWizard()}};
     var nx=$('rq-nx');if(nx)nx.onclick=function(){var v=rqValid(RQ.step);if(v)return rqHint(v);RQ.step++;rqWizard();window.scrollTo(0,0)};
@@ -1311,7 +1380,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       :'<p class="ws-msg" style="margin:6px 0 10px">Access periods appear here once a case request is approved.</p>';
     var parts=[['Access open','#4ade80',act.length],['Access ended','#3a3850',ended],['Request being reviewed','#b9a8ff',reviewing]].concat(rejected?[['Not approved','#f0857a',rejected]]:[]),tot=all.length;
     m.innerHTML='<div class="cs"><div class="cs-gl a"></div><div class="cs-gl b"></div>'+
-      '<div class="cs-hd"><div><h3>Cases <span class="cs-cnt">'+tot+'</span></h3><p>Cases with approved access. Each one opens only within its authorized period.</p></div><div class="cs-ctl"><label class="cs-sr">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#b9a8ff',14)+'<input type="text" id="cs-q" value="'+esc(CS.q)+'" placeholder="Search case number" autocomplete="off"></label><button type="button" class="cs-nb" id="cs-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',14)+'New case request</button></div></div>'+
+      '<div class="cs-hd"><div><h3>Cases <span class="cs-cnt">'+tot+'</span></h3><p>Cases with approved access. Each one opens only within its authorized period.</p></div><div class="cs-ctl" style="align-items:center;gap:18px"><div class="cs-wheel"><div class="cs-wcol"><label class="cs-find">'+rqSvg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','#b9a8ff',13)+'<input type="text" id="cs-wq" placeholder="Find a case" autocomplete="off" aria-label="Find a case"></label><span class="cs-pos" id="cs-pos"></span></div><div class="cs-view" id="cs-view" tabindex="0" aria-label="Your cases: scroll up or down, then select the middle one"></div></div><button type="button" class="cs-nb" id="cs-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',14)+'New case request</button></div></div><p class="cs-msg" id="cs-msg" role="status"></p>'+
       '<div class="cs-r1">'+hero+
         '<div class="cs-g cs-stat"><span class="k">ACTIVE CASES</span><span class="v">'+act.length+'</span><span class="s">access open now</span><div class="c">'+csCurve(actOver,'#b9a8ff')+'</div></div>'+
         '<div class="cs-g cs-stat"><span class="k">RECORDINGS</span><span class="v">'+recs+'</span><span class="s">to examine</span><div class="c">'+dots+'</div></div>'+
@@ -1322,8 +1391,34 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     CS.app=app;
     var hg=$('cs-hgo');if(hg)hg.onclick=function(){openCase(h.c)};
     var nw=function(){RQ=rqNew();wsTab('requests')};$('cs-new').onclick=nw;var hn=$('cs-hnew');if(hn)hn.onclick=nw;
-    $('cs-q').oninput=function(){CS.q=this.value;csRows()};
+    csWheel(app.filter(function(a){return a.act}).sort(function(a,b){return a.c.period.to<b.c.period.to?-1:1}).concat(app.filter(function(a){return !a.act}).sort(function(a,b){return a.c.period.to<b.c.period.to?1:-1})));
     csRows()}
+  // smooth vertical case wheel (Cases page header)
+  function csWheel(list){var v=$('cs-view'),q=$('cs-wq'),posEl=$('cs-pos'),H=32,rows=list,els=[],pos=0,target=0,vel=0,drag=null,raf=null,lastC=-1,wt=null;if(!v)return;
+    function mk(s,t){if(!t)return esc(s);var i=s.toLowerCase().indexOf(t.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))}
+    function clamp(x){return Math.max(0,Math.min(rows.length-1,x))}
+    function build(){var t=q.value.trim(),tl=t.toLowerCase();rows=list.filter(function(a){return !tl||(a.c.caseNumber+' '+a.type+' '+(a.c.classification||'')).toLowerCase().indexOf(tl)>=0});
+      v.innerHTML=rows.length?rows.map(function(a,i){var col=DIT[a.type],dl=a.act?(a.soon?'#f0b35e':'#4ade80'):'#8b8899';return '<div class="cs-wi" data-i="'+i+'"><i style="background:'+col+';box-shadow:0 0 10px '+col+'"></i><b>'+mk(a.c.caseNumber,t)+'</b><small style="color:'+dl+'">'+(a.act?a.left+' day'+(a.left===1?'':'s')+' left':'ended')+'</small></div>'}).join(''):'<div class="cs-wi" style="transform:none;color:#8b8899">No cases match</div>';
+      els=[].slice.call(v.querySelectorAll('[data-i]'));pos=target=0;vel=0;lastC=-1;
+      els.forEach(function(e){e.addEventListener('click',function(){var i=+e.getAttribute('data-i');if(Math.round(pos)!==i){target=i;kick();return}open(i)})});
+      draw()}
+    function draw(){els.forEach(function(e,i){var dd=i-pos,ad=Math.abs(dd),sc=1-Math.min(ad,2)*.07,op=Math.max(0,1-ad*.42);
+        e.style.transform='translate3d(0,'+(dd*H).toFixed(2)+'px,0) scale('+sc.toFixed(3)+')';e.style.opacity=(rows[i].act?op:op*.6).toFixed(3);e.classList.toggle('c',ad<.5)});
+      var ci=Math.round(clamp(pos));if(ci!==lastC){lastC=ci;posEl.textContent=rows.length?(ci+1)+' of '+rows.length:''}}
+    function tick(){raf=null;if(!document.body.contains(v))return;
+      if(drag==null){var f=target-pos;vel=vel*.82+f*.16;pos+=vel;if(Math.abs(f)<.001&&Math.abs(vel)<.001){pos=target;vel=0;draw();return}}
+      draw();raf=requestAnimationFrame(tick)}
+    function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+    function open(i){var a=rows[i],msg=$('cs-msg');if(!a)return;if(a.act){openCase(a.c);return}if(msg)msg.textContent=a.c.caseNumber+': access has ended. This case cannot be opened.'}
+    v.addEventListener('wheel',function(e){e.preventDefault();target=clamp(target+e.deltaY/H*.55);clearTimeout(wt);wt=setTimeout(function(){target=Math.round(target);kick()},120);kick()},{passive:false});
+    v.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.cs-wi.c')&&e.pointerType==='mouse')return;try{v.setPointerCapture(e.pointerId)}catch(x){}drag={y:e.clientY,p:pos,lastY:e.clientY,lastT:performance.now(),v:0,moved:false};vel=0});
+    v.addEventListener('pointermove',function(e){if(!drag)return;var now=performance.now(),dt=Math.max(1,now-drag.lastT);drag.v=(drag.lastY-e.clientY)/H/dt*16;drag.lastY=e.clientY;drag.lastT=now;if(Math.abs(drag.y-e.clientY)>3)drag.moved=true;
+      var p=drag.p+(drag.y-e.clientY)/H;if(p<0)p*=.35;if(p>rows.length-1)p=rows.length-1+(p-(rows.length-1))*.35;pos=p;kick()});
+    var up=function(e){if(!drag)return;var d=drag;drag=null;if(!d.moved){var el=document.elementFromPoint(e.clientX,e.clientY),w=el&&el.closest&&el.closest('.cs-wi');if(w&&w.hasAttribute('data-i')){var i=+w.getAttribute('data-i');if(Math.round(pos)!==i){target=i;kick()}else open(i)}return}target=clamp(Math.round(pos+d.v*6));vel=0;kick()};
+    v.addEventListener('pointerup',up);v.addEventListener('pointercancel',function(){drag=null;target=clamp(Math.round(pos));kick()});
+    q.oninput=function(){build()};
+    q.onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();target=clamp(Math.round(target)+1);kick()}else if(e.key==='ArrowUp'){e.preventDefault();target=clamp(Math.round(target)-1);kick()}else if(e.key==='Enter'){e.preventDefault();open(Math.round(target))}};
+    build()}
   function csRows(){var q=CS.q.trim().toLowerCase(),sg=$('cs-seg'),ls=$('cs-list');if(!sg||!ls)return;
     sg.innerHTML=['All','Active','Ending soon','Ended'].map(function(t){return '<button type="button" class="'+(t===CS.seg?'on':'')+'" data-s="'+t+'">'+t+'</button>'}).join('');
     var rows=CS.app.filter(function(a){return (CS.seg==='All'||(CS.seg==='Active'&&a.act)||(CS.seg==='Ending soon'&&a.soon)||(CS.seg==='Ended'&&!a.act))&&(!q||String(a.c.caseNumber).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.act!==b.act?(a.act?-1:1):(a.c.period.to<b.c.period.to?(a.act?-1:1):(a.act?1:-1))});
