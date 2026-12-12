@@ -406,7 +406,12 @@ async function grant(req, res, parts) {
 
 const inv = makeInvestigators({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, audit, clientIp, limited, PORTAL });
 
-const cases = makeCases({ E, putJSON, getJSON, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, audit, inv, PORTAL });
+const caseExt = {};
+const cases = makeCases({ E, putJSON, getJSON, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, audit, inv, PORTAL, ext: caseExt });
+const ai = require('./ai')(E);
+const afia = require('./afia')({ E, putJSON, getJSON, clean, send, readBody, audit, PORTAL, ai, cases, limited });
+const cctv = require('./cctv')({ putJSON, getJSON, store, BUCKET, seal, open, sha, rid, clean, send, readBody, audit, PORTAL, ai, cases, afia });
+const reports = require('./reports')({ putJSON, getJSON, sha, clean, send, readBody, audit, auditList, PORTAL, ai, cases, afia, cctv });
 
 async function adminInvestigators(req, res) {
   if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
@@ -435,7 +440,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
     if (parts[0] === 'api' && parts[1] === 'inv' && (parts[2] === 'cases' || parts[2] === 'index') && req.method !== 'OPTIONS') {
       if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
-      if (limited('cases:' + clientIp(req), 200, 900e3)) return send(res, 429, { error: 'Too many requests' });
+      if (limited('cases:' + clientIp(req), 3000, 900e3)) return send(res, 429, { error: 'Too many requests' });
       return await cases.route(req, res, parts.slice(2));
     }
     if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
@@ -453,6 +458,9 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) send(res, e.code === 413 ? 413 : 500, { error: e.code === 413 ? 'Upload too large' : 'Server error' }, cors(req));
   }
 });
-server.requestTimeout = 120000;
+server.requestTimeout = 20 * 60 * 1000; // large CCTV footage uploads
+server.headersTimeout = 60000;
 store.ensureBucket(BUCKET).then(() => server.listen(PORT, '127.0.0.1', () => console.log('DFIP verification server on 127.0.0.1:' + PORT)))
   .catch((e) => { console.error('Storage not reachable:', e.message); process.exit(1); });
+
+Object.assign(caseExt, { afia, cctv, reports });

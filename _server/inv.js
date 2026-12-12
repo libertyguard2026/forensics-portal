@@ -246,7 +246,7 @@ module.exports = function makeInvestigators(ctx) {
   async function route(req, res, parts) {
     if (req.method === 'OPTIONS') {
       if (req.headers.origin !== PORTAL) { res.writeHead(403); return res.end(); }
-      res.writeHead(204, Object.assign(corsC(req), { 'access-control-allow-methods': 'POST, GET', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' })); return res.end();
+      res.writeHead(204, Object.assign(corsC(req), { 'access-control-allow-methods': 'POST, GET', 'access-control-allow-headers': 'content-type, x-file-name, x-cam-name', 'access-control-max-age': '600' })); return res.end();
     }
     if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
     if (limited('inv:' + clientIp(req), 300, 900e3)) return out(req, res, 429, { error: 'Too many requests' });

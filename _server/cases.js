@@ -209,6 +209,7 @@ Use "pass" only if every check is true and there are no red flags. If anything c
       await audit('case-' + r.id, who, 'evidence_details_opened', parts[3], req);
       return out(req, res, 200, { case: publicCase(r), evidence: ev });
     }
+    if (parts[0] === 'cases' && /^\d{8}-[0-9a-f]{12}$/.test(parts[1] || '') && ['afia', 'cctv', 'reports'].includes(parts[2]) && ctx.ext && ctx.ext[parts[2]]) return ctx.ext[parts[2]].route(req, res, parts, s, who);
     return out(req, res, 404, { error: 'not found' });
   }
 
@@ -237,5 +238,9 @@ Use "pass" only if every check is true and there are no red flags. If anything c
     return send(res, 404, { error: 'not found' });
   }
 
-  return { route, admin, authorized, _autoReview: autoReview };
+  function bridgeRaw(path, headers) {
+    if (!E.DFIP_BRIDGE_KEY) throw new Error('The evidence connection to the Liberty Guard app is not set up (DFIP_BRIDGE_KEY).');
+    return fetch(BRIDGE + path, { headers: Object.assign({ 'x-dfip-bridge-key': E.DFIP_BRIDGE_KEY }, headers || {}) });
+  }
+  return { route, admin, authorized, bridge, bridgeRaw, publicCase, _autoReview: autoReview };
 };

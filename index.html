@@ -445,6 +445,90 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .lg-vp__kv span{color:rgba(255,255,255,.6)}.lg-vp__kv em{font-style:normal;text-align:right;overflow-wrap:anywhere}
 .lg-vp__wm{position:absolute;right:40px;top:34px;z-index:1;display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.12);font-size:12px;letter-spacing:.1em;pointer-events:none;white-space:nowrap}
 .lg-vp__msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:#d4d4d4;font-size:15px;z-index:2}.lg-vp__msg.is-on{display:flex}
+.ws-btn{border-color:#2a2640;background:#0f0e16;margin-top:0}.ws-btn.p{border-color:#b9a8ff}.ws-btn:disabled{opacity:.45;cursor:default}
+.ws-lab.g{color:#4ade80}
+.rp-empty{padding:18px 0}.rp-empty .ws-msg{display:flex;gap:10px;align-items:flex-start}
+.rp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px;flex-wrap:wrap}.rp-mode{margin:0}
+.rp-tools button{border:1px solid #1f1d2b;background:#0f0e16;color:#c9c6d8;border-radius:999px;padding:5px 12px;font:12px Arial,Helvetica,sans-serif;cursor:pointer}.rp-tools button.on{border-color:#4ade80;color:#fff}
+.rp-stage{position:relative;border:1px solid #1f1d2b;border-radius:20px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#0d0c16,#050509)}
+.rp-stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rp-zm{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(15,14,22,.85);border:1px solid #1f1d2b;border-radius:16px;padding:4px}
+.rp-zm button{width:32px;height:32px;border-radius:12px;border:0;background:transparent;color:#fff;font:18px/1 Arial,Helvetica,sans-serif;cursor:pointer;padding:0}.rp-zm button:hover{background:#1d1a2c}
+.rp-zm span{font-size:10.5px;color:#8b8899;padding:2px 0}.rp-zm .rs{font-size:10.5px;color:#8b8899;width:auto;padding:0 6px;height:24px}
+.rp-focus{position:absolute;left:12px;bottom:12px;font-size:11.5px;color:#c9c6d8;background:rgba(15,14,22,.85);border:1px solid #1f1d2b;border-radius:999px;padding:4px 12px;display:none}
+.rp-pip{position:absolute;left:12px;top:34px;width:30%;max-width:300px;border:1px solid rgba(255,255,255,.2);border-radius:14px;overflow:hidden;background:#000}
+.rp-pip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}.rp-pip span{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;letter-spacing:.06em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:10px 8px 5px}
+.rp-clock{margin-top:18px}.rp-ck{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.rp-time{font-size:28px;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}.rp-scene{font-size:12px;letter-spacing:.14em;color:#b9a8ff}
+.rp-pb{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(185,168,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rp-strip{position:relative;height:56px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.rp-strip .chap{position:absolute;top:0;height:30px;border-radius:8px;background:#0f0e16;border:1px solid #1f1d2b;font-size:10.5px;letter-spacing:.1em;color:#6f6b88;display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap}
+.rp-strip .chap.on{border-color:rgba(185,168,255,.55);color:#e8e6f0;background:#14121f}
+.rp-strip .tick{position:absolute;top:36px;width:2px;height:8px;border-radius:1px;background:#4a4760}.rp-strip .tick.on{background:#b9a8ff}
+.rp-strip .ticklbl{position:absolute;top:44px;font-size:10px;color:#6f6b88;transform:translateX(-50%);white-space:nowrap}
+.rp-strip .head{position:absolute;top:-6px;width:2px;height:58px;background:#fff;box-shadow:0 0 10px rgba(185,168,255,.9);pointer-events:none}
+.rp-strip .head:before{content:"";position:absolute;left:-6px;top:-4px;width:14px;height:14px;border-radius:50%;background:#000;border:2px solid #fff}
+.rp-desc{margin-top:18px}.rp-who,.cv-am{font-size:10px;letter-spacing:.14em;color:#b9a8ff;display:flex;align-items:center;gap:8px;margin:0}
+#rp-dtext{margin:4px 0 8px;color:#e8e6f0}
+.rp-ppl{border-top:1px solid #16141f}
+.pp{display:grid;grid-template-columns:14px 1fr auto auto;gap:12px;padding:9px 0;border-bottom:1px solid #16141f;align-items:baseline}
+.pp i{width:10px;height:10px;border-radius:50%;display:block;transform:translateY(1px)}
+.pp .s,.cv-f .s,.cc-cam .s,.cc-det .s,.rr-f .s,.rr-dh .s{font-size:11.5px;color:#8b8899;display:block}
+.pp .zt{font-size:11.5px;color:#8b8899;cursor:pointer;white-space:nowrap}.pp .zt:hover,.pp .zt.on{color:#b9a8ff}
+.rp-lim{font-size:11.5px;color:#8b8899;margin:12px 0 0;padding:10px 12px;border:1px solid #16141f;border-radius:12px}.rp-lim b{font-weight:400;color:#c9c6d8;letter-spacing:.1em;font-size:10px;display:block;margin-bottom:2px}
+.rp-conv{margin-top:14px}.cv{margin:14px 0;padding-bottom:6px;border-bottom:1px solid #16141f}
+.cv-qm{font-size:10px;letter-spacing:.14em;color:#8b8899;text-align:right;margin:0 0 4px}
+.cv-q{margin:0 0 12px auto;max-width:78%;background:#0f0e16;border:1px solid #1f1d2b;border-radius:18px 18px 4px 18px;padding:10px 14px;color:#fff;width:fit-content}
+.cv-a{margin:6px 0 8px}
+.cv-f{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:9px 0;border-top:1px solid #16141f;align-items:baseline}.cv-f .t{color:#b9a8ff;font-size:12px}.cv-f .t.go{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(185,168,255,.35);text-underline-offset:3px}
+.rp-scope{margin:14px 0 10px}
+.rp-ask{position:relative;display:flex;align-items:center;gap:12px;height:56px;border-radius:999px;padding:0 7px 0 18px;background:linear-gradient(180deg,rgba(38,36,58,.75),rgba(14,13,22,.92));box-shadow:0 0 28px rgba(120,110,255,.18),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(120,130,255,.06)}
+.rp-ask:before{content:"";position:absolute;inset:0;border-radius:999px;padding:1px;pointer-events:none;background:linear-gradient(90deg,rgba(185,168,255,.75),rgba(96,165,250,.35) 50%,rgba(74,222,128,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.rp-ask .ai{flex:0 0 auto;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;color:#b9a8ff;padding-right:12px;border-right:1px solid rgba(255,255,255,.08);height:24px}
+#workspace .rp-ask input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:transparent;border:0;outline:none;box-shadow:none;color:#f2f0fa;font:14px Arial,Helvetica,sans-serif;height:40px;padding:0;border-radius:0}
+#workspace .rp-ask input::placeholder{color:#7d79a0}
+.rp-go{width:42px;height:42px;border-radius:50%;flex:0 0 auto;cursor:pointer;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.85);background:radial-gradient(120% 120% at 28% 22%,rgba(255,255,255,.4),rgba(185,168,255,.35) 40%,rgba(80,70,160,.5));box-shadow:0 0 18px rgba(185,168,255,.55),inset 0 2px 5px rgba(255,255,255,.4);padding:0}
+.rp-fu{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0 18px;font-size:12px}.rp-fu span{color:#8b8899;cursor:pointer}.rp-fu span:before{content:"↳ ";color:#4a4760}.rp-fu span:hover{color:#fff}
+.rp-scn{font-size:11.5px;color:#8b8899;margin:10px 0 0 18px}
+.inote{margin-top:6px;padding:6px 10px;border-left:2px solid #4ade80;background:rgba(74,222,128,.06);font-size:12px;color:#d9f7e4}
+.inote b{font-weight:400;font-size:10px;letter-spacing:.12em;color:#4ade80;display:block}
+.inote.ch{border-left-color:#b9a8ff;background:rgba(185,168,255,.06);color:#e8e6f0}.inote.ch b{color:#b9a8ff}
+.cc-sum{display:flex;gap:22px;margin:18px 0 14px;font-size:12px;color:#8b8899;flex-wrap:wrap}.cc-sum b{font-weight:400;color:#fff;font-size:20px;display:block;line-height:1.2}
+.cc-map{border:1px solid #1f1d2b;border-radius:20px;overflow:hidden;background:#07070c}.cc-map svg{display:block;width:100%;height:auto}
+.cc-cam{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 10px;border-bottom:1px solid #16141f;align-items:center;cursor:pointer;border-radius:12px}
+.cc-cam:hover{background:#0b0a12}.cc-cam.sel{background:#100f1a;box-shadow:inset 0 0 0 1px rgba(185,168,255,.35)}
+.cc-det{margin-top:14px;border-top:1px solid #16141f;padding-top:16px}.cc-det h3{margin:0 0 2px;font-size:16px;font-weight:400;color:#fff}
+.cc-kv{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;font-size:12.5px;margin:12px 0}.cc-kv span{color:#8b8899}.cc-kv em{font-style:normal}.cc-kv a{color:#b9a8ff}
+#workspace .cc-kv input,#workspace .cc-nf input,#workspace .rr-in input{-webkit-appearance:none;appearance:none;background:#0b0a12;border:1px solid #2a2640;border-radius:10px;color:#fff;font:12.5px Arial,Helvetica,sans-serif;padding:6px 10px;width:100%;max-width:420px;outline:none}
+.cc-steps{display:flex;align-items:center;margin:16px 0 6px}
+.cc-steps .stp{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;font-size:10.5px;letter-spacing:.06em;color:#6f6b88;width:96px;text-align:center}
+.cc-steps .stp i{width:16px;height:16px;border-radius:50%;border:1.5px solid #3a3850;background:#000;display:block}
+.cc-steps .stp.done i{background:#b9a8ff;border-color:#b9a8ff}.cc-steps .stp.done{color:#c9c6d8}.cc-steps .stp.cur i{border-color:#b9a8ff;box-shadow:0 0 10px rgba(185,168,255,.7)}.cc-steps .stp.cur{color:#fff}
+.cc-steps .bar{flex:1;height:1.5px;background:#2a2840;margin:0 -30px 22px}.cc-steps .bar.done{background:#b9a8ff}
+.cc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cc-btns label.ws-btn{cursor:pointer}
+.cc-notes{margin:8px 0}.cc-nf[hidden],.rr-in[hidden],.rp-pip[hidden]{display:none}.cc-nf{display:flex;gap:10px;margin-top:12px;align-items:center}
+.cc-foot{margin-top:16px;border:1px solid #1f1d2b;border-radius:16px;padding:14px;background:#08070d}
+.cc-foot .tp{display:inline-block;font-size:10px;letter-spacing:.14em;color:#000;background:#c9c6d8;border-radius:4px;padding:1px 6px}
+.cc-vid{display:block;width:100%;max-width:560px;margin-top:10px;border-radius:14px;background:#000;aspect-ratio:16/9}
+.cc-al{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:#8b8899;flex-wrap:wrap}.cc-al input{flex:1;min-width:160px}.cc-al span{color:#fff;min-width:200px}
+.cc-note{font-size:11.5px;color:#8b8899;margin:8px 0 0}
+.rr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
+.rr-vers{display:flex;gap:8px;flex-wrap:wrap}.rr-vers button{border:1px solid #1f1d2b;background:#0f0e16;color:#8b8899;border-radius:999px;padding:5px 12px;font:12px Arial,Helvetica,sans-serif;cursor:pointer}.rr-vers button.on{color:#fff;border-color:#b9a8ff}
+.rr-doc{border:1px solid #1f1d2b;border-radius:20px;background:#06060b;padding:22px 24px}
+.rr-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #16141f}.rr-dh h3{margin:6px 0 2px;font-size:17px;font-weight:400;color:#fff}
+.rr-st{font-size:10px;letter-spacing:.14em;border:1px solid #b9a8ff;color:#b9a8ff;border-radius:999px;padding:3px 10px;white-space:nowrap}.rr-st.i{border-color:#4ade80;color:#4ade80}
+.rr-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin:14px 0;font-size:12.5px}.rr-meta span{display:block;font-size:10px;letter-spacing:.14em;color:#8b8899}
+.rr-ban{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#c9c6d8;border:1px solid #2a2640;border-radius:12px;padding:10px 12px;margin:6px 0 14px}.rr-ban svg{flex:0 0 auto;margin-top:2px}
+.rr-sec{border-bottom:1px solid #16141f}.rr-sh{display:grid;grid-template-columns:26px 1fr auto 16px;gap:10px;padding:11px 0;cursor:pointer;align-items:baseline}
+.rr-sh .rn{color:#6f6b88;font-size:11px}.rr-sh .c{font-size:11px;color:#8b8899;white-space:nowrap}.rr-sh .c.a{color:#b9a8ff}.rr-sh .ch{color:#6f6b88;transition:transform .2s}.rr-sec.open .ch{transform:rotate(90deg)}
+.rr-sb{display:none;padding:0 0 14px 36px}.rr-sec.open .rr-sb{display:block}
+.rr-p{margin:0 0 8px;color:#e8e6f0}.rr-p.mute{color:#8b8899}
+.rr-f{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:9px 0;border-top:1px solid #121019;align-items:baseline}.rr-f .t{color:#b9a8ff;font-size:12px;overflow-wrap:anywhere}
+.rr-acts{display:flex;gap:14px;margin-top:4px;font-size:11.5px}.rr-acts span{color:#8b8899;cursor:pointer}.rr-acts span:hover{color:#fff}
+.rr-in{display:flex;gap:8px;margin-top:6px;align-items:center}
+.rr-fp{font-size:11.5px;color:#8b8899;margin-top:12px;word-break:break-all}
+.rr-rev{font-size:12px;color:#8b8899;margin-top:14px}.rr-rev div{padding:4px 0;border-top:1px solid #121019}
+.rr-foot{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.rr-msg{font-size:12px;color:#8b8899;margin-left:auto}
 </style>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
 <div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button></div>
@@ -708,11 +792,11 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   window.addEventListener('hashchange',function(){if(location.hash.indexOf('#workspace')!==0){document.body.classList.remove('ws-on');stopPlayer()}});
   $('ws-out').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');location.hash='#signin'})});
   [].forEach.call($('ws-nav').children,function(b){b.addEventListener('click',function(){wsTab(b.getAttribute('data-t'))})});
-  function wsTab(t){WS.tab=t;stopPlayer();[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+  function wsTab(t){WS.tab=t;stopPanel();stopPlayer();[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
     if(t==='cases')return caseList();
     $('ws-main').innerHTML='<p class="ws-msg">This section is being built.</p>'}
   var STATUS={approved:'ACCESS GRANTED',reviewing:'BEING REVIEWED',needs_review:'BEING REVIEWED',rejected:'NOT APPROVED',revoked:'ACCESS ENDED',expired:'ACCESS ENDED'};
-  function caseList(){stopPlayer();var m=$('ws-main');m.innerHTML='<p class="ws-msg">Loading…</p>';
+  function caseList(){stopPanel();stopPlayer();var m=$('ws-main');m.innerHTML='<p class="ws-msg">Loading…</p>';
     getJ('cases').then(function(j){
       if(!j){m.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
       var cs=j.cases||[];
@@ -724,11 +808,11 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   }
   function dateTxt(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
   function openCase(c,ref){
-    ref=ref||c.access.refs[0];var m=$('ws-main');stopPlayer();
+    ref=ref||c.access.refs[0];var m=$('ws-main');stopPanel();stopPlayer();
     m.innerHTML='<button type="button" class="ws-back" id="ws-back">‹ Cases</button><p class="ws-k">CASE '+esc(c.caseNumber)+'</p><h2 class="ws-t">'+esc(String(c.purpose||c.legalBasis).split('\n')[0].slice(0,120))+'</h2>'+
       '<p class="ws-sub">'+esc(c.legalBasis)+' '+esc(c.authorizationRef||'')+' · access until '+esc(dateTxt(c.access.expiresAt))+' · <span id="ws-int">Checking integrity…</span></p>'+
       (c.access.refs.length>1?'<div class="ws-recs">'+c.access.refs.map(function(r){return '<button type="button" data-r="'+esc(r)+'"'+(r===ref?' class="on"':'')+'>'+esc(r)+'</button>'}).join('')+'</div>':'')+
-      '<div id="ws-player"></div><div class="ws-seg" id="ws-seg"><button type="button" class="on" data-p="timeline">Timeline</button><button type="button" data-p="ask">Ask AFIA</button><button type="button" data-p="report">Report</button></div><div id="ws-panel"><p class="ws-msg">Loading…</p></div>';
+      '<div id="ws-player"></div><div class="ws-seg" id="ws-seg"><button type="button" class="on" data-p="timeline">Timeline</button><button type="button" data-p="rpb">AFIA RPB</button><button type="button" data-p="cctv">CCTV</button><button type="button" data-p="report">Report</button></div><div id="ws-panel"><p class="ws-msg">Loading…</p></div>';
     $('ws-back').onclick=function(){caseList()};
     [].forEach.call(m.querySelectorAll('.ws-recs button'),function(b){b.onclick=function(){openCase(c,b.getAttribute('data-r'))}});
     var base='cases/'+encodeURIComponent(c.id)+'/evidence/'+encodeURIComponent(ref);
@@ -741,8 +825,8 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       var ev=j.evidence;WS.ev=ev;
       buildPlayer($('ws-player'),API+base+'/video',ev);
       var segBtns=$('ws-seg').children;
-      function show(p){[].forEach.call(segBtns,function(b){b.classList.toggle('on',b.getAttribute('data-p')===p)});
-        if(p==='timeline')timeline(ev);else $('ws-panel').innerHTML='<p class="ws-msg">This section is being built.</p>'}
+      function show(p){stopPanel();[].forEach.call(segBtns,function(b){b.classList.toggle('on',b.getAttribute('data-p')===p)});var hp=$('ws-panel');
+        if(p==='timeline')timeline(ev);else if(p==='rpb')openRPB(c,ref,ev,hp);else if(p==='cctv')openCCTV(c,hp);else openReport(c,hp)}
       [].forEach.call(segBtns,function(b){b.onclick=function(){show(b.getAttribute('data-p'))}});
       show('timeline');
     });
@@ -885,7 +969,256 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       raf=requestAnimationFrame(loop)}
     raf=requestAnimationFrame(loop);
     load(0);
-    PL={seek:function(s){seek(s);vp.scrollIntoView({block:'nearest',behavior:'smooth'})},destroy:function(){dead=true;cancelAnimationFrame(raf);clearInterval(wmT);clearTimeout(cardT);document.removeEventListener('keydown',onKey);try{v.pause();v.removeAttribute('src');v.load()}catch(e){}try{if(ctx)ctx.close()}catch(e){}}};
+    PL={time:function(){return v.currentTime||0},playing:function(){return playing()},play:function(){ensureAudio();if(ctx&&ctx.state==='suspended')ctx.resume();v.play().catch(function(){})},pause:function(){v.pause()},seekQuiet:function(s){seek(s)},seek:function(s){seek(s);vp.scrollIntoView({block:'nearest',behavior:'smooth'})},destroy:function(){dead=true;cancelAnimationFrame(raf);clearInterval(wmT);clearTimeout(cardT);document.removeEventListener('keydown',onKey);try{v.pause();v.removeAttribute('src');v.load()}catch(e){}try{if(ctx)ctx.close()}catch(e){}}};
+  }
+
+  // ---------- AFIA RPB · CCTV · Report (case tabs) ----------
+  var PANEL=null;function stopPanel(){if(PANEL&&PANEL.stop)PANEL.stop();PANEL=null}
+  var DIRS=['north','north-east','east','south-east','south','south-west','west','north-west'];
+  function compass(d){return DIRS[Math.round((((d%360)+360)%360)/45)%8]}
+  function cubeSvg(size){var s=20,r=13.2,c=Math.cos(Math.PI/6),p=[],i,j,k;for(i=0;i<3;i++)for(j=0;j<3;j++)for(k=0;k<3;k++)p.push([i,j,k]);p.sort(function(a,b){return(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});return '<svg width="'+size+'" height="'+Math.round(size*1.12)+'" viewBox="0 2 100 112" aria-hidden="true" style="display:block">'+p.map(function(q){var x=50+(q[0]-q[1])*c*s,y=58+(q[0]+q[1]-2)*.5*s-(q[2]-1)*s;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#000" stroke="#b9a6f5" stroke-width="3"/>'}).join('')+'</svg>'}
+  function lblClass(l){return /OBSERVED|MEASURED/.test(l)?'':/VERIFIED/.test(l)?' g':' a'}
+  function caseBase(c){return 'cases/'+encodeURIComponent(c.id)}
+
+  // ===== AFIA RPB =====
+  function openRPB(c,ref,ev,host){
+    var base=caseBase(c),dead=false,pollT=null,st={stop:function(){dead=true;clearTimeout(pollT);if(st.inner)st.inner()}};PANEL=st;
+    function load(){getJ(base+'/afia/recon/'+encodeURIComponent(ref)).then(function(r){if(dead)return;r=r||{status:'none'};
+      if(r.status==='ready')return rpbView(c,ref,r,host,st);
+      if(r.status==='building'){host.innerHTML='<div class="rp-empty"><p class="ws-msg">'+cubeSvg(16)+' AFIA is analysing the recording to build the reconstruction. This can take a few minutes; you can keep watching the video.</p></div>';pollT=setTimeout(load,4000);return}
+      host.innerHTML='<div class="rp-empty"><p class="ws-msg" style="max-width:640px">AFIA RPB rebuilds the incident as a 2D map and a 3D scene from this recording, its location and nearby cameras, in step with the video. Every position is labelled with how certain it is.'+
+        (r.status==='failed'?'<br><span style="color:#e8e6f0">The last attempt did not finish: '+esc(r.error||'unknown error')+'</span>':'')+'</p><button type="button" class="ws-btn p" id="rp-build">'+(r.status==='failed'?'Try again':'Build reconstruction')+'</button><p class="ws-msg" id="rp-berr" style="padding:8px 0"></p></div>';
+      $('rp-build').onclick=function(){this.disabled=true;post(base+'/afia/recon/'+encodeURIComponent(ref)+'/build').then(load).catch(function(e){$('rp-berr').textContent=e.message;$('rp-build').disabled=false})}})}
+    host.innerHTML='<p class="ws-msg">Loading…</p>';load();
+  }
+
+  function rpbView(c,ref,R,host,st){
+    var base=caseBase(c),mode='3d',ang=-.75,tilt=.52,showD=true,Z=1,follow=null,dead=false,raf=0,T=PL?PL.time():0,scope='moment',busy=false;
+    var DUR=Math.max(R.durationSeconds||0,1,(R.chapters.length?R.chapters[R.chapters.length-1].end:0),(R.events.length?R.events[R.events.length-1].t+2:0));
+    var used={};var ENT=[{id:'rec',name:'Recorder',kind:'recorder',c:'#ffffff',k:R.recorder.k,src:R.located?'phone GPS':'reference point'}];var pi=0;
+    R.entities.forEach(function(e){var col;if(e.kind==='vehicle')col='#b9a8ff';else{var m=/Speaker ([A-Z])/.exec(e.speaker||'');var ix=m?m[1].charCodeAt(0)-65:-1;if(ix<0||used[ix]){while(used[pi])pi++;ix=pi}used[ix]=1;col=VOICE[ix%VOICE.length][1]}
+      ENT.push({id:e.id,name:e.speaker&&e.kind==='person'?e.speaker:e.name,desc:e.name,kind:e.kind,c:col,k:e.k,src:e.description})});
+    var CAMS=(R.cameras||[]).filter(function(x){return isFinite(x.x)});var MAPF=R.map||{buildings:[],roads:[]};
+    var pts=[];ENT.forEach(function(e){e.k.forEach(function(p){pts.push([p[1],p[2]])})});CAMS.forEach(function(x){pts.push([x.x,x.y])});
+    var minX=Math.min.apply(null,pts.map(function(p){return p[0]})),maxX=Math.max.apply(null,pts.map(function(p){return p[0]})),minY=Math.min.apply(null,pts.map(function(p){return p[1]})),maxY=Math.max.apply(null,pts.map(function(p){return p[1]}));
+    var CX0=(minX+maxX)/2,CY0=(minY+maxY)/2,VW=640,VH=400,KB=1,CX=CX0,CY=CY0;function fitV(){var w=Math.max(320,Math.min(1400,(sv&&sv.clientWidth)||640));if(w===VW&&KB!==1)return;VW=w;VH=Math.min(Math.round(w/1.6),620);sv.setAttribute('viewBox','0 0 '+VW+' '+VH);KB=Math.max(2,Math.min(40,Math.min((VW-80)/Math.max(20,maxX-minX+16),(VH-70)/Math.max(14,maxY-minY+12))))}
+    host.innerHTML='<div class="rp-bar"><div class="ws-seg rp-mode" id="rp-mode"><button type="button" class="on" data-m="3d">3D view</button><button type="button" data-m="2d">2D map</button></div><div class="rp-tools"><button type="button" id="rp-dist" class="on">Distances</button></div></div>'+
+      '<div class="rp-stage" id="rp-stage"><svg id="rp-sv" viewBox="0 0 640 400"></svg><div class="rp-zm"><button type="button" id="rp-zin" aria-label="Zoom in">+</button><span id="rp-zl">1×</span><button type="button" id="rp-zout" aria-label="Zoom out">−</button><button type="button" class="rs" id="rp-zrs">Reset</button></div><div class="rp-focus" id="rp-focus"></div><div class="rp-pip" id="rp-pip" hidden></div></div>'+
+      '<div class="rp-clock"><div class="rp-ck"><span class="rp-time" id="rp-time">00:00:00</span><span class="rp-scene" id="rp-scene"></span><button type="button" class="rp-pb" id="rp-pb" aria-label="Play"><svg id="rp-pbi" width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div><div class="rp-strip" id="rp-strip"></div></div>'+
+      '<div class="rp-desc"><p class="rp-who">'+cubeSvg(13)+'AFIA · SCENE AT <span id="rp-dt">00:00:00</span></p><p id="rp-dtext"></p><div class="rp-ppl" id="rp-ppl"></div>'+
+      (R.limitations&&R.limitations.length?'<p class="rp-lim"><b>LIMITATIONS</b>'+R.limitations.map(esc).join(' · ')+'</p>':'')+
+      '<div class="rp-conv" id="rp-conv"></div>'+
+      '<div class="ws-seg rp-scope" id="rp-scope"><button type="button" class="on" data-s="moment">This moment · <span id="rp-sct">00:00:00</span></button><button type="button" data-s="case">Whole case</button></div>'+
+      '<form class="rp-ask" id="rp-ask"><span class="ai">'+cubeSvg(13)+'AFIA</span><input id="rp-q" maxlength="1000" placeholder="Ask about 00:00:00" aria-label="Ask AFIA" autocomplete="off"><button type="submit" class="rp-go" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>'+
+      '<div class="rp-fu" id="rp-fu"></div><p class="rp-scn" id="rp-scn"></p></div>';
+    var sv=$('rp-sv'),strip=$('rp-strip');
+    function at(k,t){var i=0;while(i<k.length-1&&k[i+1][0]<=t)i++;var a=k[i],b=k[Math.min(i+1,k.length-1)];if(b[0]===a[0]||t<=a[0])return{x:a[1],y:a[2],h:a[3],pose:a[4],label:a[5],before:k!==ENT[0].k&&t<k[0][0]-.5,after:k!==ENT[0].k&&t>k[k.length-1][0]+2};
+      var f=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),dh=((b[3]-a[3]+540)%360)-180;return{x:a[1]+(b[1]-a[1])*f,y:a[2]+(b[2]-a[2])*f,h:a[3]+dh*f,pose:a[4],label:a[5],before:false,after:false}}
+    function speed(k,t){var a=at(k,Math.max(0,t-.4)),b=at(k,t);return Math.hypot(b.x-a.x,b.y-a.y)/.4}
+    function travelled(k,t){var d=0,p=at(k,0);for(var s=.25;s<=t;s+=.25){var q=at(k,s);d+=Math.hypot(q.x-p.x,q.y-p.y);p=q}return d}
+    function K(){return KB*(mode==='2d'?1:.84)*Z}
+    function P(x,y,z){var k=K();if(mode==='2d')return[VW/2+(x-CX)*k,VH/2+(y-CY)*k];var cx=x-CX,cy=y-CY,co=Math.cos(ang),si=Math.sin(ang),rx=cx*co-cy*si,ry=cx*si+cy*co;return[VW/2+rx*k,VH*.54+ry*k*tilt-(z||0)*k*.95]}
+    function unP(px,py){var k=K();if(mode==='2d')return{x:CX+(px-VW/2)/k,y:CY+(py-VH/2)/k};var rx=(px-VW/2)/k,ry=(py-VH*.54)/(k*tilt),co=Math.cos(ang),si=Math.sin(ang);return{x:CX+rx*co+ry*si,y:CY-rx*si+ry*co}}
+    function D(x,y){return x*Math.sin(ang)+y*Math.cos(ang)}
+    function L(a,b,col,w,ex){return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" '+(ex||'')+'/>'}
+    function PG(p,fill,stroke,w,ex){return '<polygon points="'+p.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="'+fill+'" stroke="'+(stroke||'none')+'" stroke-width="'+(w||1)+'" stroke-linejoin="round" '+(ex||'')+'/>'}
+    function sw(b){return Math.max(1.2,Math.min(6,b*Math.sqrt(Z)))}
+    function prism(pts,h,col,op){var s='',b=pts.map(function(p){return P(p[0],p[1],0)}),t=pts.map(function(p){return P(p[0],p[1],h)});s+=PG(t,'rgba(20,19,30,'+op+')',col,1);for(var i=0;i<pts.length;i++)s+=L(b[i],t[i],col,1)+L(b[i],b[(i+1)%pts.length],col,1);return s}
+    function roadPoly(r){var s='',hw=r.w/2;for(var i=0;i<r.pts.length-1;i++){var a=r.pts[i],b=r.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*hw,ny=dx/l*hw;s+=PG([P(a[0]+nx,a[1]+ny,0),P(b[0]+nx,b[1]+ny,0),P(b[0]-nx,b[1]-ny,0),P(a[0]-nx,a[1]-ny,0)],'rgba(30,28,44,.55)')}return s}
+    function figure(e,q,t){var r=(q.h-90)*Math.PI/180,fx=Math.cos(r),fy=Math.sin(r),sx=-fy,sy=fx,c=e.c,o='',k=K(),fs=Math.max(11,Math.min(16,11*Math.sqrt(Z))),fade=q.after?' opacity=".35"':'';
+      var v=speed(e.k,t),pose=q.pose==='unknown'||!q.pose?(v>2.2?'running':v>.25?'walking':'standing'):q.pose,run=pose==='running',walk=pose==='walking';
+      if(mode==='2d'){var b=P(q.x,q.y);return '<g data-id="'+e.id+'" style="cursor:pointer"'+fade+'><circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="'+Math.max(7,.45*k).toFixed(1)+'" fill="#000" stroke="'+c+'" stroke-width="'+sw(2.2)+'"/>'+L(b,P(q.x+fx*1.6,q.y+fy*1.6),c,sw(2))+'<text x="'+b[0].toFixed(1)+'" y="'+(b[1]-Math.max(12,.6*k)).toFixed(1)+'" text-anchor="middle" fill="'+c+'" font-size="'+fs+'">'+esc(e.name)+'</text></g>'}
+      var ph=travelled(e.k,t)/(run?1.9:1.3)*Math.PI*2,idle=Math.sin(t*1.6+e.id.length)*.04,low=pose==='crouching'||pose==='sitting',lying=pose==='lying';
+      var LA=run?.7:walk?.45:0,KBd=run?1.45:walk?.9:low?2.1:.06,AA=run?.75:walk?.32:0,EB=run?1.6:walk?.35:.18,lean=run?.16:walk?.04:low?.12:0,hz=low?.55:.95;
+      function pt(dx,dy,z){if(lying)return P(q.x+sx*dx+fx*(z-.9),q.y+sy*dx+fy*(z-.9),.12+dy*.2);return P(q.x+sx*dx+fx*dy,q.y+sy*dx+fy*dy,z)}
+      function leg(side,phs){var a=LA*Math.sin(phs),bend=walk||run?KBd*Math.max(0,Math.sin(phs+1.4)):KBd,hip=[side*.12,0,hz],th=low?.9:a,knee=[side*.12,hip[1]+.48*Math.sin(th),Math.max(.05,hip[2]-.48*Math.cos(th))],a2=th-bend,foot=[side*.12,knee[1]+.48*Math.sin(a2),Math.max(0,knee[2]-.48*Math.cos(a2))];return[hip,knee,foot,[side*.12,foot[1]+.15,foot[2]]]}
+      function arm(side,phs){var a=AA*Math.sin(phs)+idle,sh=[side*.23,lean,hz+.47],el=[side*.26,sh[1]+.3*Math.sin(a),sh[2]-.3*Math.cos(a)],a2=a+EB;return[sh,el,[side*.27,el[1]+.27*Math.sin(a2),el[2]-.27*Math.cos(a2)]]}
+      var lL=leg(-1,ph),lR=leg(1,ph+Math.PI),aL=arm(-1,ph+Math.PI),aR=arm(1,ph);function J(j){return pt(j[0],j[1],j[2])}
+      var w=sw(2.3),wl=sw(2.6),g0=P(q.x,q.y,0),g1=P(q.x+fx*1.6,q.y+fy*1.6,0),neck=J([0,lean*1.1,hz+.52]),hd=J([0,lean*1.25,hz+.73]),hr=.13*k;
+      o+=L(g0,g1,c,sw(1.6),'opacity=".7"')+'<ellipse cx="'+g0[0].toFixed(1)+'" cy="'+g0[1].toFixed(1)+'" rx="'+(.45*k).toFixed(1)+'" ry="'+(.45*k*tilt).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-opacity=".45"/>';
+      var limbs='';[lL,lR].forEach(function(l){limbs+=L(J(l[0]),J(l[1]),c,wl)+L(J(l[1]),J(l[2]),c,wl)+L(J(l[2]),J(l[3]),c,w)});
+      var arms='';[aL,aR].forEach(function(a2){var hp=J(a2[2]);arms+=L(J(a2[0]),J(a2[1]),c,w)+L(J(a2[1]),hp,c,w)+'<circle cx="'+hp[0].toFixed(1)+'" cy="'+hp[1].toFixed(1)+'" r="'+Math.max(1.5,.045*k).toFixed(1)+'" fill="'+c+'"/>'});
+      var joints='';if(Z>=3)[lL[1],lR[1],aL[1],aR[1]].forEach(function(j){var p2=J(j);joints+='<circle cx="'+p2[0].toFixed(1)+'" cy="'+p2[1].toFixed(1)+'" r="'+Math.max(1.6,.035*k).toFixed(1)+'" fill="#000" stroke="'+c+'" stroke-width="'+(w*.5).toFixed(1)+'"/>'});
+      o+='<g filter="url(#rpgl'+e.id+')">'+limbs+PG([J(aL[0]),J(aR[0]),J([.13,0,hz+.02]),J([-.13,0,hz+.02])],'rgba(0,0,0,.4)',c,w)+arms+L(neck,hd,c,w)+'<circle cx="'+hd[0].toFixed(1)+'" cy="'+hd[1].toFixed(1)+'" r="'+hr.toFixed(1)+'" fill="#000" stroke="'+c+'" stroke-width="'+w+'"/>'+joints+'</g>';
+      var lb=P(q.x,q.y,lying?.8:2.1);o+='<text x="'+lb[0].toFixed(0)+'" y="'+lb[1].toFixed(0)+'" text-anchor="middle" fill="'+c+'" font-size="'+fs+'">'+esc(e.name)+(Z>=3?' · '+esc(pose):'')+(q.after?' · last seen':'')+'</text>';
+      return '<g data-id="'+e.id+'" style="cursor:pointer"'+fade+'>'+o+'</g>'}
+    function vehicle(e,q){var r=(q.h-90)*Math.PI/180,fx=Math.cos(r),fy=Math.sin(r),sx=-fy,sy=fx,fade=q.after?' opacity=".35"':'',fs=Math.max(11,Math.min(15,11*Math.sqrt(Z)));
+      var cr=[[-2.3,-1],[2.3,-1],[2.3,1],[-2.3,1]].map(function(p){return[q.x+fx*p[0]+sx*p[1],q.y+fy*p[0]+sy*p[1]]});
+      var body=mode==='3d'?prism(cr,1.5,e.c,.5):PG(cr.map(function(p){return P(p[0],p[1])}),'rgba(185,168,255,.25)',e.c,1.5)+L(P(q.x,q.y),P(q.x+fx*3,q.y+fy*3),'#fff',2);
+      var l=P(q.x,q.y,mode==='3d'?2.3:0);return '<g data-id="'+e.id+'" style="cursor:pointer"'+fade+'>'+body+'<text x="'+l[0].toFixed(0)+'" y="'+(l[1]-(mode==='2d'?1.4*K():0)).toFixed(0)+'" text-anchor="middle" fill="'+e.c+'" font-size="'+fs+'">'+esc(e.name)+(q.after?' · last seen':'')+'</text></g>'}
+    function pill(a,b,txt){var m=[(a[0]+b[0])/2,(a[1]+b[1])/2],w=txt.length*6+14;return '<rect x="'+(m[0]-w/2).toFixed(0)+'" y="'+(m[1]-10).toFixed(0)+'" width="'+w+'" height="20" rx="10" fill="#06120a" stroke="#4ade80" stroke-opacity=".6"/><text x="'+m[0].toFixed(0)+'" y="'+(m[1]+4).toFixed(0)+'" text-anchor="middle" fill="#4ade80" font-size="11">'+txt+'</text>'}
+    function posOf(id){var e=ENT.filter(function(x){return x.id===id})[0];return e?at(e.k,T):null}
+    function draw(){fitV();
+      if(follow){var fp=posOf(follow);if(fp){CX+=(fp.x-CX)*.35;CY+=(fp.y-CY)*.35}}
+      var o='<defs>'+ENT.map(function(e){return '<filter id="rpgl'+e.id+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+(2.2*Math.sqrt(Z)).toFixed(1)+'" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'}).join('')+'</defs>';
+      var step=Z>=6?.25:Z>=2.5?.5:Z>=1.5?1:2,gx0=Math.floor((minX-30)/2)*2,gx1=maxX+30,gy0=Math.floor((minY-30)/2)*2,gy1=maxY+30;
+      if(mode==='3d'){for(var gx=gx0;gx<=gx1;gx+=step)o+=L(P(gx,gy0,0),P(gx,gy1,0),gx%2?'#0d0c15':'#12111b',1);for(var gy=gy0;gy<=gy1;gy+=step)o+=L(P(gx0,gy,0),P(gx1,gy,0),gy%2?'#0d0c15':'#12111b',1)}
+      (MAPF.roads||[]).forEach(function(r){o+=roadPoly(r)});
+      (MAPF.roads||[]).forEach(function(r){if(r.name&&r.pts.length>1&&r.w>=5){var a=r.pts[0],b=r.pts[r.pts.length-1],m=P((a[0]+b[0])/2,(a[1]+b[1])/2,0);o+='<text x="'+m[0].toFixed(0)+'" y="'+m[1].toFixed(0)+'" fill="#4a4760" font-size="11" text-anchor="middle">'+esc(r.name)+'</text>'}});
+      CAMS.forEach(function(cm){if(cm.dir==null)return;var p2=[P(cm.x,cm.y,0)];for(var a=-32;a<=32;a+=8){var rr=(cm.dir+a-90)*Math.PI/180;p2.push(P(cm.x+Math.cos(rr)*18,cm.y+Math.sin(rr)*18,0))}var on=cm.source==='seen'||cm.facesIncident;o+=PG(p2,on?'rgba(185,168,255,.10)':'rgba(139,136,153,.07)',on?'rgba(185,168,255,.35)':'rgba(139,136,153,.25)')});
+      var items=[];
+      (MAPF.buildings||[]).forEach(function(b){var cx=0,cy=0;b.pts.forEach(function(p){cx+=p[0];cy+=p[1]});cx/=b.pts.length;cy/=b.pts.length;items.push({d:D(cx,cy),s:mode==='3d'?prism(b.pts,b.h,'#2a2840',.22):PG(b.pts.map(function(p){return P(p[0],p[1])}),'#0e0d16','#1f1d2b')})});
+      CAMS.forEach(function(cm){var p=P(cm.x,cm.y,mode==='3d'?3.2:0),col=cm.source==='seen'||cm.facesIncident?'#b9a8ff':'#8b8899';items.push({d:D(cm.x,cm.y),s:(mode==='3d'?L(P(cm.x,cm.y,0),p,'#3a3850',1.4):'')+'<rect x="'+(p[0]-8).toFixed(1)+'" y="'+(p[1]-6).toFixed(1)+'" width="16" height="12" rx="3" fill="#0f0e16" stroke="'+col+'"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="'+col+'"/>'})});
+      var Q={};ENT.forEach(function(e){var q=at(e.k,T);Q[e.id]=q;if(q.before)return;items.push({d:D(q.x,q.y)+.3,s:e.kind==='vehicle'?vehicle(e,q):figure(e,q,T)})});
+      if(mode==='3d')items.sort(function(a,b){return a.d-b.d});items.forEach(function(i){o+=i.s});
+      if(showD){var vis=ENT.filter(function(e){return !Q[e.id].before&&!Q[e.id].after}),ppl=vis.filter(function(e){return e.kind==='person'}),pairs=[];
+        ppl.slice(0,3).forEach(function(e){pairs.push([Q.rec,Q[e.id]])});
+        vis.filter(function(e){return e.kind==='vehicle'}).forEach(function(v){var best=null,bd=1e9;ppl.forEach(function(e){var d=Math.hypot(Q[e.id].x-Q[v.id].x,Q[e.id].y-Q[v.id].y);if(d<bd){bd=d;best=e}});if(best&&bd<40)pairs.push([Q[best.id],Q[v.id]])});
+        if(ppl.length>=2)pairs.push([Q[ppl[0].id],Q[ppl[1].id]]);
+        pairs.slice(0,4).forEach(function(pr){var a=P(pr[0].x,pr[0].y,0),b=P(pr[1].x,pr[1].y,0);o+=L(a,b,'#4ade80',1.6,'stroke-dasharray="5 4"')+pill(a,b,'≈ '+Math.hypot(pr[0].x-pr[1].x,pr[0].y-pr[1].y).toFixed(1)+' m')})}
+      o+='<text x="14" y="22" fill="#6f6b88" font-size="11">'+(mode==='3d'?'Drag to turn · scroll or pinch to zoom':'Drag to move · scroll or pinch to zoom')+' · distances are estimates'+(R.located?' (GPS ± '+(R.accuracyM||4)+' m)':' (no GPS location saved)')+'</text>';
+      sv.innerHTML=o;$('rp-zl').textContent=(Math.round(Z*10)/10)+'×';
+      var fe=$('rp-focus');fe.style.display=follow?'block':'none';if(follow){var fo=ENT.filter(function(x){return x.id===follow})[0];fe.textContent='Following '+(fo?fo.name:'')+' · tap Reset to stop'}
+      var ch=R.chapters.filter(function(x){return T>=x.start&&T<x.end})[0]||null;
+      $('rp-time').textContent=hms(T);$('rp-scene').textContent=ch?ch.title:'';$('rp-dt').textContent=hms(T);$('rp-sct').textContent=hms(T);if(scope==='moment')$('rp-q').placeholder='Ask about '+hms(T);
+      $('rp-dtext').textContent=ch?ch.description:'No scene description for this moment.';
+      [].forEach.call(strip.querySelectorAll('.chap'),function(x,i){x.classList.toggle('on',R.chapters[i]===ch)});[].forEach.call(strip.querySelectorAll('.tick'),function(x,i){x.classList.toggle('on',T>=R.events[i].t)});$('rp-hd').style.left=(T/DUR*100)+'%';
+      people(Q);sync()}
+    function nearRoad(x,y){var best=null;(MAPF.roads||[]).forEach(function(r){for(var i=0;i<r.pts.length-1;i++){var a=r.pts[i],b=r.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)),d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy);if(!best||d-r.w/2<best.d-best.r.w/2)best={r:r,d:d}}});return best}
+    var lastPpl='';
+    function people(Q){var rows=ENT.map(function(e){var q=Q[e.id];if(q.before)return '';var spot='';var nr=nearRoad(q.x,q.y);
+        if(nr&&nr.r.w>=4){spot=nr.d<=nr.r.w/2?'in the road'+(nr.r.name?' ('+nr.r.name+')':'')+', about '+Math.max(0,nr.r.w/2-nr.d).toFixed(1)+' m from the edge':nr.d<nr.r.w/2+6?'beside '+(nr.r.name||'the road'):''}
+        var d=e.id==='rec'?'':Math.hypot(q.x-Q.rec.x,q.y-Q.rec.y).toFixed(1)+' m from the recorder';
+        var pose=q.pose&&q.pose!=='unknown'?q.pose:(e.kind==='person'?(speed(e.k,T)>2.2?'running':speed(e.k,T)>.25?'walking':'standing'):'');
+        var line=esc(e.name)+(e.kind==='vehicle'&&e.desc&&e.desc!==e.name?' · '+esc(e.desc):'')+(q.after?' · last seen at '+hms(e.k[e.k.length-1][0]):spot?' · '+esc(spot):'');
+        var sub=[q.after?'':'Facing '+compass(q.h),pose,d,e.src?esc(e.src):''].filter(Boolean).join(' · ');var lab=q.after?'CANNOT DETERMINE':q.label;
+        return '<div class="pp"><i style="background:'+e.c+(e.kind==='vehicle'?';border-radius:2px':'')+'"></i><span>'+line+'<span class="s">'+sub+'</span></span><span class="zt'+(follow===e.id?' on':'')+'" data-z="'+e.id+'">Zoom in</span><span class="ws-lab'+lblClass(lab)+'">'+esc(lab)+'</span></div>'}).join('');
+      if(rows!==lastPpl){lastPpl=rows;$('rp-ppl').innerHTML=rows;[].forEach.call($('rp-ppl').querySelectorAll('.zt'),function(x){x.onclick=function(){focusOn(x.getAttribute('data-z'))}})}}
+    function focusOn(id){follow=id;Z=Math.max(Z,3);var p=posOf(id);if(p){CX=p.x;CY=p.y}draw()}
+    function setZ(nz,px,py){nz=Math.max(.6,Math.min(12,nz));if(px!=null&&!follow){var b=unP(px,py);Z=nz;var a=unP(px,py);CX+=b.x-a.x;CY+=b.y-a.y}else Z=nz;draw()}
+    $('rp-zin').onclick=function(){setZ(Z*1.4)};$('rp-zout').onclick=function(){setZ(Z/1.4)};$('rp-zrs').onclick=function(){Z=1;CX=CX0;CY=CY0;ang=-.75;tilt=.52;follow=null;draw()};
+    [].forEach.call($('rp-mode').children,function(b){b.onclick=function(){mode=b.getAttribute('data-m');[].forEach.call($('rp-mode').children,function(x){x.classList.toggle('on',x===b)});draw()}});
+    $('rp-dist').onclick=function(){showD=!showD;this.classList.toggle('on',showD);draw()};
+    strip.innerHTML=R.chapters.map(function(x){return '<div class="chap" style="left:calc('+(x.start/DUR*100)+'% + 1px);width:calc('+((x.end-x.start)/DUR*100)+'% - 3px)">'+esc(x.title)+'</div>'}).join('')+R.events.map(function(e){return '<div class="tick" style="left:'+(e.t/DUR*100)+'%"></div><div class="ticklbl" style="left:'+(e.t/DUR*100)+'%">'+esc(e.short||'')+'</div>'}).join('')+'<div class="head" id="rp-hd"></div>';
+    function setT(t,seek){T=Math.max(0,Math.min(DUR,t));if(seek&&PL)PL.seekQuiet(T);draw()}
+    var sd=false;strip.addEventListener('pointerdown',function(e){sd=true;strip.setPointerCapture(e.pointerId);if(PL)PL.pause();var r=strip.getBoundingClientRect();setT((e.clientX-r.left)/r.width*DUR,true)});
+    strip.addEventListener('pointermove',function(e){if(!sd)return;var r=strip.getBoundingClientRect();setT((e.clientX-r.left)/r.width*DUR,true)});strip.addEventListener('pointerup',function(){sd=false});
+    function setPb(){var p=PL&&PL.playing();$('rp-pbi').innerHTML=p?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M7 4.5v15l12.5-7.5z"/>'}
+    $('rp-pb').onclick=function(){if(!PL)return;if(PL.playing())PL.pause();else{if(Math.abs(PL.time()-T)>.4)PL.seekQuiet(T);PL.play()}};
+    function svgPt(e){var r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]}
+    sv.addEventListener('wheel',function(e){e.preventDefault();var p=svgPt(e);setZ(Z*Math.exp(-e.deltaY*.0015),p[0],p[1])},{passive:false});
+    var ptrs={},drag=null,pinch=null,moved=false;
+    sv.addEventListener('pointerdown',function(e){ptrs[e.pointerId]=svgPt(e);sv.setPointerCapture(e.pointerId);moved=false;var ids=Object.keys(ptrs);
+      if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z};drag=null;return}
+      drag={x:e.clientX,y:e.clientY,a:ang,t:tilt,cx:CX,cy:CY,target:e.target.closest&&e.target.closest('[data-id]')}});
+    sv.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]=svgPt(e);var ids=Object.keys(ptrs);
+      if(pinch&&ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];setZ(pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+      if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(!moved)return;
+      if(mode==='3d'){ang=drag.a+dx/160;tilt=Math.max(.3,Math.min(.85,drag.t+dy/400))}else{var r=sv.getBoundingClientRect(),k=K()*r.width/VW;follow=null;CX=drag.cx-dx/k;CY=drag.cy-dy/k}draw()});
+    function up(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(drag&&!moved&&drag.target)focusOn(drag.target.getAttribute('data-id'));drag=null}
+    sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+    // lined-up CCTV footage as an extra view
+    var pip=null;getJ(base+'/cctv').then(function(j){if(dead||!j)return;var cam=(j.cameras||[]).filter(function(x){return x.lined&&x.footage})[0];if(!cam)return;
+      var box=$('rp-pip');box.hidden=false;box.innerHTML='<video id="rp-pv" muted playsinline crossorigin="use-credentials" disablepictureinpicture controlslist="nodownload" preload="auto"></video><span>Third-party footage · '+esc(cam.name)+'</span>';
+      pip={v:$('rp-pv'),off:cam.offset||0};pip.v.src=API+base+'/cctv/'+encodeURIComponent(cam.id)+'/footage';pip.v.addEventListener('contextmenu',function(e){e.preventDefault()})});
+    var lastSync=0;function sync(){if(!pip)return;var want=T+pip.off,n=performance.now();if(want<0){pip.v.style.opacity=.25;return}pip.v.style.opacity=1;
+      if(Math.abs(pip.v.currentTime-want)>.35&&n-lastSync>300){lastSync=n;try{pip.v.currentTime=want}catch(e){}}var p=PL&&PL.playing();if(p&&pip.v.paused)pip.v.play().catch(function(){});if(!p&&!pip.v.paused)pip.v.pause()}
+    // AFIA conversation
+    var FU={moment:['Who could see this moment?','Which camera covered this spot?','What was said just before this?'],case:['Which findings need further examination?','Are there differences between the recordings?','Summarise what happened from start to finish']};
+    var SCN={moment:'Answers about the moment on the incident clock.',case:'Answers from all recordings and camera footage in case '+c.caseNumber+'.'};
+    function setScope(s){scope=s;[].forEach.call($('rp-scope').children,function(b){b.classList.toggle('on',b.getAttribute('data-s')===s)});$('rp-q').placeholder=s==='moment'?'Ask about '+hms(T):'Ask about the whole case';$('rp-scn').textContent=SCN[s];
+      $('rp-fu').innerHTML=FU[s].map(function(x){return '<span>'+esc(x)+'</span>'}).join('');[].forEach.call($('rp-fu').children,function(x){x.onclick=function(){$('rp-q').value=x.textContent;$('rp-q').focus()}})}
+    [].forEach.call($('rp-scope').children,function(b){b.onclick=function(){setScope(b.getAttribute('data-s'))}});setScope('moment');
+    function answerHtml(it){var a=it.a||{};return '<div class="cv"><p class="cv-qm">'+(it.scope==='moment'?'THIS MOMENT · '+esc(it.t||''):'WHOLE CASE')+'</p><div class="cv-q">'+esc(it.q)+'</div><p class="cv-am">'+cubeSvg(13)+'AFIA</p><p class="cv-a">'+esc(a.answer||'')+'</p>'+
+      (a.findings||[]).map(function(f){var can=f.t&&(!f.ref||f.ref===ref);return '<div class="cv-f"><span class="t'+(can?' go':'')+'" data-t="'+esc(f.t)+'">'+esc(f.t||'—')+'</span><span>'+esc(f.text)+'<span class="s">'+esc([f.ref,f.source,f.confidence!=null?'confidence '+f.confidence+'%':''].filter(Boolean).join(' · '))+'</span></span><span class="ws-lab'+lblClass(f.label)+'">'+esc(f.label)+'</span></div>'}).join('')+
+      ((a.limitations||[]).length?'<p class="rp-lim"><b>LIMITATIONS</b>'+a.limitations.map(esc).join(' · ')+'</p>':'')+'</div>'}
+    function bindConv(){[].forEach.call($('rp-conv').querySelectorAll('.t.go'),function(x){x.onclick=function(){var s=pt(x.getAttribute('data-t'));if(!isNaN(s)){setT(s,true);if(PL)PL.seek(s)}}})}
+    getJ(base+'/afia/chat').then(function(j){if(dead||!j)return;$('rp-conv').innerHTML=(j.items||[]).slice(-5).map(answerHtml).join('');bindConv()});
+    $('rp-ask').onsubmit=function(e){e.preventDefault();var q=$('rp-q').value.trim();if(!q||busy)return;busy=true;var tmp=document.createElement('div');tmp.className='cv';tmp.innerHTML='<div class="cv-q">'+esc(q)+'</div><p class="ws-msg">AFIA is checking the evidence…</p>';$('rp-conv').appendChild(tmp);tmp.scrollIntoView({block:'nearest'});
+      post(base+'/afia/ask',{scope:scope,ref:ref,t:T,question:q}).then(function(it){tmp.outerHTML=answerHtml(it);$('rp-q').value='';bindConv()}).catch(function(err){tmp.innerHTML='<div class="cv-q">'+esc(q)+'</div><p class="ws-msg">'+esc(err.message)+'</p>'}).then(function(){busy=false})};
+    function loop(){if(dead)return;if(PL&&PL.playing()){var t=PL.time();if(Math.abs(t-T)>.02){T=Math.min(DUR,t);draw()}}else if(pip)sync();setPb();raf=requestAnimationFrame(loop)}
+    st.inner=function(){dead=true;cancelAnimationFrame(raf);if(pip){try{pip.v.pause();pip.v.removeAttribute('src');pip.v.load()}catch(e){}}};
+    draw();raf=requestAnimationFrame(loop);
+  }
+
+  // ===== CCTV =====
+  function openCCTV(c,host){
+    var base=caseBase(c),dead=false,sel=null,data=null,pollT=null,st={stop:function(){dead=true;clearTimeout(pollT)}};PANEL=st;
+    var STEPS=['Found','Owner contacted','Footage requested','Footage received','Lined up'];
+    function stTxt(x){return x.step>=4?['FOOTAGE LINED UP',' g']:x.step===3?['FOOTAGE RECEIVED',' a']:x.step===2?['REQUESTED',' a']:x.step===1?['OWNER CONTACTED',' a']:['NOT REQUESTED','']}
+    function load(){getJ(base+'/cctv').then(function(j){if(dead)return;if(!j){host.innerHTML='<p class="ws-msg">The camera list could not be loaded.</p>';return}data=j;if(!sel&&j.cameras.length)sel=j.cameras[0].id;render();
+      var pend=j.cameras.some(function(x){return x.suggest&&x.suggest.pending});clearTimeout(pollT);if(pend)pollT=setTimeout(load,5000)})}
+    function render(){var cams=data.cameras;
+      if(!cams.length){host.innerHTML='<p class="ws-msg">No cameras were found near this incident. The camera map is saved with each recording; cameras the AI sees in the video appear here after the reconstruction is built in AFIA RPB.</p>';return}
+      var rec=cams.filter(function(x){return x.footage}).length;
+      host.innerHTML='<div class="cc-sum"><span><b>'+cams.length+'</b>Cameras found</span><span><b>'+cams.filter(function(x){return/^Yes/.test(x.sees)}).length+'</b>Could see the scene</span><span><b>'+rec+'</b>Footage received</span></div>'+
+        '<div class="cc-map"><svg viewBox="0 0 1000 340" id="cc-mp"></svg></div><p class="ws-k" style="margin:20px 0 4px">CAMERAS NEAR THE INCIDENT</p><div id="cc-list"></div><div class="cc-det" id="cc-det"></div>';
+      map(cams);list(cams);det(cams.filter(function(x){return x.id===sel})[0]||cams[0])}
+    function map(cams){var xs=cams.filter(function(x){return isFinite(x.x)}),o='<rect width="1000" height="340" fill="#07070c"/>';
+      var ext=Math.max(30,Math.max.apply(null,xs.map(function(x){return Math.max(Math.abs(x.x),Math.abs(x.y))}).concat([20])))*1.15,k=Math.min(460/ext,150/ext),P=function(x,y){return[500+x*k,170+y*k]};
+      xs.forEach(function(x){if(x.dir==null)return;var on=x.id===sel,p=[P(x.x,x.y)];for(var a=-32;a<=32;a+=8){var r=(x.dir+a-90)*Math.PI/180;p.push(P(x.x+Math.cos(r)*ext*.45,x.y+Math.sin(r)*ext*.45))}
+        o+='<polygon points="'+p.map(function(q){return q[0].toFixed(0)+','+q[1].toFixed(0)}).join(' ')+'" fill="'+(on?'rgba(185,168,255,.18)':'rgba(139,136,153,.07)')+'" stroke="'+(on?'rgba(185,168,255,.5)':'rgba(139,136,153,.22)')+'"/>'});
+      o+='<circle cx="500" cy="170" r="16" fill="none" stroke="#fff" stroke-dasharray="3 4" opacity=".6"/><text x="500" y="202" text-anchor="middle" fill="#c9c6d8" font-size="12">Incident</text>';
+      xs.forEach(function(x){var on=x.id===sel,col=on?'#b9a8ff':'#8b8899',p=P(x.x,x.y);o+='<g data-c="'+esc(x.id)+'" style="cursor:pointer"><rect x="'+(p[0]-10).toFixed(0)+'" y="'+(p[1]-8).toFixed(0)+'" width="20" height="16" rx="4" fill="#0f0e16" stroke="'+col+'" stroke-width="'+(on?2:1)+'"/><circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="3.2" fill="'+col+'"/><text x="'+(p[0]+15).toFixed(0)+'" y="'+(p[1]+4).toFixed(0)+'" fill="'+col+'" font-size="11">Cam '+x.n+'</text></g>'});
+      $('cc-mp').innerHTML=o;[].forEach.call($('cc-mp').querySelectorAll('[data-c]'),function(g){g.onclick=function(){sel=g.getAttribute('data-c');render()}})}
+    function list(cams){$('cc-list').innerHTML=cams.map(function(x){var s=stTxt(x),yes=/^Yes/.test(x.sees);return '<div class="cc-cam'+(x.id===sel?' sel':'')+'" data-c="'+esc(x.id)+'"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#0f0e16" stroke="#1f1d2b"/>'+(x.dir!=null?'<g transform="rotate('+x.dir+' 17 17)"><path d="M17 17 L9 2 A17 17 0 0 1 25 2 Z" fill="'+(yes?'rgba(185,168,255,.4)':'rgba(139,136,153,.35)')+'"/></g>':'')+'<circle cx="17" cy="17" r="3.5" fill="'+(yes?'#b9a8ff':'#8b8899')+'"/></svg><span>Cam '+x.n+' · '+esc(x.name)+'<span class="s">'+x.distanceM+' m away · facing '+esc(x.facing)+' · could see the scene: '+esc(x.sees)+'</span></span><span class="ws-lab'+s[1]+'">'+s[0]+'</span></div>'}).join('');
+      [].forEach.call($('cc-list').children,function(e){e.onclick=function(){sel=e.getAttribute('data-c');render()}})}
+    function act(x,b){return post(base+'/cctv/'+encodeURIComponent(x.id),Object.assign({name:'Cam '+x.n+' · '+x.name},b))}
+    function det(x){var o='<h3>Cam '+x.n+' · '+esc(x.name)+'</h3><div class="s">'+esc(x.place||'')+(x.place?' · ':'')+'<span class="ws-lab'+lblClass(x.label)+'">'+esc(x.label)+'</span></div>';
+      o+='<div class="cc-steps">'+STEPS.map(function(s,i){return (i?'<div class="bar'+(x.step>=i?' done':'')+'"></div>':'')+'<div class="stp'+(x.step>i||(x.step>=4&&i===4)?' done':x.step===i?' cur':'')+'"><i></i>'+s+'</div>'}).join('')+'</div>';
+      o+='<div class="cc-kv"><span>Where the camera was facing</span><em>'+esc(x.facing)+'</em><span>Where this comes from</span><em>'+esc(x.source)+(x.osmUrl?' · <a href="'+esc(x.osmUrl)+'" target="_blank" rel="noopener noreferrer">map record</a>':'')+'</em><span>Owner</span><em><input id="cc-own" maxlength="200" value="'+esc(x.owner)+'" placeholder="Owner name and contact"></em><span>Request</span><em>'+(x.requests.length?x.requests.map(function(r){return esc(r.text)+' '+esc(dateTxt(r.at))+' by '+esc(r.by)}).join('<br>'):'Not requested yet')+'</em></div>';
+      if(x.notes.length)o+='<div class="cc-notes">'+x.notes.map(function(n){return '<div class="inote"><b>NOTE · '+esc(String(n.by).toUpperCase())+' · '+esc(dateTxt(n.at))+'</b>'+esc(n.text)+'</div>'}).join('')+'</div>';
+      if(!x.footage){o+='<div class="cc-btns">'+(x.step===0?'<button type="button" class="ws-btn p" data-a="contacted">Mark owner contacted</button>':x.step===1?'<button type="button" class="ws-btn p" data-a="requested">Mark footage requested</button>':'')+'<label class="ws-btn'+(x.step>=2?' p':'')+'">Upload received footage<input type="file" id="cc-file" accept="video/*" hidden></label><button type="button" class="ws-btn" id="cc-nb">Add a note</button></div>'}
+      else{var f=x.footage,sg=x.suggest||{},off=x.offset==null?0:x.offset;
+        o+='<div class="cc-foot"><span class="tp">THIRD-PARTY FOOTAGE</span><div style="margin-top:8px;font-size:12.5px">'+esc(f.filename)+' · '+(f.size/1048576).toFixed(1)+' MB · uploaded '+esc(dateTxt(f.uploadedAt))+' by '+esc(f.uploadedBy)+'</div><div class="s">Fingerprint taken on arrival · not a Liberty Guard recording · SHA-256 '+esc(f.sha256.slice(0,16))+'…</div>'+
+          '<video class="cc-vid" id="cc-vid" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline crossorigin="use-credentials" preload="metadata"></video>'+
+          '<div class="cc-al">Line up with the recording<input type="range" id="cc-off" min="'+(Math.floor(off)-30)+'" max="'+(Math.ceil(off)+30)+'" step="0.1" value="'+off+'"'+(x.lined?' disabled':'')+' aria-label="Time offset"><span id="cc-ofv">'+offTxt(off)+'</span></div>'+
+          (x.lined?'<p class="cc-note" style="color:#4ade80">Lined up. This footage now appears as an extra view in AFIA RPB.</p>':'<div class="cc-btns"><button type="button" class="ws-btn p" id="cc-conf">Confirm line-up</button><button type="button" class="ws-btn" id="cc-nb">Add a note</button></div>')+
+          '<p class="cc-note">'+(sg.pending?'AFIA is matching the footage with the recording to suggest the line-up…':sg.error?'AFIA could not suggest a line-up: '+esc(sg.error)+' Set it by hand.':sg.offset!=null?'AFIA matched '+esc((sg.matched||[]).slice(0,3).join(', '))+' to suggest '+offTxt(sg.offset).toLowerCase()+'. Check it before confirming.':'Set the line-up by hand.')+'</p></div>'}
+      o+='<div class="cc-nf" id="cc-nf" hidden><input id="cc-nt" maxlength="1000" placeholder="Note"><button type="button" class="ws-btn p" id="cc-ns">Save note</button></div><p class="ws-msg" id="cc-err"></p>';
+      $('cc-det').innerHTML=o;
+      function fail(e){$('cc-err').textContent=e.message}
+      [].forEach.call($('cc-det').querySelectorAll('[data-a]'),function(b){b.onclick=function(){act(x,{action:b.getAttribute('data-a')}).then(load).catch(fail)}});
+      $('cc-own').onchange=function(){act(x,{action:'owner',text:this.value}).then(load).catch(fail)};
+      if($('cc-nb'))$('cc-nb').onclick=function(){$('cc-nf').hidden=false;$('cc-nt').focus()};$('cc-ns').onclick=function(){act(x,{action:'note',text:$('cc-nt').value}).then(load).catch(fail)};
+      if($('cc-file'))$('cc-file').onchange=function(){var file=this.files[0];if(!file)return;if(file.size>300*1048576){$('cc-err').textContent='The file is larger than 300 MB.';return}
+        var xh=new XMLHttpRequest();xh.open('POST',API+base+'/cctv/'+encodeURIComponent(x.id)+'/footage');xh.withCredentials=true;xh.setRequestHeader('content-type',file.type||'application/octet-stream');xh.setRequestHeader('x-file-name',encodeURIComponent(file.name));xh.setRequestHeader('x-cam-name','Cam '+x.n+' · '+x.name);
+        xh.upload.onprogress=function(e){if(e.lengthComputable)$('cc-err').textContent='Uploading… '+Math.round(e.loaded/e.total*100)+'%'};
+        xh.onload=function(){var j={};try{j=JSON.parse(xh.responseText)}catch(e){}if(xh.status===200){$('cc-err').textContent='';load()}else $('cc-err').textContent=j.error||'Upload failed. Try again.'};xh.onerror=function(){$('cc-err').textContent='Upload failed. Try again.'};xh.send(file)};
+      if(x.footage){var v=$('cc-vid');v.src=API+base+'/cctv/'+encodeURIComponent(x.id)+'/footage';v.addEventListener('contextmenu',function(e){e.preventDefault()});
+        var r=$('cc-off'),tm=null;r.oninput=function(){$('cc-ofv').textContent=offTxt(+r.value);clearTimeout(tm);tm=setTimeout(function(){act(x,{action:'offset',seconds:+r.value}).catch(fail)},500)};
+        if($('cc-conf'))$('cc-conf').onclick=function(){act(x,{action:'offset',seconds:+r.value}).then(function(){return act(x,{action:'confirm'})}).then(load).catch(fail)}}}
+    function offTxt(o){return Math.abs(o)<.05?'Camera clock matches the recording':'Camera clock '+(o>0?'+':'−')+Math.abs(o).toFixed(1)+' s '+(o>0?'ahead':'behind')}
+    host.innerHTML='<p class="ws-msg">Loading…</p>';load();
+  }
+
+  // ===== Report (CDFIR) =====
+  function openReport(c,host){
+    var base=caseBase(c),dead=false,pollT=null,idx=null,cur=null,st={stop:function(){dead=true;clearTimeout(pollT)}};PANEL=st;
+    function load(v){getJ(base+'/reports').then(function(j){if(dead)return;idx=j||{versions:[]};
+      if(!idx.versions.length){host.innerHTML='<div class="rp-empty"><p class="ws-msg" style="max-width:640px">AFIA writes a Comprehensive Digital Forensic Intelligence Report from the evidence in this case. You can verify or challenge each finding, then issue the report and export it as a PDF.</p><button type="button" class="ws-btn p" id="rr-gen">Generate report</button><p class="ws-msg" id="rr-err"></p></div>';$('rr-gen').onclick=gen;return}
+      cur=v||cur||idx.versions[idx.versions.length-1].v;show()})}
+    function gen(){var b=this;b.disabled=true;post(base+'/reports').then(function(j){cur=j.v;load(j.v)}).catch(function(e){b.disabled=false;var m=$('rr-err')||$('rr-msg');if(m)m.textContent=e.message})}
+    function show(){getJ(base+'/reports/'+cur).then(function(j){if(dead||!j)return;var m=j.meta;
+      var vers='<div class="rr-top"><div class="rr-vers">'+idx.versions.map(function(x){return '<button type="button" data-v="'+x.v+'"'+(x.v===cur?' class="on"':'')+'>Version '+x.v+' · '+(x.status==='issued'?'issued':x.status==='draft'?'draft':x.status==='failed'?'failed':'generating')+'</button>'}).join('')+'</div><button type="button" class="ws-btn" id="rr-new">Generate new version</button></div>';
+      if(m.status==='generating'){host.innerHTML=vers+'<p class="ws-msg">'+cubeSvg(16)+' AFIA is writing version '+m.v+' of the report. This can take a minute.</p>';bindTop();pollT=setTimeout(function(){load()},4000);return}
+      if(m.status==='failed'){host.innerHTML=vers+'<p class="ws-msg">Version '+m.v+' could not be generated: '+esc(m.error||'')+'</p>';bindTop();return}
+      var r=j.report,issued=m.status==='issued';
+      var o=vers+'<div class="rr-doc"><div class="rr-dh"><div><span class="ws-k">COMPREHENSIVE DIGITAL FORENSIC INTELLIGENCE REPORT</span><h3>'+esc(j.reportNo)+'</h3><span class="s">Case '+esc(c.caseNumber)+(c.purpose?' · '+esc(String(c.purpose).split('\n')[0].slice(0,100)):'')+'</span></div><span class="rr-st'+(issued?' i':'')+'">'+(issued?'ISSUED':'DRAFT')+'</span></div>'+
+        '<div class="rr-meta"><div><span>INVESTIGATOR</span>'+esc(ME.name)+(ME.badge?' · #'+esc(ME.badge):'')+' · '+esc(ME.agency)+'</div><div><span>GENERATED</span>'+esc(new Date(r.generatedAt).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+esc(r.generatedAt.replace('T',' ').slice(0,16))+' UTC</div><div><span>AUTHORIZATION</span>'+esc(c.legalBasis)+' '+esc(c.authorizationRef||'')+' · until '+esc(dateTxt(c.access.expiresAt))+'</div><div><span>EVIDENCE</span>'+esc(((r.sections.filter(function(s){return s.key==='inventory'})[0]||{}).paragraphs||[''])[0].replace(/ are covered by this report\.$/,''))+'</div></div>'+
+        '<div class="rr-ban"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b9a8ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>This report was generated by AI from the original evidence. It is an analytical summary, not a replacement for the original recordings, which remain unchanged in the Evidence Vault.</span></div>'+
+        r.sections.map(function(s,i){var cnt=s.notIncluded?'Not included':s.key==='verify'?(s.findings.length?s.findings.length+' open':'None open'):s.findings.length?s.findings.length+(s.findings.length===1?' item':' items'):'';
+          return '<div class="rr-sec'+(i===0?' open':'')+'"><div class="rr-sh"><span class="rn">'+s.no+'</span><span>'+esc(s.title)+'</span><span class="c'+(/open$/.test(cnt)&&s.findings.length?' a':'')+'">'+cnt+'</span><span class="ch">›</span></div><div class="rr-sb">'+
+            (s.notIncluded?'<p class="rr-p mute">'+esc(s.notIncluded)+'</p>':(s.paragraphs||[]).map(function(p){return '<p class="rr-p">'+esc(p)+'</p>'}).join('')+s.findings.map(function(f){return finding(f,s,issued)}).join(''))+'</div></div>'}).join('')+
+        '<div class="rr-fp">'+(issued?'Report fingerprint (SHA-256): <span style="color:#c9c6d8">'+esc(m.sha256)+'</span>':'Report fingerprint (SHA-256) is created when the report is issued.')+'</div>'+
+        '<div class="rr-rev"><span class="ws-k">REVISION HISTORY</span>'+idx.versions.slice().reverse().map(function(x){return '<div>Version '+x.v+' · '+x.status+' · '+esc(dateTxt(x.createdAt))+' · '+esc(x.createdBy||'')+(x.status==='issued'?' · issued '+esc(dateTxt(x.issuedAt))+(x.exports?' · exported '+x.exports+(x.exports===1?' time':' times'):''):'')+'</div>'}).join('')+'</div>'+
+        '<div class="rr-foot"><button type="button" class="ws-btn'+(issued?'':' p')+'" id="rr-iss"'+(issued?' disabled':'')+'>Issue report</button><button type="button" class="ws-btn'+(issued?' p':'')+'" id="rr-exp"'+(issued?'':' disabled')+'>Export PDF</button><span class="rr-msg" id="rr-msg">'+(issued?'Version '+m.v+' is issued and locked. Changes need a new version.':'Issuing locks this version. Exports are recorded in the audit log.')+'</span></div></div>';
+      host.innerHTML=o;bindTop();
+      [].forEach.call(host.querySelectorAll('.rr-sh'),function(h){h.onclick=function(){h.parentNode.classList.toggle('open')}});
+      [].forEach.call(host.querySelectorAll('[data-k]'),function(b){b.onclick=function(){var row=b.closest('.rr-f'),kind=b.getAttribute('data-k'),fid=row.getAttribute('data-f');
+        if(kind==='verify')return note(fid,'verify','');var f=row.querySelector('.rr-in');f.hidden=false;f.setAttribute('data-k',kind);f.querySelector('input').placeholder=kind==='challenge'?'Reason for the challenge':'Note';f.querySelector('input').focus()}});
+      [].forEach.call(host.querySelectorAll('.rr-in button'),function(b){b.onclick=function(){var f=b.parentNode;note(f.closest('.rr-f').getAttribute('data-f'),f.getAttribute('data-k'),f.querySelector('input').value)}});
+      if(!issued)$('rr-iss').onclick=function(){this.disabled=true;post(base+'/reports/'+cur+'/issue').then(function(){load()}).catch(function(e){$('rr-msg').textContent=e.message})};
+      if(issued)$('rr-exp').onclick=function(){var b=this;b.disabled=true;$('rr-msg').textContent='Preparing the PDF…';fetch(API+base+'/reports/'+cur+'/pdf',{credentials:'include'}).then(function(r){if(!r.ok)return r.json().then(function(x){throw new Error(x.error||'Export failed.')});return r.blob()}).then(function(bl){var a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=j.reportNo+'-v'+cur+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+        $('rr-msg').textContent='PDF ready: '+j.reportNo+'-v'+cur+'.pdf · export recorded in the audit log.';b.disabled=false}).catch(function(e){$('rr-msg').textContent=e.message;b.disabled=false})}})}
+    function finding(f,s,issued){var canAct=!issued&&!/custody|inventory|integrity|verify/.test(s.key)&&!/VERIFIED/.test(f.label);
+      return '<div class="rr-f" data-f="'+esc(f.id)+'"><span class="t">'+esc(f.t||'—')+'</span><span>'+esc(f.text)+(f.sub?'<span class="s">'+esc(f.sub)+'</span>':'')+
+        (f.notes||[]).map(function(n){return '<div class="inote'+(n.kind==='challenge'?' ch':'')+'"><b>'+(n.kind==='challenge'?'CHALLENGED':'INVESTIGATOR NOTE')+' · '+esc(String(n.by).toUpperCase())+'</b>'+esc(n.text)+'</div>'}).join('')+
+        (canAct?'<div class="rr-acts"><span data-k="verify">Mark verified</span><span data-k="challenge">Challenge</span><span data-k="note">Add a note</span></div><div class="rr-in" hidden><input maxlength="1000"><button type="button" class="ws-btn p">Save</button></div>':'')+
+        '</span><span class="ws-lab'+lblClass(f.label)+'">'+esc(f.label)+'</span></div>'}
+    function note(fid,kind,text){post(base+'/reports/'+cur+'/findings/'+encodeURIComponent(fid),{kind:kind,text:text}).then(function(){show()}).catch(function(e){$('rr-msg').textContent=e.message})}
+    function bindTop(){[].forEach.call(host.querySelectorAll('.rr-vers button'),function(b){b.onclick=function(){clearTimeout(pollT);cur=+b.getAttribute('data-v');show()}});var n=$('rr-new');if(n)n.onclick=gen}
+    host.innerHTML='<p class="ws-msg">Loading…</p>';load();
   }
   route();
 })();
