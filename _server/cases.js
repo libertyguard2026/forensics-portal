@@ -198,7 +198,7 @@ Answer ONLY with JSON: {"items":[{"ref":string,"type":string,"sensitive":bool}]}
   const norm = (x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim();
   function publicCase(r) {
     const live = r.status === 'approved' && r.access && Date.parse(r.access.expiresAt) > Date.now();
-    return { id: r.id, caseNumber: r.caseNumber, legalBasis: r.legalBasis, createdAt: r.createdAt, status: r.status === 'approved' && !live ? 'expired' : r.status,
+    return { id: r.id, caseNumber: r.caseNumber, classification: r.classification || '', legalBasis: r.legalBasis, createdAt: r.createdAt, status: r.status === 'approved' && !live ? 'expired' : r.status,
       evidence: r.evidence.mode === 'bystander' ? { mode: 'bystander', refs: r.evidence.refs } : { mode: 'private', from: r.evidence.from, to: r.evidence.to },
       authorizationRef: r.authorizationRef, issuingAuthority: r.issuingAuthority, purpose: r.purpose, accessDays: r.accessDays, scope: r.scope || [], tools: r.tools || [], access: live ? { refs: r.access.refs, expiresAt: r.access.expiresAt } : null, reasons: r.status === 'rejected' ? (r.reasons || []) : [] };
   }
@@ -220,6 +220,7 @@ Answer ONLY with JSON: {"items":[{"ref":string,"type":string,"sensitive":bool}]}
     const who = `${s.acct.name} (${s.acct.agency})`;
     if (req.method === 'POST' && parts[0] === 'cases' && parts.length === 1) return submit(req, res, s);
     if (req.method === 'GET' && parts[0] === 'cases' && parts.length === 1) return out(req, res, 200, { cases: await listMine(s.email) });
+    if (req.method === 'GET' && parts[0] === 'reports' && parts.length === 1 && ctx.ext && ctx.ext.reports) return ctx.ext.reports.overview(req, res, await listMine(s.email));
     if (req.method === 'GET' && parts[0] === 'index') {
       const u = new URL(req.url, 'http://x'); const q = new URLSearchParams();
       for (const k of ['from', 'to', 'area', 'ref']) { const v = clean(u.searchParams.get(k), 80); if (v) q.set(k, v); }

@@ -99,6 +99,31 @@ DATA: ${JSON.stringify(data).slice(0, 200000)}`;
     return Object.assign({}, rep, { sections: secs });
   }
 
+
+  /** Reports page: every CDFIR across the investigator's own cases, with counts for the dashboard. Read-only. */
+  async function overview(req, res, mine) {
+    const list = [], weeks = {}, wk = (iso) => { const t = Date.parse(iso || ''); if (!isFinite(t)) return null; const d = new Date(t); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); };
+    const bump = (iso, k) => { const w = wk(iso); if (!w) return; weeks[w] = weeks[w] || { generated: 0, issued: 0, exported: 0 }; weeks[w][k]++; };
+    for (const c of mine) {
+      const idx = await getJSON(idxKey(c.id)).catch(() => null); if (!idx || !idx.versions || !idx.versions.length) continue;
+      const vers = idx.versions; let exports = 0;
+      for (const v of vers) { if (v.status !== 'failed') bump(v.generatedAt || v.createdAt, 'generated'); if (v.issuedAt) bump(v.issuedAt, 'issued'); exports += v.exports || 0; }
+      try { for (const a of await auditList('case-' + c.id)) if (a.action === 'report_exported') bump(a.at, 'exported'); } catch (e) { /* counts still shown */ }
+      const latest = vers[vers.length - 1]; let total = 0, need = 0;
+      const shown = vers.slice().reverse().find((v) => v.status === 'draft' || v.status === 'issued');
+      if (shown) {
+        const rep = await getJSON(verKey(c.id, shown.v)).catch(() => null);
+        if (rep && rep.sections) { const vw = view(rep); need = (vw.sections.find((x) => x.key === 'verify') || { findings: [] }).findings.length;
+          for (const sct of vw.sections) if (!sct.derived && !['custody', 'integrity', 'inventory', 'verify'].includes(sct.key)) total += (sct.findings || []).length; }
+      }
+      const last = [latest.issuedAt, latest.generatedAt, latest.createdAt].concat(vers.map((v) => v.issuedAt || v.generatedAt || v.createdAt)).filter(Boolean).sort().pop();
+      list.push({ caseId: c.id, caseNumber: c.caseNumber, classification: c.classification || '', reportNo: idx.reportNo, versions: vers.length, latest: { v: latest.v, status: latest.status },
+        shown: shown ? { v: shown.v, status: shown.status, sha256: shown.sha256 || '' } : null, findings: Math.max(total, need), toVerify: need, exports, updatedAt: last, open: c.status === 'approved' && !!c.access });
+    }
+    list.sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+    return out(req, res, 200, { reports: list, weeks });
+  }
+
   async function route(req, res, parts, s, who) {
     // parts: ['cases', id, 'reports', v?, ...]
     const c = await cases.authorized(s, parts[1]); if (!c) return out(req, res, 403, { error: 'This case is not covered by an approved, current authorization.' });
@@ -154,5 +179,5 @@ DATA: ${JSON.stringify(data).slice(0, 200000)}`;
     }
     return out(req, res, 404, { error: 'not found' });
   }
-  return { route, view, SECTIONS };
+  return { route, view, SECTIONS, overview };
 };
