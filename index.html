@@ -174,6 +174,7 @@ section.apply{padding:0;border-top:0}
 .xkey b{color:#cfc4ff;font-weight:400;letter-spacing:.06em}
 .xstat{display:inline-block;font-size:10.5px;letter-spacing:.1em;border-radius:999px;padding:4px 11px;margin-bottom:12px;background:rgba(185,168,255,.14);color:#cfc4ff}
 .xstat.ok{background:rgba(34,197,94,.14);color:#86efac}.xstat.no{background:rgba(255,120,120,.12);color:#ffb4b4}
+.card p.xnum,.xnum{font-size:26px;letter-spacing:.18em;color:var(--fg);margin:2px 0 6px}
 .xlink{display:flex;gap:8px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--muted);word-break:break-all}
 .xlink span{flex:1}
 </style>
@@ -319,7 +320,7 @@ section.apply{padding:0;border-top:0}
 
  <div class="astep" data-step="5" hidden><div class="wrap">
   <p class="sh">VERIFICATION</p><h2>Application submitted</h2>
-  <div class="card vcard"><div style="max-width:680px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>Your documents are encrypted and stored securely. You will be contacted at your official email address once verification is complete.</p><div id="ap-link" hidden><p class="sec" style="margin-top:18px">YOUR PRIVATE STATUS LINK</p><p style="margin:0">Save this link. It is the only way to check your application and set up your account once you are approved.</p><div class="xlink"><span id="ap-link-t"></span><button class="btn" type="button" id="ap-link-c">Copy</button></div></div></div></div>
+  <div class="card vcard"><div style="max-width:680px"><p style="color:var(--text);font-size:15px;margin:0 0 8px">Credentials must be independently verified before professional access is granted.</p><p>Your documents are encrypted and stored securely. Use your private status link below to check your application and set up your account once verification is complete.</p><div id="ap-link" hidden><p class="sec" style="margin-top:18px">YOUR PRIVATE STATUS LINK</p><div class="xqr"><div class="q" id="ap-qr"></div><div style="flex:1;min-width:200px"><p class="sec" style="margin:0">ACCESS NUMBER</p><p class="xnum" id="ap-num"></p><p style="margin:0 0 12px;font-size:13px">Scan the code or copy the link, and write down this number. You need both to open your status page. The number is shown only once.</p><button class="btn" type="button" id="ap-link-c">Copy link</button><span id="ap-link-t" hidden></span></div></div></div></div></div>
  </div></div>
 
  <div class="astep" data-step="4" hidden><div class="wrap">
@@ -460,7 +461,7 @@ section.apply{padding:0;border-top:0}
     var names=['doc_id','doc_licence','doc_auth'];[].forEach.call(s1.querySelectorAll('.f-doc'),function(f,i){if(f.files[0])fd.append(names[i],f.files[0],f.files[0].name)});
     sending=true;btn.textContent='Submitting…';err(s4,'');
     fetch(API,{method:'POST',body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
-    .then(function(j){try{if(j.statusToken)localStorage.setItem('dfip_status',j.statusToken)}catch(e){}if(j.diditUrl){location.href=j.diditUrl}else{location.hash='#apply-done'}})
+    .then(function(j){try{if(j.statusToken){localStorage.setItem('dfip_status',j.statusToken);localStorage.setItem('dfip_num',j.accessNumber)}}catch(e){}if(j.diditUrl){location.href=j.diditUrl}else{location.hash='#apply-done'}})
     .catch(function(e){err(s4,(e&&e.message?e.message+'. ':'')+'Your application couldn’t be sent. Check your connection and try again.')})
     .then(function(){sending=false;btn.textContent='Submit for verification'});});
   setRing();
@@ -538,7 +539,8 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     if(on){mainEls.forEach(function(e){e.hidden=true});window.scrollTo(0,0)}
     if(name==='account')account(h.indexOf('=')>0?h.slice(h.indexOf('=')+1):null);
     if(name==='workspace')workspace();
-    if(location.hash.indexOf('#apply-done')===0){var t=null;try{t=localStorage.getItem('dfip_status')}catch(e){}if(t){var l=location.origin+'/#account='+t;$('ap-link-t').textContent=l;$('ap-link').hidden=false}}
+    if(location.hash.indexOf('#apply-done')===0){var t=null,n=null;try{t=localStorage.getItem('dfip_status');n=localStorage.getItem('dfip_num');localStorage.removeItem('dfip_num')}catch(e){}
+      if(t){var l=location.origin+'/#account='+t;$('ap-link-t').textContent=l;$('ap-qr').innerHTML=lgQRsvg(l,150);$('ap-num').textContent=n?n.replace(/(\d{4})(\d{4})/,'$1 $2'):'Already shown';$('ap-link').hidden=false}}
   }
   window.addEventListener('hashchange',route);
   $('ap-link-c').addEventListener('click',function(){var b=this;navigator.clipboard.writeText($('ap-link-t').textContent).then(function(){b.textContent='Copied'})});
@@ -564,13 +566,23 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   });
 
   // ---------- application status + account setup ----------
+  function num(){try{return sessionStorage.getItem('dfip_num_ok')||''}catch(e){return''}}
   function account(tok){
     var body=$('ac-body');
     if(!tok){try{tok=localStorage.getItem('dfip_status')}catch(e){}}
-    if(!tok){body.innerHTML='<p class="xmsg">Open the private status link you saved when you applied.</p>';return}
-    try{localStorage.setItem('dfip_status',tok)}catch(e){}
+    if(!tok){$('ac-title').textContent='Your application';body.innerHTML='<p class="xmsg">Open the private status link you saved when you applied.</p>';return}
+    try{if(localStorage.getItem('dfip_status')!==tok){localStorage.setItem('dfip_status',tok);sessionStorage.removeItem('dfip_num_ok')}}catch(e){}
+    if(!num()){
+      $('ac-title').textContent='Enter your access number';
+      body.innerHTML='<form id="ac-nf"><label class="u"><span>ACCESS NUMBER</span><input class="f" id="ac-num" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" style="letter-spacing:.3em"></label><div class="xact"><button class="btn p" type="submit">Continue</button></div><p class="aerr" id="ac-err" hidden></p><p class="xnote" style="text-align:left">After 5 wrong tries the link locks. Contact Liberty Guard to get a new one.</p></form>';
+      $('ac-nf').onsubmit=function(e){e.preventDefault();var n=$('ac-num').value.replace(/\D/g,'');
+        post('status',{token:tok,number:n}).then(function(s){try{sessionStorage.setItem('dfip_num_ok',n)}catch(x){}showStatus(tok,s)}).catch(function(x){err($('ac-err'),x.message)})};
+      return}
     body.innerHTML='<p class="xmsg">Checking…</p>';
-    post('status',{token:tok}).then(function(s){
+    post('status',{token:tok,number:num()}).then(function(s){showStatus(tok,s)}).catch(function(x){try{sessionStorage.removeItem('dfip_num_ok')}catch(e){}body.innerHTML='<p class="aerr">'+esc(x.message)+'</p>'});
+  }
+  function showStatus(tok,s){
+      var body=$('ac-body');
       var label={approved:['APPROVED','ok'],rejected:['NOT APPROVED','no'],needs_review:['UNDER REVIEW',''],id_pending:['IDENTITY CHECK PENDING',''],submitted:['SUBMITTED','']}[s.status]||['IN PROGRESS',''];
       $('ac-title').textContent=s.name;
       var h='<span class="xstat '+label[1]+'">'+label[0]+'</span>';
@@ -578,11 +590,10 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       if(s.status!=='approved'){h+='<p class="xmsg">'+(s.status==='rejected'?'Your application was not approved.':'Your credentials are being verified. Check this page again later.')+'</p>';body.innerHTML=h;return}
       h+='<p class="xmsg">Set up your account. You will need the Google Authenticator app on your phone.</p><div class="xact"><button class="btn p" type="button" id="ac-start">Set up account</button></div><p class="aerr" id="ac-err" hidden></p>';
       body.innerHTML=h;$('ac-start').onclick=function(){setup(tok,s)};
-    }).catch(function(x){body.innerHTML='<p class="aerr">'+esc(x.message)+'</p>'});
   }
   function setup(tok,s){
     var body=$('ac-body');
-    post('setup/start',{token:tok}).then(function(j){
+    post('setup/start',{token:tok,number:num()}).then(function(j){
       body.innerHTML='<p class="sec" style="margin-top:0">1 · GOOGLE AUTHENTICATOR</p><p class="xmsg">In Google Authenticator, tap + and scan this code.</p>'+
         '<div class="xqr"><div class="q">'+lgQRsvg(j.otpauth,168)+'</div><p class="xkey">Or enter this key:<br><b>'+esc(j.secret.replace(/(.{4})/g,'$1 ').trim())+'</b></p></div>'+
         '<p class="sec">2 · PASSWORD</p><label class="u"><span>OFFICIAL EMAIL</span><input class="f" type="email" value="'+esc(s.email)+'" autocomplete="username" readonly></label>'+

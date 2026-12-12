@@ -122,24 +122,39 @@ module.exports = function makeInvestigators(ctx) {
   function takePend(k, kind) { const v = pend.get(String(k || '')); pend.delete(String(k || '')); return v && v.kind === kind && v.exp > Date.now() ? v : null; }
   setInterval(() => { const now = Date.now(); for (const [k, v] of pend) if (v.exp < now) pend.delete(k); for (const [k, s] of sessions) if (now - s.seen > IDLE_MS || now - s.created > MAX_MS) sessions.delete(k); }, 60e3).unref();
 
-  async function appByStatusToken(token) {
-    if (!/^[0-9a-f]{64}$/.test(String(token || ''))) return null;
-    const ref = await getJSON(`status/${sha(token)}.json`); if (!ref) return null;
-    return getJSON(`applications/${ref.appId}/record.json`);
+  /** Opens an application from its private status link + 8-digit access number. 5 wrong numbers lock the link. */
+  async function appByStatusToken(token, number, req) {
+    if (!/^[0-9a-f]{64}$/.test(String(token || ''))) return { error: 'This status link is not valid.', code: 404 };
+    const k = `status/${sha(token)}.json`; const ref = await getJSON(k); if (!ref) return { error: 'This status link is not valid.', code: 404 };
+    if (ref.locked) return { error: 'This link is locked after too many wrong access numbers. Contact Liberty Guard to get a new one.', code: 423 };
+    const num = String(number || '').replace(/\D/g, '');
+    const good = num.length === 8 && ref.numHash && crypto.timingSafeEqual(Buffer.from(sha(ref.salt + num)), Buffer.from(ref.numHash));
+    if (!good) {
+      ref.tries = (ref.tries || 0) + 1; if (ref.tries >= 5) ref.locked = true; await putJSON(k, ref);
+      await audit(ref.appId, 'applicant', ref.locked ? 'status_link_locked' : 'status_wrong_access_number', `try ${ref.tries} of 5`, req);
+      return { error: ref.locked ? 'This link is now locked after 5 wrong access numbers. Contact Liberty Guard to get a new one.' : `That access number is not right. ${5 - ref.tries} ${5 - ref.tries === 1 ? 'try' : 'tries'} left.`, code: ref.locked ? 423 : 401 };
+    }
+    if (ref.tries) { ref.tries = 0; await putJSON(k, ref); }
+    const rec = await getJSON(`applications/${ref.appId}/record.json`); return rec ? { rec } : { error: 'Application not found.', code: 404 };
   }
   function rpOptions() { return { name: issuer, id: RP_ID }; }
 
   /** Called when an application is submitted: returns the private status token for the applicant. */
-  async function newStatusToken(appId) { const t = rid(32); await putJSON(`status/${sha(t)}.json`, { appId, createdAt: new Date().toISOString() }); return t; }
+  async function newStatusToken(appId) {
+    const token = rid(32); const number = String(crypto.randomInt(10000000, 100000000)); const salt = rid(16);
+    await putJSON(`status/${sha(token)}.json`, { appId, salt, numHash: sha(salt + number), tries: 0, locked: false, createdAt: new Date().toISOString() });
+    return { token, number };
+  }
 
   // ---------- status + account setup ----------
   async function status(req, res, b) {
-    const rec = await appByStatusToken(b.token); if (!rec) return out(req, res, 404, { error: 'This status link is not valid.' });
+    if (limited('invstatus:' + clientIp(req), 30, 900e3)) return out(req, res, 429, { error: 'Too many attempts. Wait 15 minutes and try again.' });
+    const r = await appByStatusToken(b.token, b.number, req); if (r.error) return out(req, res, r.code, { error: r.error }); const rec = r.rec;
     const acct = await getJSON(acctKey(rec.credentials.email));
     return out(req, res, 200, { status: rec.status, name: rec.credentials.name, email: rec.credentials.email, accountReady: !!(acct && acct.devices && acct.devices.some((d) => d.approved)) });
   }
   async function setupStart(req, res, b) {
-    const rec = await appByStatusToken(b.token); if (!rec) return out(req, res, 404, { error: 'This setup link is not valid.' });
+    const r = await appByStatusToken(b.token, b.number, req); if (r.error) return out(req, res, r.code, { error: r.error }); const rec = r.rec;
     if (rec.status !== 'approved') return out(req, res, 403, { error: 'Your application has not been approved yet.' });
     const existing = await getJSON(acctKey(rec.credentials.email));
     if (existing && existing.devices && existing.devices.some((d) => d.approved)) return out(req, res, 409, { error: 'Your account is already set up. Sign in instead.' });
@@ -271,7 +286,7 @@ module.exports = function makeInvestigators(ctx) {
     return { status: 200, body: { ok: true } };
   }
   /** A fresh private setup/status link for an approved applicant (e.g. if they lost theirs). */
-  async function adminSetupLink(appId, req) { const t = await newStatusToken(appId); await audit(appId, 'admin', 'setup_link_created', '', req); return `${PORTAL}/#account=${t}`; }
+  async function adminSetupLink(appId, req) { const t = await newStatusToken(appId); await audit(appId, 'admin', 'setup_link_created', '', req); return { url: `${PORTAL}/#account=${t.token}`, number: t.number }; }
 
   return { route, session, newStatusToken, listAccounts, adminAction, adminSetupLink, _test: { b32enc, b32dec, hotp, totpCheck, cbor, verifyRegistration, verifyAssertion } };
 };

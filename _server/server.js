@@ -309,8 +309,8 @@ async function submit(req, res) {
   if (didit) { record.didit = { sessionId: didit.sessionId, status: 'Not Started', updatedAt: new Date().toISOString() }; record.status = 'id_pending'; }
   await putJSON(`applications/${appId}/record.json`, record);
   await audit(appId, 'applicant', 'submitted', `${docs.length} documents, signature, plan ${f.plan}`, req);
-  const statusToken = await inv.newStatusToken(appId);
-  send(res, 201, { id: appId, diditUrl: didit ? didit.url : null, statusToken }, cors(req));
+  const st = await inv.newStatusToken(appId);
+  send(res, 201, { id: appId, diditUrl: didit ? didit.url : null, statusToken: st.token, accessNumber: st.number }, cors(req));
 }
 
 async function diditWebhook(req, res) {
@@ -374,7 +374,7 @@ async function admin(req, res, parts) {
   }
   if (req.method === 'POST' && parts[2] === 'setup-link') {
     if (rec.status !== 'approved') return send(res, 400, { error: 'Only approved applicants can get a setup link' });
-    return send(res, 200, { url: await inv.adminSetupLink(id, req) });
+    return send(res, 200, await inv.adminSetupLink(id, req));
   }
   if (req.method === 'POST' && parts[2] === 'grants') {
     const b = JSON.parse((await readBody(req, 20000)).toString() || '{}');
