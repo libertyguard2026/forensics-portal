@@ -886,6 +886,10 @@ body.ws-on>header,body.ws-on>footer{display:none}
 @media(max-width:1150px){.cs-r1{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-r1>.cs-hero{grid-column:1/-1}.cs-r2{grid-template-columns:1fr}}
 @media(max-width:1000px){.cs-row,.cs-row.sk-di,.cs-row.sk-rq,.cs-row.sk-rl{display:flex;flex-wrap:wrap;gap:10px 16px}.cs-row .cs-cf{flex:1 1 200px;min-width:0}.cs-row .cs-cf b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-row>*{flex:0 1 auto}.cs-row .cs-go{margin-left:auto}.cs-hd{align-items:flex-start}}
 @media(max-width:700px){.cs-r1{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-stats{grid-template-columns:1fr 1fr}.ap-chips{padding-left:0}.rt-sh{grid-template-columns:30px minmax(0,1fr) 18px}.rt-sh .rt-stc{grid-column:2}}
+.has-pill{position:relative}.has-pill>button{position:relative;z-index:1;transition:color .3s}
+.has-pill>button.on{background:none!important;box-shadow:none!important}
+.sk-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:rgba(185,168,255,.12);box-shadow:inset 0 0 0 1px rgba(185,168,255,.3);pointer-events:none;z-index:0;transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+@media (prefers-reduced-motion:reduce){.sk-pill{transition:none}}
 </style>
 <div class="tm-ban" id="tm-ban" hidden><b>TEST MODE</b>Sample data only. Nothing here is a real case or a real member's recording.<button type="button" id="tm-leave">Leave test mode ›</button></div>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
@@ -2013,6 +2017,18 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       if(F.kind==='crime'){var c=AP.cases.filter(function(x){return x.id===F.caseId})[0]||AP.cases[0];body.caseId=c?c.id:'';body.title=c?c.caseNumber:''}else body.title=F.title;
       b.disabled=true;$('ap-err').textContent='';post('appeals',body).then(function(r){AP.form={kind:'missing',reward:false,amount:2000,radius:1000};AP.sel=r.id;appealsView()}).catch(function(e){b.disabled=false;$('ap-err').textContent=e.message})}}
   route();
+})();
+</script>
+<script>
+(function(){
+function skPill(c){if(!c||c._pill)return;c.classList.add('has-pill');var p=document.createElement('span');p.className='sk-pill';p.setAttribute('aria-hidden','true');c.insertBefore(p,c.firstChild);c._pill=p;var first=true;
+function mv(){var t=c.querySelector(':scope>button.on');if(!t||!t.offsetWidth){p.style.opacity='0';first=true;return}
+if(first)p.style.transition='none';p.style.opacity='1';p.style.left=t.offsetLeft+'px';p.style.top=t.offsetTop+'px';p.style.width=t.offsetWidth+'px';p.style.height=t.offsetHeight+'px';
+if(first){void p.offsetWidth;p.style.transition='';first=false}}
+new MutationObserver(mv).observe(c,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+if(window.ResizeObserver)new ResizeObserver(mv).observe(c);addEventListener('resize',mv);mv()}
+function scan(){skPill(document.getElementById('ws-nav'));var g=document.getElementById('ws-seg');if(g&&g.classList.contains('cs-tabs'))skPill(g)}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();
 </script>
 </body>
