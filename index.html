@@ -899,6 +899,7 @@ html,body{overflow-x:clip;overscroll-behavior:none}body{touch-action:manipulatio
 @keyframes nbSpin{to{transform:rotate(360deg)}}
 #di-body{transition:opacity .3s ease}.di-busy{opacity:.55;pointer-events:none}
 button,a,label{-webkit-tap-highlight-color:transparent}
+.sk-pill.w{background:#fff;box-shadow:none}#cs-seg.has-pill>button{transition:color .25s ease .08s}#cs-seg.has-pill>button.on{color:#000}
 </style>
 <div class="tm-ban" id="tm-ban" hidden><b>TEST MODE</b>Sample data only. Nothing here is a real case or a real member's recording.<button type="button" id="tm-leave">Leave test mode ›</button></div>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
@@ -1536,7 +1537,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     q.onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();target=clamp(Math.round(target)+1);kick()}else if(e.key==='ArrowUp'){e.preventDefault();target=clamp(Math.round(target)-1);kick()}else if(e.key==='Enter'){e.preventDefault();open(Math.round(target))}};
     build()}
   function csRows(){var q=CS.q.trim().toLowerCase(),sg=$('cs-seg'),ls=$('cs-list');if(!sg||!ls)return;
-    sg.innerHTML=['All','Active','Ending soon','Ended'].map(function(t){return '<button type="button" class="'+(t===CS.seg?'on':'')+'" data-s="'+t+'">'+t+'</button>'}).join('');
+    var sb=sg.querySelectorAll('button[data-s]');if(sb.length===4)[].forEach.call(sb,function(b){b.classList.toggle('on',b.getAttribute('data-s')===CS.seg)});else sg.innerHTML=['All','Active','Ending soon','Ended'].map(function(t){return '<button type="button" class="'+(t===CS.seg?'on':'')+'" data-s="'+t+'">'+t+'</button>'}).join('');
     var rows=CS.app.filter(function(a){return (CS.seg==='All'||(CS.seg==='Active'&&a.act)||(CS.seg==='Ending soon'&&a.soon)||(CS.seg==='Ended'&&!a.act))&&(!q||String(a.c.caseNumber).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.act!==b.act?(a.act?-1:1):(a.c.period.to<b.c.period.to?(a.act?-1:1):(a.act?1:-1))});
     ls.innerHTML=rows.length?rows.map(function(a,i){var c=DIT[a.type],rc=a.soon?'#f0b35e':'#4ade80';
       return '<div class="cs-row'+(a.act?' go':' end')+'" data-i="'+i+'"'+(a.act?' role="button" tabindex="0"':'')+'><div class="cs-cf"><span class="cs-ti" style="background:linear-gradient(145deg,'+c+'33,'+c+'0d);box-shadow:inset 0 0 0 1px '+c+'55">'+rqSvg(DII[a.type],c,18)+'</span><div style="min-width:0"><b>'+esc(a.c.caseNumber)+'</b><span class="cs-sub">'+esc(a.c.classification||a.type)+'</span>'+(a.soon?'<span class="cs-chip">ENDING SOON</span>':'')+'</div></div>'+
@@ -2033,13 +2034,13 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
 </script>
 <script>
 (function(){
-function skPill(c){if(!c||c._pill)return;c.classList.add('has-pill');var p=document.createElement('span');p.className='sk-pill';p.setAttribute('aria-hidden','true');c.insertBefore(p,c.firstChild);c._pill=p;var first=true;
+function skPill(c,v){if(!c||c._pill)return;c.classList.add('has-pill');var p=document.createElement('span');p.className='sk-pill'+(v?' '+v:'');p.setAttribute('aria-hidden','true');c.insertBefore(p,c.firstChild);c._pill=p;var first=true;
 function mv(){var t=c.querySelector(':scope>button.on');if(!t||!t.offsetWidth){p.style.opacity='0';first=true;return}
 if(first)p.style.transition='none';p.style.opacity='1';p.style.left=t.offsetLeft+'px';p.style.top=t.offsetTop+'px';p.style.width=t.offsetWidth+'px';p.style.height=t.offsetHeight+'px';
 if(first){void p.offsetWidth;p.style.transition='';first=false}}
 new MutationObserver(mv).observe(c,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
 if(window.ResizeObserver)new ResizeObserver(mv).observe(c);addEventListener('resize',mv);mv()}
-function scan(){skPill(document.getElementById('ws-nav'));var g=document.getElementById('ws-seg');if(g&&g.classList.contains('cs-tabs'))skPill(g)}
+function scan(){skPill(document.getElementById('ws-nav'));var g=document.getElementById('ws-seg');if(g&&g.classList.contains('cs-tabs'))skPill(g);skPill(document.getElementById('cs-seg'),'w')}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();
 </script>
