@@ -892,12 +892,12 @@ body.ws-on>header,body.ws-on>footer{display:none}
 @media (prefers-reduced-motion:reduce){.sk-pill{transition:none}}
 .pg-fx{transition:opacity .25s ease-in-out,transform .25s ease-in-out}.pg-out{opacity:0;transform:translateY(-5px)}.pg-pre{opacity:0;transform:translateY(5px);transition:none!important}
 html,body{overflow-x:clip;overscroll-behavior:none}body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.cs-nb{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;transform:translateZ(0);transition:transform .18s ease,box-shadow .25s ease,filter .25s ease;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cs-nb{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;transition:transform .18s ease,box-shadow .25s ease;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .cs-nb:active{transform:scale(.97);box-shadow:0 3px 14px rgba(185,168,255,.3)}
-.cs-nb.busy{filter:saturate(.85) brightness(.95);cursor:progress;pointer-events:none}
+.cs-nb.busy{cursor:progress;pointer-events:none}
 .cs-nb.busy svg{animation:nbSpin .9s linear infinite}
 @keyframes nbSpin{to{transform:rotate(360deg)}}
-.di-busy{opacity:.45;pointer-events:none;transition:opacity .25s ease}
+#di-body{transition:opacity .3s ease}.di-busy{opacity:.55;pointer-events:none}
 button,a,label{-webkit-tap-highlight-color:transparent}
 </style>
 <div class="tm-ban" id="tm-ban" hidden><b>TEST MODE</b>Sample data only. Nothing here is a real case or a real member's recording.<button type="button" id="tm-leave">Leave test mode ›</button></div>
@@ -1209,12 +1209,12 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       if(!f||!t||f>t){er.textContent='Choose a start date before the end date.';return}if(diDays(f,t)>92){er.textContent='Search up to 92 days at a time.';return}
       er.textContent='';DI.area=a;DI.from=f;DI.to=t;DI.sel={};diSearch()};
     if(DI.res)diRender();else diSearch()}
-  function diBusy(on){var b=$('di-body'),btn=document.querySelector('#di-f .cs-nb');if(b){b.classList.toggle('di-busy',!!on);if(!on){b.classList.add('pg-fx','pg-pre');void b.offsetWidth;b.classList.remove('pg-pre')}}if(btn){btn.classList.toggle('busy',!!on);btn.setAttribute('aria-busy',on?'true':'false');var l=btn.querySelector('.nb-l');if(l)l.textContent=on?'Searching…':'Search'}}
-  function diSearch(){var b=$('di-body');if(DI._busy)return;DI._busy=1;if(!b.children.length||!b.querySelector('.cs-r1'))b.innerHTML='<p class="ws-msg">Searching…</p>';diBusy(1);var q='from='+encodeURIComponent(DI.from)+'&to='+encodeURIComponent(DI.to)+(DI.area?'&area='+encodeURIComponent(DI.area):'');
+  function diBusy(on){var b=$('di-body'),btn=document.querySelector('#di-f .cs-nb');if(b)b.classList.toggle('di-busy',!!on);if(btn){btn.classList.toggle('busy',!!on);btn.setAttribute('aria-busy',on?'true':'false')}}
+  function diSearch(){var b=$('di-body');if(DI._busy)return;DI._busy=1;var t0=Date.now();if(!b.children.length||!b.querySelector('.cs-r1'))b.innerHTML='<p class="ws-msg">Searching…</p>';diBusy(1);DI._t0=t0;var q='from='+encodeURIComponent(DI.from)+'&to='+encodeURIComponent(DI.to)+(DI.area?'&area='+encodeURIComponent(DI.area):'');
     fetch(API+'index?'+q,{credentials:'include'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{st:r.status,j:j}})}).then(function(x){if(WS.tab!=='index')return;
       if(x.st===401){b.innerHTML='<p class="ws-msg">Your session ended. Sign in again.</p>';return}
       if(x.st!==200){b.innerHTML='<p class="ws-msg">The Discovery index is not available right now. Try again shortly.</p>';return}
-      DI.res=(x.j.results||[]).map(function(r){r.h=diHour(r);r.day=r.h.day||r.date;return r});diRender()}).catch(function(){b.innerHTML='<p class="ws-msg">The Discovery index is not available right now. Try again shortly.</p>'}).then(function(){DI._busy=0;diBusy(0)})}
+      DI.res=(x.j.results||[]).map(function(r){r.h=diHour(r);r.day=r.h.day||r.date;return r});diRender()}).catch(function(){b.innerHTML='<p class="ws-msg">The Discovery index is not available right now. Try again shortly.</p>'}).then(function(){setTimeout(function(){DI._busy=0;diBusy(0)},Math.max(0,600-(Date.now()-(DI._t0||0))))})}
   function diRender(){var b=$('di-body');if(!b)return;var R=DI.res||[];var cn=$('di-cnt');if(cn)cn.textContent=R.length;
     if(!R.length){b.innerHTML='<div class="cs-none">No bystander recordings match this search.</div>';return}
     var nd=diDays(DI.from,DI.to),days=[],i;for(i=0;i<nd;i++)days.push(diYmd(new Date(Date.parse(DI.from+'T12:00:00')+i*864e5)));
