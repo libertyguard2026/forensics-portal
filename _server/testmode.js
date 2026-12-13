@@ -157,7 +157,7 @@ module.exports = function makeTestMode(d) {
     let b; try { b = JSON.parse((await readBody(req, 5000)).toString() || '{}'); } catch (e) { b = {}; }
     if (b.action === 'reset') { await newWorld(); return send(res, 200, { ok: true }); }
     await worldId();
-    const t = rid(32); links.set(sha(t), Date.now() + 10 * 60e3);
+    const t = rid(32); links.set(sha(t), Date.now() + 60 * 60e3);
     return send(res, 200, { url: `${PORTAL}/#test=${t}`, expiresInMinutes: 10 });
   }
 
