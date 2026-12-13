@@ -335,9 +335,9 @@ async function diditWebhook(req, res) {
 
 function isAdmin(req) {
   const ip = clientIp(req); const tok = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  if (limited('adm:' + ip, 300, 900e3)) return false;
+  if (limited('adm:' + ip, 300, 900e3)) { req._lim = true; return false; }
   const ok = !!tok && safeEq(tok, E.DFIP_ADMIN_KEY);
-  if (!ok && limited('admfail:' + ip, 10, 900e3)) return false;
+  if (!ok && limited('admfail:' + ip, 10, 900e3)) { req._lim = true; return false; }
   return ok;
 }
 async function listApps() {
@@ -356,7 +356,7 @@ async function streamDoc(res, rec, n) {
 function publicRecord(r) { const x = JSON.parse(JSON.stringify(r)); x.docs = x.docs.map((d, i) => ({ n: i, label: d.label, filename: d.filename, type: d.type, size: d.size, sha256: d.sha256 })); return x; }
 
 async function admin(req, res, parts) {
-  if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
+  if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' });
   if (req.method === 'GET' && parts.length === 1) return send(res, 200, await listApps());
   const id = parts[1]; if (!/^\d{8}-[0-9a-f]{12}$/.test(id || '')) return send(res, 404, { error: 'not found' });
   const k = `applications/${id}/record.json`; const rec = await getJSON(k); if (!rec) return send(res, 404, { error: 'not found' });
@@ -416,7 +416,7 @@ const appeals = require('./appeals')({ putJSON, getJSON, store, BUCKET, rid, cle
 const testmode = require('./testmode')({ E, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, clientIp, limited, PORTAL });
 
 async function adminInvestigators(req, res) {
-  if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
+  if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' });
   if (req.method === 'GET') return send(res, 200, await inv.listAccounts());
   if (req.method === 'POST') { let b; try { b = JSON.parse((await readBody(req, 20000)).toString() || '{}'); } catch (e) { b = {}; } const r = await inv.adminAction(req, b); return send(res, r.status, r.body); }
   send(res, 404, { error: 'not found' });
@@ -456,9 +456,9 @@ const server = http.createServer(async (req, res) => {
       return await cases.route(req, res, parts.slice(2));
     }
     if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
-    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'cases') { if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' }); return await cases.admin(req, res, parts.slice(3)); }
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'cases') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await cases.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
-    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'test-mode' && req.method === 'POST') { if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' }); return await testmode.admin(req, res); }
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'test-mode' && req.method === 'POST') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await testmode.admin(req, res); }
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
     if (parts[0] === 'api' && parts[1] === 'grant') return await grant(req, res, ['x'].concat(parts.slice(2)));
     if (req.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/review')) {
