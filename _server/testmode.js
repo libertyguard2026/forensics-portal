@@ -168,7 +168,7 @@ module.exports = function makeTestMode(d) {
       if (limited('testenter:' + clientIp(req), 20, 900e3)) return out(req, res, 429, { error: 'Too many requests' });
       let b; try { b = JSON.parse((await readBody(req, 2000)).toString() || '{}'); } catch (e) { b = {}; }
       const k = sha(String(b.token || '')); const exp = links.get(k); links.delete(k);
-      if (!exp || exp < Date.now()) return out(req, res, 403, { error: 'This test mode link has expired. Open a new one from the admin page.' });
+      if (!exp || exp < Date.now()) return out(req, res, 403, { error: 'This test link has expired or was already used. Please make a new one.' });
       await worldId(); build(); await seed();
       const sid = rid(32); sessions.set(sid, { email: ACCT.email, appId: 'test', created: Date.now(), seen: Date.now(), world });
       return out(req, res, 200, { ok: true }, setCookie(sid, MAX_MS / 1000));
