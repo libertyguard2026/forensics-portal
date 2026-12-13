@@ -20,7 +20,11 @@ case "$1" in
     cd "$REPO" || exit 1
     git fetch -q origin main 2>>"$LOG" || exit 0
     if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-      { echo "$(date -u '+%Y-%m-%d %H:%M UTC') new version $(git rev-parse --short origin/main)"; bash "$DIR/update.sh"; } >>"$LOG" 2>&1
+      if git diff --name-only HEAD origin/main | grep -q '^_server/'; then
+        { echo "$(date -u '+%Y-%m-%d %H:%M UTC') new version $(git rev-parse --short origin/main)"; bash "$DIR/update.sh"; } >>"$LOG" 2>&1
+      else
+        { echo "$(date -u '+%Y-%m-%d %H:%M UTC') website-only update $(git rev-parse --short origin/main), no restart needed"; git pull -q --ff-only; } >>"$LOG" 2>&1
+      fi
       tail -n 200 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
     fi
     exit 0 ;;
