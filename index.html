@@ -790,9 +790,106 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .cs-wi i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.cs-wi b{font-weight:400;letter-spacing:.02em;color:#9a97ad}.cs-wi small{margin-left:auto;font-size:10.5px}
 .cs-wi.c{cursor:pointer}.cs-wi.c b{color:#fff;text-shadow:0 0 18px rgba(185,168,255,.55)}.cs-wi mark{background:none;color:#b9a8ff}
 .cs-msg{font-size:12px;color:#b9a8ff;min-height:0;margin:-12px 0 12px 2px}
+/* ---------- case banner (Option A) ---------- */
+.cfb-crumb{display:inline-flex;background:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;font:12px Arial,Helvetica,sans-serif!important;color:#8b8899!important;cursor:pointer}
+.cfb-crumb:hover{color:#fff!important}
+.cfb{position:relative;overflow:hidden;padding:16px 18px;margin-bottom:14px;border:1px solid transparent;border-radius:18px;background:linear-gradient(180deg,rgba(20,19,30,.92),rgba(11,11,17,.92)) padding-box,linear-gradient(140deg,rgba(185,168,255,.3),rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 70%,rgba(124,196,255,.2)) border-box}
+.cfb:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--c),transparent 55%)}
+.cfb:after{content:"";position:absolute;left:-60px;top:-80px;width:240px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--cg),transparent 70%);pointer-events:none}
+.cfb-id{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:1}
+.cfb-dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:0 0 auto}
+.cfb-id b{font-weight:400;font-size:18px;color:#fff;letter-spacing:.02em}
+.cfb-ty{font-size:12px}
+.cfb-lock{font-size:9px;letter-spacing:.12em;color:#f0b35e;background:rgba(240,179,94,.1);border-radius:999px;padding:2px 8px}
+.cfb-int{margin-left:auto;font-size:11px;color:#8b8899}.cfb-int.ws-ok{color:#4ade80}
+.cfb-meta{position:relative;display:flex;margin-top:14px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px;flex-wrap:wrap;row-gap:12px;z-index:1}
+.cfb-mi{flex:1 1 140px;padding-right:14px;margin-right:14px;border-right:1px solid rgba(255,255,255,.06);min-width:0}
+.cfb-mi:last-child{border-right:0;margin-right:0;padding-right:0}
+.cfb-mi>span{display:block;font-size:8.5px;letter-spacing:.16em;color:#7d79a0;margin-bottom:3px}
+.cfb-mi b{font-weight:400;font-size:12.5px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfb-mi small{font-size:10.5px;color:#8b8899;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfb-acc{display:flex;align-items:center;gap:9px}.cfb-acc svg{flex:0 0 auto}
+/* case tabs look exactly like the top menu */
+.ws-seg.cs-tabs{display:flex;gap:2px;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.05)!important;border-radius:0!important;padding:0 0 10px!important;margin:16px 0 14px!important;width:auto!important;overflow-x:auto;scrollbar-width:none}
+.ws-seg.cs-tabs button{background:none!important;border:0!important;border-radius:999px!important;padding:7px 14px!important;color:#8b8899!important;font:12px Arial,Helvetica,sans-serif!important;box-shadow:none!important;white-space:nowrap}
+.ws-seg.cs-tabs button:hover{color:#fff!important}
+.ws-seg.cs-tabs button.on{color:#fff!important;background:rgba(185,168,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(185,168,255,.3)!important}
+.ws-recs.cs-recs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ws-recs.cs-recs button{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:999px!important;padding:5px 12px!important;color:#8b8899!important;font:11.5px Arial,Helvetica,sans-serif!important}
+.ws-recs.cs-recs button.on{color:#fff!important;border-color:rgba(185,168,255,.4)!important;background:rgba(185,168,255,.1)!important}
+.ws-nav .nw{font-size:8px;letter-spacing:.1em;color:#000;background:#b9a8ff;border-radius:999px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+/* ---------- Report tab (sleek) ---------- */
+.rt-hero{display:flex;gap:16px;align-items:center;padding:14px 16px;margin-bottom:10px;position:relative;overflow:hidden}
+.rt-hero:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--hc,rgba(185,168,255,.2)),transparent 70%);pointer-events:none}
+.rt-hero svg{flex:0 0 auto}.rt-hero>div{position:relative;z-index:1;min-width:0}
+.rt-k{font-size:9.5px;letter-spacing:.14em;color:var(--hk,#b9a8ff)}
+.rt-hero h4{margin:2px 0 1px;font-size:15px;font-weight:400;color:#fff;letter-spacing:.02em}
+.rt-hero p{margin:0;font-size:12px;color:#8b8899}
+.rt-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rt-btns button{border-radius:999px!important;padding:7px 14px!important;font:11.5px Arial,Helvetica,sans-serif!important;cursor:pointer;border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.06)!important;color:#fff!important}
+.rt-btns button.p{border:0!important;color:#000!important;background:linear-gradient(135deg,#d9ceff,#b9a8ff 45%,#8f7cf0)!important}
+.rt-btns button:disabled{opacity:.4;cursor:default}
+.rt-msg{font-size:11.5px;color:#8b8899;margin-top:8px;min-height:0}
+.rt-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.rt-stat{padding:11px 13px;min-width:0}
+.rt-stat .k{font-size:9px;letter-spacing:.14em;color:#8b8899;display:block}.rt-stat .v{font-size:18px;color:#fff;display:block;margin-top:3px}.rt-stat .s{font-size:10.5px;color:#8b8899;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:7px}.rt-bar i{display:block;height:100%;border-radius:2px}
+.rt-vers{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}.rt-vers button{border:0!important;border-radius:999px!important;padding:3px 9px!important;font:10.5px Arial,Helvetica,sans-serif!important;background:rgba(255,255,255,.05)!important;color:#8b8899!important;cursor:pointer}.rt-vers button.on{background:#fff!important;color:#000!important}
+.rt-lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 8px;flex-wrap:wrap}.rt-lh b{font-weight:400;font-size:14px;color:#fff}.rt-lh span{font-size:11px;color:#8b8899}
+.rt-sec{border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);margin-bottom:7px;transition:background .2s,border-color .2s}
+.rt-sec:hover{border-color:rgba(185,168,255,.2)}
+.rt-sh{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;gap:12px;align-items:center;padding:10px 12px;cursor:pointer}
+.rt-num{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#b9a8ff;background:rgba(185,168,255,.1);box-shadow:inset 0 0 0 1px rgba(185,168,255,.22)}
+.rt-sh b{font-weight:400;color:#fff;font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-sub{font-size:10.5px;color:#8b8899;display:flex;align-items:center;gap:8px;margin-top:3px}.rt-sub .rt-bar{flex:0 0 80px;margin:0}
+.rt-ch{display:flex;transition:transform .25s}.rt-sec.open .rt-ch{transform:rotate(180deg)}
+.rt-sb{display:none;padding:0 12px 12px 56px}.rt-sec.open .rt-sb{display:block}
+.rt-sb .rr-p{font-size:12.5px;color:#c9c6d8;margin:0 0 8px}
+.rt-sb .rr-f{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28);margin-top:6px;font-size:12.5px;border:0}
+.rt-sb .rr-f .t{font-size:11px;color:#8b8899}
+.rt-sb .rr-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rt-sb .rr-acts span{border-radius:999px;padding:4px 10px;font-size:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#c9c6d8;cursor:pointer}.rt-sb .rr-acts span[data-k="verify"]{color:#4ade80;border-color:rgba(74,222,128,.35)}
+.rt-foot{margin:14px 4px 0;font-size:11px;color:#6f6b88;line-height:1.6}
+.rt-note{display:flex;gap:9px;align-items:flex-start;margin:14px 4px 0;font-size:11.5px;color:#7d79a0}.rt-note svg{flex:0 0 auto;margin-top:1px}
+/* ---------- AFIA RPB incident types ---------- */
+.rp-types{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rp-type{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.12em;border-radius:999px;padding:3px 10px}
+/* ---------- Appeals ---------- */
+.ap-row{padding:13px 15px;display:flex;flex-direction:column;gap:10px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+.ap-row.go{cursor:pointer}.ap-row.go:hover{border-color:rgba(185,168,255,.25);background:rgba(185,168,255,.05)}
+.ap-t{display:flex;align-items:center;gap:12px;min-width:0}.ap-t b{font-weight:400;color:#fff;font-size:14px;display:block}.ap-t .cs-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-t .sk-st{margin-left:auto}
+.ap-chips{display:flex;gap:8px;flex-wrap:wrap;padding-left:54px}
+.ap-chip{display:flex;align-items:baseline;gap:6px;border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);font-size:11.5px;color:#8b8899}.ap-chip b{font-weight:400;color:#fff;font-size:13px}
+.ap-resp{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);margin-top:6px;flex-wrap:wrap}
+.ap-resp .who{flex:1;min-width:200px;color:#fff;font-size:12.5px}
+.ap-resp select{-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;border-radius:999px!important;padding:6px 12px!important;font:11.5px Arial,Helvetica,sans-serif!important;color-scheme:dark}
+.ap-form{padding:18px}
+.ap-lab{font-size:9.5px;letter-spacing:.15em;color:#7d79a0;margin:14px 0 6px}.ap-lab:first-child{margin-top:0}
+.ap-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ap-op{border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);font-size:12.5px;color:#c9c6d8;cursor:pointer}.ap-op small{display:block;font-size:11px;color:#8b8899}.ap-op.on{border-color:rgba(185,168,255,.55);background:rgba(185,168,255,.08);color:#fff}
+.ap-f{display:block;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}.ap-f:focus-within{border-color:rgba(185,168,255,.5)}
+.ap-f>span{display:block;font-size:9px;letter-spacing:.14em;color:#7d79a0;margin-bottom:2px}
+.ap-f input,.ap-f textarea,.ap-f select{-webkit-appearance:none;appearance:none;display:block;width:100%;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#fff;font:12.5px Arial,Helvetica,sans-serif;padding:0;margin:0;color-scheme:dark}
+.ap-f textarea{resize:vertical;min-height:60px;line-height:1.5}.ap-f option{background:#111}
+.ap-tog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#c9c6d8;cursor:pointer;width:max-content}
+.ap-tog .rq-sw{flex:0 0 auto}
+.ap-amt{display:flex;align-items:center;gap:12px;margin-top:10px}.ap-amt input{flex:1;accent-color:#b9a8ff}.ap-amt b{font-weight:400;font-size:18px;color:#fff;min-width:86px;text-align:right}
+.ap-rules{font-size:11.5px;color:#7d79a0;margin:8px 0 0;line-height:1.55}
+.ap-err{font-size:12px;color:#f0857a;min-height:0;margin:10px 0 0}
+.ap-note{font-size:11.5px;color:#7d79a0;margin:10px 2px 22px}
+#ap-detail .cs-lh,#ap-form-h{margin-top:22px}
+/* ---------- test mode banner ---------- */
+.tm-ban{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;font-size:11.5px;color:#f0b35e;background:linear-gradient(90deg,rgba(240,179,94,.04),rgba(240,179,94,.12),rgba(240,179,94,.04));border-bottom:1px solid rgba(240,179,94,.25);flex-wrap:wrap;text-align:center}
+.tm-ban b{font-weight:400;letter-spacing:.14em;font-size:10px;border:1px solid rgba(240,179,94,.5);border-radius:999px;padding:1px 8px}
+.tm-ban button{background:none;border:0;color:#fff;opacity:.85;font:11.5px Arial,Helvetica,sans-serif;cursor:pointer;padding:0 0 0 6px}
+.tm-ban[hidden]{display:none}
+/* ---------- narrower screens ---------- */
+@media(max-width:1150px){.cs-r1{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-r1>.cs-hero{grid-column:1/-1}.cs-r2{grid-template-columns:1fr}}
+@media(max-width:1000px){.cs-row,.cs-row.sk-di,.cs-row.sk-rq,.cs-row.sk-rl{display:flex;flex-wrap:wrap;gap:10px 16px}.cs-row .cs-cf{flex:1 1 200px;min-width:0}.cs-row .cs-cf b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-row>*{flex:0 1 auto}.cs-row .cs-go{margin-left:auto}.cs-hd{align-items:flex-start}}
+@media(max-width:700px){.cs-r1{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-stats{grid-template-columns:1fr 1fr}.ap-chips{padding-left:0}.rt-sh{grid-template-columns:30px minmax(0,1fr) 18px}.rt-sh .rt-stc{grid-column:2}}
 </style>
+<div class="tm-ban" id="tm-ban" hidden><b>TEST MODE</b>Sample data only. Nothing here is a real case or a real member's recording.<button type="button" id="tm-leave">Leave test mode ›</button></div>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
-<div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button></div>
+<div class="ws-nav" id="ws-nav"><button type="button" class="on" data-t="cases">Cases</button><button type="button" data-t="index">Discovery index</button><button type="button" data-t="requests">Requests</button><button type="button" data-t="reports">Reports</button><button type="button" data-t="appeals">Appeals<span class="nw">NEW</span></button></div>
 <div class="ws-main" id="ws-main"></div>
 </section>
 
@@ -965,6 +1062,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     var h=location.hash.slice(1),name=h.split('=')[0],on=views.indexOf(name)>=0;
     views.forEach(function(v){$(v).hidden=v!==name});
     if(on){mainEls.forEach(function(e){e.hidden=true});window.scrollTo(0,0)}
+    if(name==='test'){var tk=h.slice(5);history.replaceState(null,'',location.pathname+'#workspace');post('test/enter',{token:tk}).then(function(){route()}).catch(function(e){alert(e.message||'This test mode link could not be used.');location.hash=''});return}
     if(name==='account')account(h.indexOf('=')>0?h.slice(h.indexOf('=')+1):null);
     if(name==='workspace')workspace();
     if(location.hash.indexOf('#apply-done')===0){var t=null,n=null;try{t=localStorage.getItem('dfip_status');n=localStorage.getItem('dfip_num');localStorage.removeItem('dfip_num')}catch(e){}
@@ -1045,12 +1143,13 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     document.body.classList.add('ws-on');
     getJ('me').then(function(m){
       if(!m){document.body.classList.remove('ws-on');location.hash='#signin';return}
-      ME=m;$('ws-who').innerHTML=esc(m.name+' · '+m.agency)+'<span class="ws-av" aria-hidden="true">'+esc(String(m.name||'').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase())+'</span>';
+      ME=m;$('tm-ban').hidden=!m.test;$('ws-who').innerHTML=esc(m.name+' · '+m.agency)+'<span class="ws-av" aria-hidden="true">'+esc(String(m.name||'').split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join('').toUpperCase())+'</span>';
       clearInterval(idle);idle=setInterval(function(){getJ('me').then(function(x){if(!x){clearInterval(idle);stopPlayer();document.body.classList.remove('ws-on');location.hash='#signin'}})},60000);
       wsTab(WS.tab);
     });
   }
   window.addEventListener('hashchange',function(){if(location.hash.indexOf('#workspace')!==0){document.body.classList.remove('ws-on');stopPlayer()}});
+  $('tm-leave').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');$('tm-ban').hidden=true;location.hash=''})});
   $('ws-out').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');location.hash='#signin'})});
   [].forEach.call($('ws-nav').children,function(b){b.addEventListener('click',function(){wsTab(b.getAttribute('data-t'))})});
   function wsTab(t){WS.tab=t;stopPanel();stopPlayer();[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
@@ -1058,6 +1157,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     if(t==='requests')return requestsView();
     if(t==='index')return discoveryView();
     if(t==='reports')return reportsView();
+    if(t==='appeals')return appealsView();
     $('ws-main').innerHTML='<p class="ws-msg">This section is being built.</p>'}
   // ---------- Discovery index (dashboard) ----------
   var DI=null;
@@ -1432,17 +1532,27 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   function dateTxt(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
   function openCase(c,ref,tab){
     ref=ref||c.access.refs[0];var m=$('ws-main');stopPanel();stopPlayer();
-    m.innerHTML='<button type="button" class="ws-back" id="ws-back">‹ Cases</button><p class="ws-k">CASE '+esc(c.caseNumber)+'</p><h2 class="ws-t">'+esc(String(c.purpose||c.legalBasis).split('\n')[0].slice(0,120))+'</h2>'+
-      '<p class="ws-sub">'+esc(c.legalBasis)+' '+esc(c.authorizationRef||'')+' · access until '+esc(dateTxt(c.access.expiresAt))+' · <span id="ws-int">Checking integrity…</span></p>'+
-      (c.access.refs.length>1?'<div class="ws-recs">'+c.access.refs.map(function(r){return '<button type="button" data-r="'+esc(r)+'"'+(r===ref?' class="on"':'')+'>'+esc(r)+'</button>'}).join('')+'</div>':'')+
-      '<div id="ws-player"></div><div class="ws-seg" id="ws-seg"><button type="button" class="on" data-p="timeline">Timeline</button><button type="button" data-p="rpb">AFIA RPB</button><button type="button" data-p="cctv">CCTV</button><button type="button" data-p="report">Report</button></div><div id="ws-panel"><p class="ws-msg">Loading…</p></div>';
+    var ty=csType(c.classification),col=DIT[ty]||'#8b8899',rsd=['Homicide','Sexual offence','Abduction'].indexOf(ty)>=0,refs=c.access.refs,ev0=c.evidence||{};
+    var left=Math.max(0,Math.ceil((Date.parse(c.access.expiresAt)-Date.now())/864e5)),tot=c.period?Math.max(1,Math.ceil((Date.parse(c.period.to)-Date.parse(c.period.from))/864e5)):Math.max(1,left);
+    var shortRef=function(r){return r.length>12?r.slice(0,7)+'…'+r.slice(-4):r};
+    m.innerHTML='<button type="button" class="ws-back cfb-crumb" id="ws-back">‹ All cases</button>'+
+      '<div class="cfb" style="--c:'+col+';--cg:'+col+'22"><div class="cfb-id"><span class="cfb-dot"></span><b>'+esc(c.caseNumber)+'</b><span class="cfb-ty" style="color:'+col+'">'+esc(c.classification||ty)+'</span>'+(rsd?'<span class="cfb-lock">RESTRICTED</span>':'')+'<span class="cfb-int" id="ws-int">Checking integrity…</span></div>'+
+      '<div class="cfb-meta"><div class="cfb-mi"><span>LEGAL BASIS</span><b>'+esc(c.legalBasis+' '+(c.authorizationRef||''))+'</b><small>'+esc(c.issuingAuthority||'—')+'</small></div>'+
+      '<div class="cfb-mi"><span>RECORDINGS</span><b>'+refs.length+' '+(ev0.mode==='private'?'member':'bystander')+'</b><small>'+esc(refs.map(shortRef).join(' · '))+'</small></div>'+
+      '<div class="cfb-mi"><span>REPORT</span><b id="cfb-rep">Not started</b><small id="cfb-reps">—</small></div>'+
+      '<div class="cfb-mi"><span>ACCESS</span><div class="cfb-acc">'+csRing(left/tot,30,3.5,left<=7?'#f0b35e':'#4ade80')+'<span><b>'+left+' day'+(left===1?'':'s')+' left</b><small>until '+esc(dateTxt(c.access.expiresAt))+'</small></span></div></div></div></div>'+
+      (refs.length>1?'<div class="ws-recs cs-recs">'+refs.map(function(r){return '<button type="button" data-r="'+esc(r)+'"'+(r===ref?' class="on"':'')+'>'+esc(r)+'</button>'}).join('')+'</div>':'')+
+      '<div id="ws-player"></div><div class="ws-seg cs-tabs" id="ws-seg"><button type="button" class="on" data-p="timeline">Timeline</button><button type="button" data-p="rpb">AFIA RPB</button><button type="button" data-p="cctv">CCTV</button><button type="button" data-p="report">Report</button></div><div id="ws-panel"><p class="ws-msg">Loading…</p></div>';
+    getJ(caseBase(c)+'/reports').then(function(ix){if(!ix||!ix.versions||!ix.versions.length)return;var L=ix.versions[ix.versions.length-1],sh=ix.versions.slice().reverse().filter(function(x){return x.status==='draft'||x.status==='issued'})[0];var el=$('cfb-rep');if(!el)return;
+      el.textContent='Version '+L.v+' · '+(L.status==='issued'?'Issued':L.status==='draft'?'Draft':L.status==='failed'?'Failed':'Being written');
+      if(sh)getJ(caseBase(c)+'/reports/'+sh.v).then(function(j){var e2=$('cfb-reps');if(!e2||!j||!j.report)return;var k=rtCount(j.report);e2.textContent=(k.n-k.need)+' of '+k.n+' verified'})});
     $('ws-back').onclick=function(){caseList()};
     [].forEach.call(m.querySelectorAll('.ws-recs button'),function(b){b.onclick=function(){openCase(c,b.getAttribute('data-r'))}});
     var base='cases/'+encodeURIComponent(c.id)+'/evidence/'+encodeURIComponent(ref);
     getJ(base+'/verify').then(function(v){var el=$('ws-int');if(!el)return;
-      if(v&&v.outcome==='verified'){el.className='ws-ok';el.textContent='✓ Verified unchanged'}
-      else if(v&&v.outcome==='problem'){el.className='';el.textContent='Integrity check failed: this copy does not match the original fingerprint'}
-      else{el.className='';el.textContent='Integrity could not be confirmed'}});
+      if(v&&v.outcome==='verified'){el.className='cfb-int ws-ok';el.textContent='✓ Verified unchanged'}
+      else if(v&&v.outcome==='problem'){el.className='cfb-int';el.textContent='Integrity check failed: this copy does not match the original fingerprint'}
+      else{el.className='cfb-int';el.textContent='Integrity could not be confirmed'}});
     getJ(base).then(function(j){
       if(!j){$('ws-panel').innerHTML='<p class="ws-msg">This recording could not be opened.</p>';return}
       var ev=j.evidence;WS.ev=ev;
@@ -1625,7 +1735,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     var pts=[];ENT.forEach(function(e){e.k.forEach(function(p){pts.push([p[1],p[2]])})});CAMS.forEach(function(x){pts.push([x.x,x.y])});
     var minX=Math.min.apply(null,pts.map(function(p){return p[0]})),maxX=Math.max.apply(null,pts.map(function(p){return p[0]})),minY=Math.min.apply(null,pts.map(function(p){return p[1]})),maxY=Math.max.apply(null,pts.map(function(p){return p[1]}));
     var CX0=(minX+maxX)/2,CY0=(minY+maxY)/2,VW=640,VH=400,KB=1,CX=CX0,CY=CY0;function fitV(){var w=Math.max(320,Math.min(1400,(sv&&sv.clientWidth)||640));if(w===VW&&KB!==1)return;VW=w;VH=Math.min(Math.round(w/1.6),620);sv.setAttribute('viewBox','0 0 '+VW+' '+VH);KB=Math.max(2,Math.min(40,Math.min((VW-80)/Math.max(20,maxX-minX+16),(VH-70)/Math.max(14,maxY-minY+12))))}
-    host.innerHTML='<div class="rp-bar"><div class="ws-seg rp-mode" id="rp-mode"><button type="button" class="on" data-m="3d">3D view</button><button type="button" data-m="2d">2D map</button></div><div class="rp-tools"><button type="button" id="rp-dist" class="on">Distances</button></div></div>'+
+    host.innerHTML='<div class="rp-bar"><div class="ws-seg rp-mode" id="rp-mode"><button type="button" class="on" data-m="3d">3D view</button><button type="button" data-m="2d">2D map</button></div><div class="rp-types" id="rp-types"></div><div class="rp-tools"><button type="button" id="rp-dist" class="on">Distances</button></div></div>'+
       '<div class="rp-stage" id="rp-stage"><svg id="rp-sv" viewBox="0 0 640 400"></svg><div class="rp-zm"><button type="button" id="rp-zin" aria-label="Zoom in">+</button><span id="rp-zl">1×</span><button type="button" id="rp-zout" aria-label="Zoom out">−</button><button type="button" class="rs" id="rp-zrs">Reset</button></div><div class="rp-focus" id="rp-focus"></div><div class="rp-pip" id="rp-pip" hidden></div></div>'+
       '<div class="rp-clock"><div class="rp-ck"><span class="rp-time" id="rp-time">00:00:00</span><span class="rp-scene" id="rp-scene"></span><button type="button" class="rp-pb" id="rp-pb" aria-label="Play"><svg id="rp-pbi" width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div><div class="rp-strip" id="rp-strip"></div></div>'+
       '<div class="rp-desc"><p class="rp-who">'+cubeSvg(13)+'AFIA · SCENE AT <span id="rp-dt">00:00:00</span></p><p id="rp-dtext"></p><div class="rp-ppl" id="rp-ppl"></div>'+
@@ -1712,7 +1822,9 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
     $('rp-zin').onclick=function(){setZ(Z*1.4)};$('rp-zout').onclick=function(){setZ(Z/1.4)};$('rp-zrs').onclick=function(){Z=1;CX=CX0;CY=CY0;ang=-.75;tilt=.52;follow=null;draw()};
     [].forEach.call($('rp-mode').children,function(b){b.onclick=function(){mode=b.getAttribute('data-m');[].forEach.call($('rp-mode').children,function(x){x.classList.toggle('on',x===b)});draw()}});
     $('rp-dist').onclick=function(){showD=!showD;this.classList.toggle('on',showD);draw()};
-    strip.innerHTML=R.chapters.map(function(x){return '<div class="chap" style="left:calc('+(x.start/DUR*100)+'% + 1px);width:calc('+((x.end-x.start)/DUR*100)+'% - 3px)">'+esc(x.title)+'</div>'}).join('')+R.events.map(function(e){return '<div class="tick" style="left:'+(e.t/DUR*100)+'%"></div><div class="ticklbl" style="left:'+(e.t/DUR*100)+'%">'+esc(e.short||'')+'</div>'}).join('')+'<div class="head" id="rp-hd"></div>';
+    R.events.forEach(function(e){if(e.type===undefined||e.type===null||e.type===''){var g=csType((e.title||'')+' '+(e.detail||''));e.type=g==='Other'?'':g}});
+    (function(){var seen={},b=[];R.events.forEach(function(e){if(e.type&&!seen[e.type]){seen[e.type]=1;b.push(e.type)}});var el=$('rp-types');if(el)el.innerHTML=b.length?b.map(function(t){var c=DIT[t];return '<span class="rp-type" style="color:'+c+';background:'+c+'1a;box-shadow:inset 0 0 0 1px '+c+'55">'+rqSvg(DII[t],c,11)+t.toUpperCase()+'</span>'}).join(''):''})();
+    strip.innerHTML=R.chapters.map(function(x){var et=R.events.filter(function(e){return e.type&&e.t>=x.start&&e.t<x.end})[0],cc=et?DIT[et.type]:'';return '<div class="chap" style="left:calc('+(x.start/DUR*100)+'% + 1px);width:calc('+((x.end-x.start)/DUR*100)+'% - 3px)'+(cc?';border-left:2px solid '+cc:'')+'">'+esc(x.title)+'</div>'}).join('')+R.events.map(function(e){var tc=e.type?DIT[e.type]:'';return '<div class="tick" style="left:'+(e.t/DUR*100)+'%'+(tc?';background:'+tc+';box-shadow:0 0 6px '+tc:'')+'" title="'+esc(e.type||'')+'"></div><div class="ticklbl" style="left:'+(e.t/DUR*100)+'%">'+esc(e.short||'')+'</div>'}).join('')+'<div class="head" id="rp-hd"></div>';
     function setT(t,seek){T=Math.max(0,Math.min(DUR,t));if(seek&&PL)PL.seekQuiet(T);draw()}
     var sd=false;strip.addEventListener('pointerdown',function(e){sd=true;strip.setPointerCapture(e.pointerId);if(PL)PL.pause();var r=strip.getBoundingClientRect();setT((e.clientX-r.left)/r.width*DUR,true)});
     strip.addEventListener('pointermove',function(e){if(!sd)return;var r=strip.getBoundingClientRect();setT((e.clientX-r.left)/r.width*DUR,true)});strip.addEventListener('pointerup',function(){sd=false});
@@ -1806,28 +1918,35 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   }
 
   // ===== Report (CDFIR) =====
+  function rtCount(rep){var n=0,need=0;(rep.sections||[]).forEach(function(s){if(s.derived||s.notIncluded||/custody|inventory|integrity|verify/.test(s.key))return;(s.findings||[]).forEach(function(f){n++;if(/NEEDS REVIEW|ESTIMATE|AI FINDING|CHALLENGED/.test(f.label))need++})});return{n:n,need:need}}
   function openReport(c,host){
-    var base=caseBase(c),dead=false,pollT=null,idx=null,cur=null,st={stop:function(){dead=true;clearTimeout(pollT)}};PANEL=st;
+    var base=caseBase(c),dead=false,pollT=null,idx=null,cur=null,openS={},st={stop:function(){dead=true;clearTimeout(pollT)}};PANEL=st;
+    var NOTE='<p class="rt-note">'+rqSvg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>','#7d79a0',14)+'AI findings are not conclusive proof of identity, criminal responsibility or guilt. Each one must be checked by a person before the report is relied on.</p>';
     function load(v){getJ(base+'/reports').then(function(j){if(dead)return;idx=j||{versions:[]};
-      if(!idx.versions.length){host.innerHTML='<div class="rp-empty"><p class="ws-msg" style="max-width:640px">AFIA writes a Comprehensive Digital Forensic Intelligence Report from the evidence in this case. You can verify or challenge each finding, then issue the report and export it as a PDF.</p><button type="button" class="ws-btn p" id="rr-gen">Generate report</button><p class="ws-msg" id="rr-err"></p></div>';$('rr-gen').onclick=gen;return}
+      if(!idx.versions.length){host.innerHTML='<div class="cs-g rt-hero">'+csRing(0,62,6,'#b9a8ff','0')+'<div><span class="rt-k">NO REPORT YET</span><h4>Comprehensive Digital Forensic Intelligence Report</h4><p>AFIA writes the report from the evidence in this case. You then verify or challenge each finding, issue it and export it as a PDF.</p><div class="rt-btns"><button type="button" class="p" id="rr-gen">Generate report</button></div><p class="rt-msg" id="rr-err"></p></div></div>'+NOTE;$('rr-gen').onclick=gen;return}
       cur=v||cur||idx.versions[idx.versions.length-1].v;show()})}
     function gen(){var b=this;b.disabled=true;post(base+'/reports').then(function(j){cur=j.v;load(j.v)}).catch(function(e){b.disabled=false;var m=$('rr-err')||$('rr-msg');if(m)m.textContent=e.message})}
-    function show(){getJ(base+'/reports/'+cur).then(function(j){if(dead||!j)return;var m=j.meta;
-      var vers='<div class="rr-top"><div class="rr-vers">'+idx.versions.map(function(x){return '<button type="button" data-v="'+x.v+'"'+(x.v===cur?' class="on"':'')+'>Version '+x.v+' · '+(x.status==='issued'?'issued':x.status==='draft'?'draft':x.status==='failed'?'failed':'generating')+'</button>'}).join('')+'</div><button type="button" class="ws-btn" id="rr-new">Generate new version</button></div>';
-      if(m.status==='generating'){host.innerHTML=vers+'<p class="ws-msg">'+cubeSvg(16)+' AFIA is writing version '+m.v+' of the report. This can take a minute.</p>';bindTop();pollT=setTimeout(function(){load()},4000);return}
-      if(m.status==='failed'){host.innerHTML=vers+'<p class="ws-msg">Version '+m.v+' could not be generated: '+esc(m.error||'')+'</p>';bindTop();return}
-      var r=j.report,issued=m.status==='issued';
-      var o=vers+'<div class="rr-doc"><div class="rr-dh"><div><span class="ws-k">COMPREHENSIVE DIGITAL FORENSIC INTELLIGENCE REPORT</span><h3>'+esc(j.reportNo)+'</h3><span class="s">Case '+esc(c.caseNumber)+(c.purpose?' · '+esc(String(c.purpose).split('\n')[0].slice(0,100)):'')+'</span></div><span class="rr-st'+(issued?' i':'')+'">'+(issued?'ISSUED':'DRAFT')+'</span></div>'+
-        '<div class="rr-meta"><div><span>INVESTIGATOR</span>'+esc(ME.name)+(ME.badge?' · #'+esc(ME.badge):'')+' · '+esc(ME.agency)+'</div><div><span>GENERATED</span>'+esc(new Date(r.generatedAt).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+esc(r.generatedAt.replace('T',' ').slice(0,16))+' UTC</div><div><span>AUTHORIZATION</span>'+esc(c.legalBasis)+' '+esc(c.authorizationRef||'')+' · until '+esc(dateTxt(c.access.expiresAt))+'</div><div><span>EVIDENCE</span>'+esc(((r.sections.filter(function(s){return s.key==='inventory'})[0]||{}).paragraphs||[''])[0].replace(/ are covered by this report\.$/,''))+'</div></div>'+
-        '<div class="rr-ban"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b9a8ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>This report was generated by AI from the original evidence. It is an analytical summary, not a replacement for the original recordings, which remain unchanged in the Evidence Vault.</span></div>'+
-        r.sections.map(function(s,i){var cnt=s.notIncluded?'Not included':s.key==='verify'?(s.findings.length?s.findings.length+' open':'None open'):s.findings.length?s.findings.length+(s.findings.length===1?' item':' items'):'';
-          return '<div class="rr-sec'+(i===0?' open':'')+'"><div class="rr-sh"><span class="rn">'+s.no+'</span><span>'+esc(s.title)+'</span><span class="c'+(/open$/.test(cnt)&&s.findings.length?' a':'')+'">'+cnt+'</span><span class="ch">›</span></div><div class="rr-sb">'+
-            (s.notIncluded?'<p class="rr-p mute">'+esc(s.notIncluded)+'</p>':(s.paragraphs||[]).map(function(p){return '<p class="rr-p">'+esc(p)+'</p>'}).join('')+s.findings.map(function(f){return finding(f,s,issued)}).join(''))+'</div></div>'}).join('')+
-        '<div class="rr-fp">'+(issued?'Report fingerprint (SHA-256): <span style="color:#c9c6d8">'+esc(m.sha256)+'</span>':'Report fingerprint (SHA-256) is created when the report is issued.')+'</div>'+
-        '<div class="rr-rev"><span class="ws-k">REVISION HISTORY</span>'+idx.versions.slice().reverse().map(function(x){return '<div>Version '+x.v+' · '+x.status+' · '+esc(dateTxt(x.createdAt))+' · '+esc(x.createdBy||'')+(x.status==='issued'?' · issued '+esc(dateTxt(x.issuedAt))+(x.exports?' · exported '+x.exports+(x.exports===1?' time':' times'):''):'')+'</div>'}).join('')+'</div>'+
-        '<div class="rr-foot"><button type="button" class="ws-btn'+(issued?'':' p')+'" id="rr-iss"'+(issued?' disabled':'')+'>Issue report</button><button type="button" class="ws-btn'+(issued?' p':'')+'" id="rr-exp"'+(issued?'':' disabled')+'>Export PDF</button><span class="rr-msg" id="rr-msg">'+(issued?'Version '+m.v+' is issued and locked. Changes need a new version.':'Issuing locks this version. Exports are recorded in the audit log.')+'</span></div></div>';
+    function vers(){return '<div class="rt-vers rr-vers">'+idx.versions.map(function(x){return '<button type="button" data-v="'+x.v+'"'+(x.v===cur?' class="on"':'')+'>V'+x.v+' · '+(x.status==='issued'?'Issued':x.status==='draft'?'Draft':x.status==='failed'?'Failed':'Generating')+'</button>'}).join('')+'</div>'}
+    function show(){getJ(base+'/reports/'+cur).then(function(j){if(dead||!j)return;var m=j.meta;idx.versions.forEach(function(x){if(x.v===m.v){x.status=m.status;if(m.exports!=null)x.exports=m.exports}});
+      if(m.status==='generating'||m.status==='failed'){host.innerHTML='<div class="cs-g rt-hero">'+csRing(m.status==='failed'?1:.3,62,6,m.status==='failed'?'#f0857a':'#b9a8ff',m.status==='failed'?'!':'…')+'<div><span class="rt-k">VERSION '+m.v+' · '+(m.status==='failed'?'FAILED':'BEING WRITTEN')+'</span><h4>'+esc(j.reportNo||'Report')+'</h4><p>'+(m.status==='failed'?'This version could not be generated: '+esc(m.error||''):'AFIA is writing this version. This can take a minute.')+'</p>'+vers()+'<div class="rt-btns"><button type="button" id="rr-new">New version</button></div></div></div>';bindTop();if(m.status==='generating')pollT=setTimeout(function(){load()},4000);return}
+      var r=j.report,issued=m.status==='issued',cn=rtCount(r),done=cn.n-cn.need,secs=r.sections.filter(function(s){return s.key!=='verify'});
+      var ai=secs.filter(function(s){return !s.notIncluded&&!/custody|inventory|integrity/.test(s.key)}).length,srv=secs.filter(function(s){return /custody|inventory|integrity/.test(s.key)}).length;
+      var ver=idx.versions.filter(function(x){return x.v===cur})[0]||{},exp=idx.versions.reduce(function(a,x){return a+(x.exports||0)},0);
+      var o='<div class="cs-g rt-hero" style="'+(issued?'--hc:rgba(74,222,128,.18);--hk:#4ade80':'')+'">'+csRing(cn.n?done/cn.n:1,62,6,issued?'#4ade80':'#b9a8ff',done+'/'+cn.n)+'<div><span class="rt-k">VERSION '+m.v+' · '+(issued?'ISSUED':'DRAFT')+'</span><h4>'+esc(j.reportNo)+'</h4><p>'+(issued?'Issued and locked. Changes need a new version.':cn.need?cn.need+' AI finding'+(cn.need===1?' still needs':'s still need')+' a person to verify '+(cn.need===1?'it':'them')+'.':'Every AI finding has been checked. You can issue the report.')+'</p>'+
+        '<div class="rt-btns"><button type="button" class="'+(issued?'':'p')+'" id="rr-iss"'+(issued?' disabled':'')+'>✓ Issue report</button><button type="button" class="'+(issued?'p':'')+'" id="rr-exp"'+(issued?'':' disabled')+'>Export PDF</button><button type="button" id="rr-new">New version</button></div><p class="rt-msg" id="rr-msg"></p></div></div>'+
+        '<div class="rt-stats"><div class="cs-g rt-stat"><span class="k">VERIFIED</span><span class="v">'+done+' of '+cn.n+'</span><span class="s">'+(cn.need?cn.need+' still to verify':'all checked')+'</span><div class="rt-bar"><i style="width:'+(cn.n?done/cn.n*100:100).toFixed(0)+'%;background:'+(cn.need?'#b9a8ff':'#4ade80')+'"></i></div></div>'+
+        '<div class="cs-g rt-stat"><span class="k">SECTIONS</span><span class="v">'+secs.length+'</span><span class="s">'+ai+' by AFIA · '+srv+' by the server</span><div class="rt-bar"><i style="width:'+(secs.length?ai/secs.length*100:0).toFixed(0)+'%;background:#4ade80"></i></div></div>'+
+        '<div class="cs-g rt-stat"><span class="k">EXPORTS</span><span class="v">'+exp+'</span><span class="s">'+idx.versions.length+' version'+(idx.versions.length===1?'':'s')+'</span>'+vers()+'</div></div>'+
+        '<div class="rt-lh"><b>Report sections</b><span>Click a section to check its findings</span></div>'+
+        secs.map(function(s,i){var srvS=/custody|inventory|integrity/.test(s.key),n=(s.findings||[]).length,need=(s.findings||[]).filter(function(f){return /NEEDS REVIEW|ESTIMATE|AI FINDING|CHALLENGED/.test(f.label)}).length;
+          var stl=s.notIncluded?['gy','NOT INCLUDED']:srvS?['ok','FROM THE SERVER']:need?['dr',need+' TO VERIFY']:n?['ok','ALL VERIFIED']:['gy','NO FINDINGS'];
+          var sub=s.notIncluded?'Not part of this report':srvS?'Generated from the evidence record':n?'<span class="rt-bar"><i style="width:'+((n-need)/n*100).toFixed(0)+'%;background:'+(need?'#b9a8ff':'#4ade80')+'"></i></span>'+(n-need)+' of '+n+' verified':'Written by AFIA';
+          return '<div class="rt-sec'+(openS[s.key]?' open':'')+'" data-key="'+esc(s.key)+'"><div class="rt-sh"><span class="rt-num">'+s.no+'</span><span style="min-width:0"><b>'+esc(s.title)+'</b><span class="rt-sub">'+sub+'</span></span><span class="rt-stc"><span class="sk-st '+stl[0]+'">'+stl[1]+'</span></span><span class="rt-ch">'+rqSvg('<path d="M6 9l6 6 6-6"/>','#8b8899',16)+'</span></div><div class="rt-sb">'+
+            (s.notIncluded?'<p class="rr-p" style="color:#8b8899">'+esc(s.notIncluded)+'</p>':(s.paragraphs||[]).map(function(p){return '<p class="rr-p">'+esc(p)+'</p>'}).join('')+(s.findings||[]).map(function(f){return finding(f,s,issued)}).join(''))+'</div></div>'}).join('')+
+        '<p class="rt-foot">'+(issued?'Report fingerprint (SHA-256): <span style="color:#c9c6d8;word-break:break-all">'+esc(m.sha256)+'</span><br>':'The report fingerprint (SHA-256) is created when the report is issued.<br>')+
+          'Investigator '+esc(ME.name)+(ME.badge?' · #'+esc(ME.badge):'')+' · '+esc(ME.agency)+' · generated '+esc(dateTxt(r.generatedAt))+(ver.exports?' · exported '+ver.exports+(ver.exports===1?' time':' times'):'')+'</p>'+NOTE;
       host.innerHTML=o;bindTop();
-      [].forEach.call(host.querySelectorAll('.rr-sh'),function(h){h.onclick=function(){h.parentNode.classList.toggle('open')}});
+      [].forEach.call(host.querySelectorAll('.rt-sh'),function(h){h.onclick=function(){var s=h.parentNode;s.classList.toggle('open');openS[s.getAttribute('data-key')]=s.classList.contains('open')}});
       [].forEach.call(host.querySelectorAll('[data-k]'),function(b){b.onclick=function(){var row=b.closest('.rr-f'),kind=b.getAttribute('data-k'),fid=row.getAttribute('data-f');
         if(kind==='verify')return note(fid,'verify','');var f=row.querySelector('.rr-in');f.hidden=false;f.setAttribute('data-k',kind);f.querySelector('input').placeholder=kind==='challenge'?'Reason for the challenge':'Note';f.querySelector('input').focus()}});
       [].forEach.call(host.querySelectorAll('.rr-in button'),function(b){b.onclick=function(){var f=b.parentNode;note(f.closest('.rr-f').getAttribute('data-f'),f.getAttribute('data-k'),f.querySelector('input').value)}});
@@ -1839,10 +1958,60 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
         (f.notes||[]).map(function(n){return '<div class="inote'+(n.kind==='challenge'?' ch':'')+'"><b>'+(n.kind==='challenge'?'CHALLENGED':'INVESTIGATOR NOTE')+' · '+esc(String(n.by).toUpperCase())+'</b>'+esc(n.text)+'</div>'}).join('')+
         (canAct?'<div class="rr-acts"><span data-k="verify">Mark verified</span><span data-k="challenge">Challenge</span><span data-k="note">Add a note</span></div><div class="rr-in" hidden><input maxlength="1000"><button type="button" class="ws-btn p">Save</button></div>':'')+
         '</span><span class="ws-lab'+lblClass(f.label)+'">'+esc(f.label)+'</span></div>'}
-    function note(fid,kind,text){post(base+'/reports/'+cur+'/findings/'+encodeURIComponent(fid),{kind:kind,text:text}).then(function(){show()}).catch(function(e){$('rr-msg').textContent=e.message})}
+    function note(fid,kind,text){post(base+'/reports/'+cur+'/findings/'+encodeURIComponent(fid),{kind:kind,text:text}).then(function(){show()}).catch(function(e){var m=$('rr-msg');if(m)m.textContent=e.message})}
     function bindTop(){[].forEach.call(host.querySelectorAll('.rr-vers button'),function(b){b.onclick=function(){clearTimeout(pollT);cur=+b.getAttribute('data-v');show()}});var n=$('rr-new');if(n)n.onclick=gen}
     host.innerHTML='<p class="ws-msg">Loading…</p>';load();
   }
+  // ---------- Appeals ----------
+  var AP={sel:null,form:{kind:'missing',reward:false,amount:2000,radius:1000}};
+  function apMoney(n,cur){return (cur==='GBP'?'£':'$')+Number(n).toLocaleString('en-US')}
+  function appealsView(){var m=$('ws-main');m.innerHTML='<p class="ws-msg">Loading…</p>';
+    Promise.all([getJ('appeals'),getJ('cases')]).then(function(x){if(WS.tab!=='appeals')return;var j=x[0];if(!j){m.innerHTML='<p class="ws-msg">Appeals could not be loaded. Try again shortly.</p>';return}
+      AP.data=j;AP.cases=((x[1]&&x[1].cases)||[]).filter(function(c){return c.status==='approved'&&c.access});apRender()})}
+  function apRender(){var m=$('ws-main'),j=AP.data,A=j.appeals||[],act=A.filter(function(a){return a.status==='active'}),cur=j.currency;
+    var notified=A.reduce(function(s,a){return s+(a.notified||0)},0),shared=A.reduce(function(s,a){return s+(a.shared||0)},0);
+    var top=act.slice().sort(function(a,b){return (b.shared||0)-(a.shared||0)})[0],hero;
+    if(top){var c=top.kind==='missing'?'#7cc4ff':(DIT[csType(top.type)]||'#b9a8ff');hero=skHero(c+'33',c,csRing(top.notified?Math.min(1,(top.shared||0)/Math.max(1,Math.min(top.notified,10))):0,96,9,c,String(top.shared||0),'shared'),(top.kindLabel||'').toUpperCase()+' · ACTIVE',esc(top.title),top.delivered===false?'Saved. Members will receive this appeal once the Liberty Guard app is connected to the portal.':(top.notified!=null?top.notified+' bystander member'+(top.notified===1?'':'s')+' near '+esc(top.near)+' were notified. ':'')+(top.shared||0)+' shared a recording with you.','Review responses','ap-hgo')}
+    else hero=skHero('rgba(185,168,255,.2)','#b9a8ff','','NO ACTIVE APPEALS','Ask bystanders for help','Send an appeal for a missing person or a serious crime. Only members who recorded near the place and time you choose will see it.','New appeal','ap-hnew');
+    m.innerHTML=skWrap('<div class="cs-hd"><div><h3>Appeals <span class="cs-cnt">'+A.length+'</span></h3><p>Ask bystander members near an incident to come forward with recordings. Members stay anonymous unless they choose otherwise.</p></div><div class="cs-ctl"><button type="button" class="cs-nb" id="ap-new">'+rqSvg('<path d="M12 5v14M5 12h14"/>','#000',14)+'New appeal</button></div></div>'+
+      '<div class="cs-r1">'+hero+skStat('MEMBERS NOTIFIED',notified,'in appeal areas',skPills((function(v){while(v.length<12)v.unshift(0);return v})(A.slice(0,12).reverse().map(function(a){return a.notified||0})),'#7cc4ff'))+skStat('RECORDINGS SHARED',shared,'across '+A.length+' appeal'+(A.length===1?'':'s'),skPills((function(v){while(v.length<12)v.unshift(0);return v})(A.slice(0,12).reverse().map(function(a){return a.shared||0})),'#b9a8ff'))+skStat('ACTIVE APPEALS',act.length,(A.length-act.length)+' closed',skPills((function(v){while(v.length<12)v.unshift(0);return v})(A.slice(0,12).reverse().map(function(a){return a.status==='active'?1:.35})),'#4ade80'))+'</div>'+
+      '<div class="cs-lh"><b>Your appeals</b><span style="font-size:11.5px;color:#8b8899">Newest first</span></div><div class="cs-list" id="ap-list"></div>'+
+      '<div id="ap-detail"></div>'+
+      '<div class="cs-lh" id="ap-form-h"><b>New appeal</b><span style="font-size:11.5px;color:#8b8899">Members only see it if they recorded near the place and time you choose</span></div><div class="cs-g ap-form" id="ap-form"></div>');
+    $('ap-list').innerHTML=A.length?A.map(function(a){var ty=a.kind==='missing'?'':csType(a.type),c=a.kind==='missing'?'#7cc4ff':(DIT[ty]||'#8b8899'),ic=a.kind==='missing'?'<circle cx="11" cy="8" r="3.5"/><path d="M4 20c0-3.6 3.1-6 7-6M16 15a2.5 2.5 0 1 1 3 2.4V19M19 21h.01"/>':(DII[ty]||DII.Other);
+      return '<div class="ap-row go'+(AP.sel===a.id?' sel':'')+'" data-a="'+esc(a.id)+'" role="button" tabindex="0"><div class="ap-t"><span class="cs-ti" style="background:linear-gradient(145deg,'+c+'33,'+c+'0d);box-shadow:inset 0 0 0 1px '+c+'55">'+rqSvg(ic,c,18)+'</span><div style="min-width:0;flex:1"><b>'+esc(a.kindLabel+' · '+a.title)+'</b><span class="cs-sub">'+esc(a.near+' · '+rqDate(a.from)+' – '+rqDate(a.to)+' · '+(a.radiusMeters>=1000?(a.radiusMeters/1000)+' km':a.radiusMeters+' m'))+'</span></div><span class="sk-st '+(a.status==='active'?'ok':'gy')+'">'+(a.status==='active'?'ACTIVE':'CLOSED')+'</span></div>'+
+        '<div class="ap-chips"><span class="ap-chip"><b>'+(a.notified!=null?a.notified:'—')+'</b>notified</span><span class="ap-chip"><b>'+(a.shared||0)+'</b>shared</span><span class="ap-chip"><b>'+(a.reward?apMoney(a.reward.amount,a.reward.currency):'No reward')+'</b>'+(a.reward?'for information':'')+'</span>'+(a.delivered===false?'<span class="ap-chip">Waiting for the app connection</span>':'')+'</div></div>'}).join(''):'<div class="cs-none">No appeals yet.</div>';
+    [].forEach.call(document.querySelectorAll('#ap-list [data-a]'),function(e){var go=function(){AP.sel=AP.sel===e.getAttribute('data-a')?null:e.getAttribute('data-a');apRender();var d=$('ap-detail');if(d&&AP.sel)d.scrollIntoView({behavior:'smooth',block:'nearest'})};e.onclick=go;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
+    var hg=$('ap-hgo');if(hg)hg.onclick=function(){AP.sel=top.id;apRender();$('ap-detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    var fo=function(){$('ap-form-h').scrollIntoView({behavior:'smooth',block:'start'})};$('ap-new').onclick=fo;var hn=$('ap-hnew');if(hn)hn.onclick=fo;
+    apDetail();apForm()}
+  function apDetail(){var d=$('ap-detail'),a=(AP.data.appeals||[]).filter(function(x){return x.id===AP.sel})[0];if(!a){d.innerHTML='';return}
+    var R=a.responses||[],L={new:'New',useful:'Useful',not_relevant:'Not relevant',reward_recommended:'Reward recommended'};
+    d.innerHTML='<div class="cs-lh"><b>Responses · '+esc(a.title)+'</b><span style="font-size:11.5px;color:#8b8899">Anonymous until the member agrees</span></div><div class="cs-g" style="padding:8px 12px 12px">'+
+      (R.length?R.map(function(r){return '<div class="ap-resp"><span class="who">Bystander · '+esc(r.ref)+'<span class="cs-sub">Recorded '+esc(dateTxt(r.recordedAt))+(r.area?' · '+esc(r.area):'')+' · shared '+esc(dateTxt(r.sharedAt))+'</span></span><select data-r="'+esc(r.id)+'" aria-label="Review">'+Object.keys(L).filter(function(k){return k!=='reward_recommended'||a.reward}).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+L[k]+'</option>'}).join('')+'</select></div>'}).join(''):'<p class="ws-msg" style="margin:8px 4px">'+(a.delivered===false?'This appeal has not reached members yet. It will once the Liberty Guard app is connected to the portal.':'No recordings shared yet.')+'</p>')+
+      (a.status==='active'?'<div class="rt-btns" style="margin:12px 2px 0"><button type="button" id="ap-close">Close appeal</button></div>':'')+'</div>'+
+      '<p class="ap-note">To examine a shared recording, add its reference to a case request. A shared recording is not evidence you can open until a request for it is approved.</p>';
+    [].forEach.call(d.querySelectorAll('select[data-r]'),function(s){s.onchange=function(){post('appeals/'+encodeURIComponent(a.id)+'/responses/'+encodeURIComponent(s.getAttribute('data-r')),{status:s.value}).then(function(){(a.responses.filter(function(r){return r.id===s.getAttribute('data-r')})[0]||{}).status=s.value}).catch(function(e){alertMsg(e.message)})}});
+    var cl=$('ap-close');if(cl)cl.onclick=function(){cl.disabled=true;post('appeals/'+encodeURIComponent(a.id)+'/close').then(function(){appealsView()}).catch(function(e){cl.disabled=false;alertMsg(e.message)})}}
+  function alertMsg(t){var e=$('ap-err');if(e)e.textContent=t}
+  function apForm(){var F=AP.form,f=$('ap-form'),cur=AP.data.currency,today=diYmd(new Date());
+    F.from=F.from||diYmd(new Date(Date.now()-2*864e5));F.to=F.to||today;
+    f.innerHTML='<div class="ap-lab">APPEAL TYPE</div><div class="ap-gr"><div class="ap-op'+(F.kind==='missing'?' on':'')+'" data-k="missing">Missing person<small>Last seen place and time</small></div><div class="ap-op'+(F.kind==='crime'?' on':'')+'" data-k="crime">Serious crime<small>Linked to one of your cases</small></div></div>'+
+      (F.kind==='crime'?'<div class="ap-lab">CASE</div><label class="ap-f"><span>ONE OF YOUR CASES WITH OPEN ACCESS</span><select id="ap-case">'+(AP.cases.length?AP.cases.map(function(c){return '<option value="'+esc(c.id)+'"'+(F.caseId===c.id?' selected':'')+'>'+esc(c.caseNumber+' · '+(c.classification||''))+'</option>'}).join(''):'<option value="">No cases with open access</option>')+'</select></label>':
+        '<div class="ap-lab">MISSING PERSON</div><label class="ap-f"><span>NAME AND AGE</span><input id="ap-title" maxlength="120" value="'+esc(F.title||'')+'" placeholder="e.g. Daniel Moore, 34"></label>')+
+      '<div class="ap-lab">WHERE AND WHEN</div><div class="ap-gr"><label class="ap-f"><span>'+(F.kind==='missing'?'LAST SEEN NEAR':'PLACE')+'</span><input id="ap-near" maxlength="160" value="'+esc(F.near||'')+'" placeholder="Street, place or neighbourhood"></label><label class="ap-f"><span>RADIUS</span><select id="ap-rad">'+[250,500,1000,2000,5000].map(function(r){return '<option value="'+r+'"'+(+F.radius===r?' selected':'')+'>'+(r>=1000?r/1000+' km':r+' m')+'</option>'}).join('')+'</select></label>'+
+      '<label class="ap-f"><span>FROM</span><input type="date" id="ap-from" value="'+F.from+'" max="'+today+'"></label><label class="ap-f"><span>TO</span><input type="date" id="ap-to" value="'+F.to+'" max="'+today+'"></label></div>'+
+      '<div class="ap-lab">MESSAGE TO MEMBERS</div><label class="ap-f"><span>WHAT MEMBERS WILL READ</span><textarea id="ap-msg" maxlength="1200" rows="3" placeholder="Describe who or what you are looking for, and ask members who recorded in this area to share it.">'+esc(F.message||'')+'</textarea></label>'+
+      '<div class="ap-lab">REWARD</div><div class="ap-tog'+(F.reward?' on':'')+'" id="ap-rw" role="switch" aria-checked="'+F.reward+'"><span class="rq-sw"></span>Offer a reward for information</div>'+
+      (F.reward?'<div class="ap-amt"><input type="range" min="250" max="10000" step="250" value="'+F.amount+'" id="ap-amt" aria-label="Reward amount"><b id="ap-amtv">'+apMoney(F.amount,cur)+'</b></div><p class="ap-rules">Paid by '+esc(AP.data.agency)+' for information that helps the investigation, never for testimony, and not dependent on an arrest or conviction. The offer is recorded so it can be disclosed to the court.</p>':'')+
+      '<div class="rt-btns" style="margin-top:16px"><button type="button" class="p" id="ap-send">Send appeal ›</button></div><p class="ap-err" id="ap-err" role="status"></p>';
+    var keep=function(){var g=function(i){var e=$(i);return e?e.value:undefined};F.title=g('ap-title')!==undefined?g('ap-title'):F.title;F.caseId=g('ap-case')!==undefined?g('ap-case'):F.caseId;F.near=g('ap-near');F.radius=g('ap-rad');F.from=g('ap-from');F.to=g('ap-to');F.message=g('ap-msg')};
+    [].forEach.call(f.querySelectorAll('[data-k]'),function(e){e.onclick=function(){keep();F.kind=e.getAttribute('data-k');apForm()}});
+    $('ap-rw').onclick=function(){keep();F.reward=!F.reward;apForm()};
+    var am=$('ap-amt');if(am)am.oninput=function(){F.amount=+am.value;$('ap-amtv').textContent=apMoney(F.amount,cur)};
+    $('ap-send').onclick=function(){keep();var b=this,body={kind:F.kind,near:F.near,radiusMeters:+F.radius,from:F.from,to:F.to,message:F.message,rewardAmount:F.reward?F.amount:0};
+      if(F.kind==='crime'){var c=AP.cases.filter(function(x){return x.id===F.caseId})[0]||AP.cases[0];body.caseId=c?c.id:'';body.title=c?c.caseNumber:''}else body.title=F.title;
+      b.disabled=true;$('ap-err').textContent='';post('appeals',body).then(function(r){AP.form={kind:'missing',reward:false,amount:2000,radius:1000};AP.sel=r.id;appealsView()}).catch(function(e){b.disabled=false;$('ap-err').textContent=e.message})}}
   route();
 })();
 </script>

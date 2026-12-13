@@ -11,6 +11,7 @@
 */
 const crypto = require('crypto');
 
+const EVTYPES = ['Homicide', 'Shooting or weapon', 'Sexual offence', 'Abduction', 'Robbery', 'Assault', 'Traffic', 'Theft', 'Disturbance', 'Police interaction'];
 module.exports = function makeAfia(ctx) {
   const { E, putJSON, getJSON, clean, send, readBody, audit, PORTAL, ai, cases, limited } = ctx;
   const corsC = (req) => (req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {});
@@ -77,7 +78,7 @@ module.exports = function makeAfia(ctx) {
     for (const [i, c] of (raw.cameras_seen || []).slice(0, 10).entries()) { const t = rel(c.t, ev.startDate); if (isNaN(t)) continue; const r = atTrack(R.track, t), th = ((H(t) + num(c.bearingDeg, -90, 90, 0)) * Math.PI) / 180, d = num(c.distanceM, 1, 200, 15);
       cams.push({ id: 'seen-' + (i + 1), name: clean(c.description, 60) || 'Camera seen in recording', x: +(r[1] + Math.sin(th) * d).toFixed(1), y: +(r[2] - Math.cos(th) * d).toFixed(1), dir: isFinite(Number(c.facingDeg)) ? (H(t) + Number(c.facingDeg) + 360) % 360 : null, source: 'seen', seenAt: hms(t) }); }
     const chapters = (raw.chapters || []).slice(0, 12).map((c) => ({ start: rel(c.start, ev.startDate), end: rel(c.end, ev.startDate), title: clean(c.title, 40).toUpperCase(), description: clean(c.description, 600) })).filter((c) => !isNaN(c.start) && !isNaN(c.end) && c.end > c.start).sort((a, b) => a.start - b.start);
-    const events = (raw.events || []).slice(0, 60).map((e) => ({ t: rel(e.t, ev.startDate), title: clean(e.title, 120), detail: clean(e.detail, 300), label: lab(e.label, 'AI FINDING'), short: clean(e.short || e.title, 18) })).filter((e) => !isNaN(e.t)).sort((a, b) => a.t - b.t);
+    const events = (raw.events || []).slice(0, 60).map((e) => ({ t: rel(e.t, ev.startDate), title: clean(e.title, 120), detail: clean(e.detail, 300), label: lab(e.label, 'AI FINDING'), short: clean(e.short || e.title, 18), type: EVTYPES.includes(e.type) ? e.type : '' })).filter((e) => !isNaN(e.t)).sort((a, b) => a.t - b.t);
     return { located: R.located, headingKnown, headingSource, origin: R.origin, accuracyM: Math.round(Math.max(4, ...R.track.map((p) => p[4] || 0))),
       recorder: { id: 'rec', kind: 'recorder', name: 'Recorder', k: R.track.map((p) => [p[0], +p[1].toFixed(2), +p[2].toFixed(2), p[3] != null ? +p[3].toFixed(0) : 0, 'unknown', R.located ? 'MEASURED' : 'ESTIMATE']) },
       entities: ents, cameras: cams, chapters, events, limitations: (raw.limitations || []).slice(0, 12).map((x) => clean(x, 300)) };
@@ -94,11 +95,11 @@ For every person and vehicle you can see, give a track of observations (every 1�
 If a visible person is clearly the one speaking in the transcript, set speaker to that transcript speaker label (for example "Speaker A"), otherwise null.
 Also list CCTV or security cameras visible in the video (cameras_seen) with t, bearingDeg, distanceM, facingDeg if visible, and a short description.
 Split the recording into 2–6 chapters (title of 1–3 words, start, end, and a factual description of the scene and where each person stands).
-List key events with t, title, detail, a 1–2 word short name, and label ("OBSERVED"|"AI FINDING"|"ESTIMATE"|"NEEDS REVIEW"|"CANNOT DETERMINE").
+List key events with t, title, detail, a 1–2 word short name, and label ("OBSERVED"|"AI FINDING"|"ESTIMATE"|"NEEDS REVIEW"|"CANNOT DETERMINE"), and type: the incident type the event belongs to, one of "Homicide"|"Shooting or weapon"|"Sexual offence"|"Abduction"|"Robbery"|"Assault"|"Traffic"|"Theft"|"Disturbance"|"Police interaction" or "" when it is not part of an offence. Use Homicide only when a person appears to have been killed; never decide whether it is murder.
 List limitations (lighting, focus, people out of frame, distance uncertainty, etc.).
 Answer ONLY with JSON: {"people":[{"label":string,"speaker":string|null,"description":string,"track":[{"t":"MM:SS","bearingDeg":n,"distanceM":n,"facingDeg":n,"pose":string,"status":string}]}],
 "vehicles":[{"label":string,"description":string,"track":[...same fields...]}],"cameras_seen":[{"t":"MM:SS","bearingDeg":n,"distanceM":n,"facingDeg":n|null,"description":string}],
-"chapters":[{"title":string,"start":"MM:SS","end":"MM:SS","description":string}],"events":[{"t":"MM:SS","title":string,"short":string,"detail":string,"label":string}],"limitations":[string]}.
+"chapters":[{"title":string,"start":"MM:SS","end":"MM:SS","description":string}],"events":[{"t":"MM:SS","title":string,"short":string,"detail":string,"label":string,"type":string}],"limitations":[string]}.
 DATA: ${JSON.stringify({ transcript: (ev.transcript || []).slice(0, 400).map((x) => ({ t: x.startTime || x.timestamp, speaker: x.voiceId || x.speaker, text: String(x.text || '').slice(0, 300) })), sounds: (ev.soundEvents || []).slice(0, 100).map((s) => ({ t: s.time, label: s.label || s.type })) }).slice(0, 60000)}`;
 
   /** Streets and building outlines around the incident from OpenStreetMap, in the same local metres as the reconstruction. */

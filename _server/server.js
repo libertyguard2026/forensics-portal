@@ -412,6 +412,8 @@ const ai = require('./ai')(E);
 const afia = require('./afia')({ E, putJSON, getJSON, clean, send, readBody, audit, PORTAL, ai, cases, limited });
 const cctv = require('./cctv')({ putJSON, getJSON, store, BUCKET, seal, open, sha, rid, clean, send, readBody, audit, PORTAL, ai, cases, afia });
 const reports = require('./reports')({ putJSON, getJSON, sha, clean, send, readBody, audit, auditList, PORTAL, ai, cases, afia, cctv });
+const appeals = require('./appeals')({ putJSON, getJSON, store, BUCKET, rid, clean, send, readBody, audit, PORTAL, inv, bridge: cases.bridge });
+const testmode = require('./testmode')({ E, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, clientIp, limited, PORTAL });
 
 async function adminInvestigators(req, res) {
   if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' });
@@ -438,6 +440,16 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
     if (req.method === 'POST' && url.pathname === '/api/applications') return await submit(req, res);
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
+    if (parts[0] === 'api' && parts[1] === 'inv' && req.method !== 'OPTIONS' && (testmode.owns(req) || testmode.isTestEnter(parts.slice(2)))) {
+      if (limited('test:' + clientIp(req), 3000, 900e3)) return send(res, 429, { error: 'Too many requests' });
+      return await testmode.route(req, res, parts.slice(2));
+    }
+    if (parts[0] === 'api' && parts[1] === 'inv' && parts[2] === 'appeals' && req.method !== 'OPTIONS') {
+      if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
+      if (limited('appeals:' + clientIp(req), 600, 900e3)) return send(res, 429, { error: 'Too many requests' });
+      const s = await inv.session(req); if (!s) return send(res, 401, { error: 'Signed out' }, req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {});
+      return await appeals.route(req, res, parts.slice(2), s);
+    }
     if (parts[0] === 'api' && parts[1] === 'inv' && (parts[2] === 'cases' || parts[2] === 'index') && req.method !== 'OPTIONS') {
       if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
       if (limited('cases:' + clientIp(req), 3000, 900e3)) return send(res, 429, { error: 'Too many requests' });
@@ -446,6 +458,7 @@ const server = http.createServer(async (req, res) => {
     if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'cases') { if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' }); return await cases.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'test-mode' && req.method === 'POST') { if (!isAdmin(req)) return send(res, 401, { error: 'unauthorized' }); return await testmode.admin(req, res); }
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
     if (parts[0] === 'api' && parts[1] === 'grant') return await grant(req, res, ['x'].concat(parts.slice(2)));
     if (req.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/review')) {
