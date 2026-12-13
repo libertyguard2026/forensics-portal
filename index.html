@@ -890,6 +890,7 @@ body.ws-on>header,body.ws-on>footer{display:none}
 .has-pill>button.on{background:none!important;box-shadow:none!important}
 .sk-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:rgba(185,168,255,.12);box-shadow:inset 0 0 0 1px rgba(185,168,255,.3);pointer-events:none;z-index:0;transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),opacity .2s}
 @media (prefers-reduced-motion:reduce){.sk-pill{transition:none}}
+.pg-fx{transition:opacity .25s ease-in-out,transform .25s ease-in-out}.pg-out{opacity:0;transform:translateY(-5px)}.pg-pre{opacity:0;transform:translateY(5px);transition:none!important}
 </style>
 <div class="tm-ban" id="tm-ban" hidden><b>TEST MODE</b>Sample data only. Nothing here is a real case or a real member's recording.<button type="button" id="tm-leave">Leave test mode ›</button></div>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me"><span id="ws-who"></span><button type="button" id="ws-out">Sign out</button></div></div>
@@ -1155,7 +1156,9 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
   window.addEventListener('hashchange',function(){if(location.hash.indexOf('#workspace')!==0){document.body.classList.remove('ws-on');stopPlayer()}});
   $('tm-leave').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');$('tm-ban').hidden=true;location.hash=''})});
   $('ws-out').addEventListener('click',function(){stopPlayer();post('logout').then(function(){clearInterval(idle);document.body.classList.remove('ws-on');location.hash='#signin'})});
-  [].forEach.call($('ws-nav').children,function(b){b.addEventListener('click',function(){wsTab(b.getAttribute('data-t'))})});
+  function fadeSwap(el,fn){if(!el||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){fn();return}var id=el._fs=(el._fs||0)+1;el.classList.add('pg-fx','pg-out');
+    setTimeout(function(){if(el._fs!==id)return;try{fn()}finally{el.classList.remove('pg-out');el.classList.add('pg-pre');void el.offsetWidth;el.classList.remove('pg-pre')}},250)}
+  [].forEach.call($('ws-nav').children,function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');[].forEach.call($('ws-nav').children,function(x){x.classList.toggle('on',x===b)});fadeSwap($('ws-main'),function(){wsTab(t)})})});
   function wsTab(t){WS.tab=t;stopPanel();stopPlayer();[].forEach.call($('ws-nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
     clearTimeout(RQT);if(t==='cases')return caseList();
     if(t==='requests')return requestsView();
@@ -1564,7 +1567,7 @@ function lgQRsvg(text,px){var M=lgQR(text),N=M.length,q=4,s='<svg xmlns="http://
       var segBtns=$('ws-seg').children;
       function show(p){stopPanel();[].forEach.call(segBtns,function(b){b.classList.toggle('on',b.getAttribute('data-p')===p)});var hp=$('ws-panel');
         if(p==='timeline')timeline(ev);else if(p==='rpb')openRPB(c,ref,ev,hp);else if(p==='cctv')openCCTV(c,hp);else openReport(c,hp)}
-      [].forEach.call(segBtns,function(b){b.onclick=function(){show(b.getAttribute('data-p'))}});
+      [].forEach.call(segBtns,function(b){b.onclick=function(){var p=b.getAttribute('data-p');[].forEach.call(segBtns,function(x){x.classList.toggle('on',x===b)});fadeSwap($('ws-panel'),function(){show(p)})}});
       show(tab||'timeline');
     });
   }
