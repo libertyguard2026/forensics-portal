@@ -414,6 +414,7 @@ const cctv = require('./cctv')({ putJSON, getJSON, store, BUCKET, seal, open, sh
 const reports = require('./reports')({ putJSON, getJSON, sha, clean, send, readBody, audit, auditList, PORTAL, ai, cases, afia, cctv });
 const appeals = require('./appeals')({ putJSON, getJSON, store, BUCKET, rid, clean, send, readBody, audit, PORTAL, inv, bridge: cases.bridge });
 const testmode = require('./testmode')({ E, store, BUCKET, seal, open, sha, rid, clean, send, readBody, parseMultipart, sniff, clientIp, limited, PORTAL });
+const invites = require('./invites')({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, clientIp, limited });
 
 async function adminInvestigators(req, res) {
   if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' });
@@ -438,6 +439,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(204, { 'access-control-allow-origin': PORTAL, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600', vary: 'Origin' }); return res.end();
     }
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
+    if (parts[0] === 'api' && parts[1] === 'invite') return await invites.route(req, res, parts.slice(2));
     if (req.method === 'POST' && url.pathname === '/api/applications') return await submit(req, res);
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
     if (parts[0] === 'api' && parts[1] === 'inv' && req.method !== 'OPTIONS' && (testmode.owns(req) || testmode.isTestEnter(parts.slice(2)))) {
@@ -459,6 +461,7 @@ const server = http.createServer(async (req, res) => {
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'cases') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await cases.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'test-mode' && req.method === 'POST') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await testmode.admin(req, res); }
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'invites') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await invites.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
     if (parts[0] === 'api' && parts[1] === 'grant') return await grant(req, res, ['x'].concat(parts.slice(2)));
     if (req.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/review')) {

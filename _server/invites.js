@@ -1,0 +1,178 @@
+'use strict';
+// Private website invitations (attorneys and law firms, nonprofits, data collection agencies).
+// The admin creates an invite for one work email; the invitee opens the link or scans its QR code,
+// receives a 6-digit code at that email (sent through EmailJS from support@libertyguardapp.com),
+// and continues to their own invite page. Invites are single use and expire after 30 days.
+const crypto = require('crypto');
+const QRCode = require('./vendor/qrcode');
+const QRLevel = require('./vendor/qrcode/QRErrorCorrectLevel');
+
+const KINDS = {
+  law: { hash: 'invite-law', label: 'Attorney or law firm' },
+  nonprofit: { hash: 'invite-nonprofit', label: 'Nonprofit' },
+  agency: { hash: 'invite-agency', label: 'Data collection agency' },
+};
+const INVITE_DAYS = 30, CODE_MIN = 10, CODE_TRIES = 5, PASS_HOURS = 24;
+const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
+
+function qrSvg(text) {
+  const q = new QRCode(-1, QRLevel.M); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 4, size = n + m * 2; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, clientIp, limited }) {
+  const SITE = (E.SITE_ORIGIN || 'https://libertyguardapp.com').replace(/\/$/, '');
+  const ORIGINS = [SITE, SITE.replace('://', '://www.')];
+  const EJ_URL = E.EMAILJS_API_URL || 'https://api.emailjs.com/api/v1.0/email/send';
+  const key = (token) => `invites/${sha(token)}.json`;
+  const now = () => Date.now();
+  const lower = (s) => clean(s, 200).toLowerCase();
+
+  function cors(req) {
+    const o = req.headers.origin;
+    return ORIGINS.includes(o) ? { 'access-control-allow-origin': o, vary: 'Origin' } : {};
+  }
+  function preflight(req, res) {
+    const o = req.headers.origin;
+    if (!ORIGINS.includes(o)) { res.writeHead(403); return res.end(); }
+    res.writeHead(204, { 'access-control-allow-origin': o, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600', vary: 'Origin' });
+    res.end();
+  }
+  async function body(req) { try { return JSON.parse((await readBody(req, 20000)).toString() || '{}'); } catch (e) { return {}; } }
+  function state(inv) {
+    if (inv.status === 'revoked') return 'revoked';
+    if (inv.status === 'registered') return 'used';
+    if (Date.parse(inv.expiresAt) < now()) return 'expired';
+    return 'ok';
+  }
+  const STATE_MSG = {
+    revoked: 'This invitation is no longer valid.',
+    used: 'This invitation has already been used.',
+    expired: 'This invitation has expired. Please ask Liberty Guard for a new one.',
+    missing: 'This invitation link is not valid. Please open the link from your invitation email or scan its QR code again.',
+  };
+  async function load(t) {
+    if (!/^[0-9a-f]{64}$/.test(String(t || ''))) return null;
+    return getJSON(key(t));
+  }
+
+  async function sendCode(inv, code) {
+    if (!E.EMAILJS_INVITE_TEMPLATE) return { ok: false, off: true };
+    const payload = {
+      service_id: E.EMAILJS_SERVICE_ID || 'service_19rfz2b',
+      template_id: E.EMAILJS_INVITE_TEMPLATE,
+      user_id: E.EMAILJS_PUBLIC_KEY || 'yOhoE0_-spxnpeLIA',
+      template_params: { to_email: inv.email, code, minutes: String(CODE_MIN), invite_type: KINDS[inv.kind].label },
+    };
+    if (E.EMAILJS_PRIVATE_KEY) payload.accessToken = E.EMAILJS_PRIVATE_KEY;
+    try {
+      const r = await fetch(EJ_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(15000) });
+      if (!r.ok) { console.error(new Date().toISOString(), 'invite email failed', r.status, (await r.text()).slice(0, 200)); return { ok: false }; }
+      return { ok: true };
+    } catch (e) { console.error(new Date().toISOString(), 'invite email failed', e.message); return { ok: false }; }
+  }
+
+  // ---------- public routes (called from libertyguardapp.com) ----------
+  async function route(req, res, parts) {
+    if (req.method === 'OPTIONS') return preflight(req, res);
+    const H = cors(req);
+    if (req.method !== 'POST' || !H['access-control-allow-origin']) return send(res, 403, { error: 'forbidden' });
+    const ip = clientIp(req);
+    if (limited('invite:' + ip, 120, 900e3)) return send(res, 429, { error: 'Too many requests. Please wait a few minutes and try again.' }, H);
+    const b = await body(req); const t = String(b.t || '');
+    const inv = await load(t);
+    if (!inv) return send(res, 404, { error: STATE_MSG.missing }, H);
+    const st = state(inv);
+    const action = parts[0];
+
+    if (action === 'check') {
+      if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st], kind: inv.kind, page: KINDS[inv.kind].hash }, H);
+      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash }, H);
+    }
+    if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st] }, H);
+
+    if (action === 'send') {
+      const email = lower(b.email);
+      if (!EMAIL_RE.test(email)) return send(res, 400, { error: 'Please enter your work email.' }, H);
+      if (email !== inv.email) return send(res, 403, { error: 'This invitation was sent to a different email address. Please use the work email your invitation was sent to.' }, H);
+      if (inv.code && now() - Date.parse(inv.code.sentAt) < 30e3) return send(res, 429, { error: 'A code was just sent. Please wait 30 seconds before asking for another.' }, H);
+      if (limited('invsend:' + sha(t), 6, 3600e3)) return send(res, 429, { error: 'Too many codes requested. Please try again in an hour.' }, H);
+      const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
+      const r = await sendCode(inv, code);
+      if (!r.ok) return send(res, r.off ? 503 : 502, { error: r.off ? 'Invitation emails are not switched on yet. Please try again later.' : "We couldn't send the email just now. Please try again in a moment." }, H);
+      inv.code = { h: sha(t + ':' + code), exp: new Date(now() + CODE_MIN * 60e3).toISOString(), tries: 0, sentAt: new Date().toISOString() };
+      inv.events = (inv.events || []).concat({ at: inv.code.sentAt, what: 'code_sent' }).slice(-50);
+      await putJSON(key(t), inv);
+      return send(res, 200, { ok: true, minutes: CODE_MIN }, H);
+    }
+
+    if (action === 'verify') {
+      const code = String(b.code || '').replace(/\D/g, '');
+      if (!/^\d{6}$/.test(code)) return send(res, 400, { error: 'Enter the 6-digit code from your email.' }, H);
+      if (!inv.code) return send(res, 400, { error: 'Please ask for a code first.' }, H);
+      if (Date.parse(inv.code.exp) < now()) return send(res, 400, { error: 'This code has expired. Please ask for a new code.' }, H);
+      if (inv.code.tries >= CODE_TRIES) return send(res, 400, { error: 'Too many wrong codes. Please ask for a new code.' }, H);
+      const ok = crypto.timingSafeEqual(Buffer.from(sha(t + ':' + code)), Buffer.from(inv.code.h));
+      if (!ok) {
+        inv.code.tries += 1; await putJSON(key(t), inv);
+        const left = CODE_TRIES - inv.code.tries;
+        return send(res, 400, { error: left > 0 ? `That code isn't right. Please check your email and try again.` : 'Too many wrong codes. Please ask for a new code.' }, H);
+      }
+      const pass = rid(32);
+      inv.code = null; inv.status = 'verified'; inv.verifiedAt = inv.verifiedAt || new Date().toISOString();
+      inv.pass = { h: sha(pass), exp: new Date(now() + PASS_HOURS * 3600e3).toISOString() };
+      inv.events = (inv.events || []).concat({ at: new Date().toISOString(), what: 'email_confirmed' }).slice(-50);
+      await putJSON(key(t), inv);
+      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash, pass }, H);
+    }
+
+    if (action === 'register') {
+      if (inv.kind === 'law') return send(res, 404, { error: 'not found' }, H);
+      if (!inv.pass || Date.parse(inv.pass.exp) < now() || !/^[0-9a-f]{64}$/.test(String(b.pass || '')) || sha(b.pass) !== inv.pass.h)
+        return send(res, 401, { error: 'Please confirm your work email again to register.' }, H);
+      const f = b.fields || {};
+      const reg = { organization: clean(f.organization, 200), type: KINDS[inv.kind].label, country: clean(f.country, 80), area: clean(f.area, 200), contact: clean(f.contact, 200), email: inv.email, foundingPrice: true, registeredAt: new Date().toISOString() };
+      if (!reg.organization || !reg.country || !reg.area || !reg.contact) return send(res, 400, { error: 'Please fill in every field.' }, H);
+      inv.registration = reg; inv.status = 'registered'; inv.pass = null;
+      inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
+      await putJSON(key(t), inv);
+      return send(res, 200, { ok: true }, H);
+    }
+    return send(res, 404, { error: 'not found' }, H);
+  }
+
+  // ---------- admin routes ----------
+  async function list() {
+    const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
+    const out = [];
+    for (const k of keys) {
+      const i = await getJSON(k); if (!i) continue;
+      out.push({ id: i.id, kind: i.kind, type: KINDS[i.kind].label, email: i.email, note: i.note || '', createdAt: i.createdAt, expiresAt: i.expiresAt,
+        status: state(i) === 'expired' ? 'expired' : i.status, verifiedAt: i.verifiedAt || null, registration: i.registration || null });
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+  async function admin(req, res, parts) {
+    if (req.method === 'GET' && parts.length === 0) return send(res, 200, await list());
+    if (req.method === 'POST' && parts.length === 0) {
+      const b = await body(req);
+      const kind = KINDS[b.kind] ? b.kind : ''; const email = lower(b.email);
+      if (!kind) return send(res, 400, { error: 'Choose who the invitation is for.' });
+      if (!EMAIL_RE.test(email)) return send(res, 400, { error: 'Enter their work email.' });
+      const token = rid(32); const id = sha(token).slice(0, 12);
+      const inv = { id, kind, email, note: clean(b.note, 200), createdAt: new Date().toISOString(), expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [] };
+      await putJSON(key(token), inv);
+      const url = `${SITE}/?invite=${token}#${KINDS[kind].hash}`;
+      return send(res, 200, { id, url, qr: qrSvg(url), expiresAt: inv.expiresAt, type: KINDS[kind].label, email, emailReady: !!E.EMAILJS_INVITE_TEMPLATE });
+    }
+    if (req.method === 'POST' && parts.length === 2 && parts[1] === 'revoke' && /^[0-9a-f]{12}$/.test(parts[0])) {
+      const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
+      for (const k of keys) { const i = await getJSON(k); if (i && i.id === parts[0]) { i.status = 'revoked'; i.code = null; i.pass = null; await putJSON(k, i); return send(res, 200, { ok: true }); } }
+      return send(res, 404, { error: 'not found' });
+    }
+    return send(res, 404, { error: 'not found' });
+  }
+  return { route, admin, qrSvg, emailReady: () => !!E.EMAILJS_INVITE_TEMPLATE };
+};
