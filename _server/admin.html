@@ -1,47 +1,137 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>DFIP verification admin</title>
+<title>Liberty Guard admin</title>
 <style>
-:root{--bg:#000;--panel:#0b0a12;--line:#2a2640;--fg:#fff;--text:#ececf3;--muted:#a9a6bd;--faint:#6f6b88;--lav:#b9a8ff;--lav2:#9a92c9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Arial,Helvetica,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 20px}
-h1{font-size:22px;font-weight:500;color:var(--fg);margin:0 0 4px}.k{font-size:10.5px;letter-spacing:.22em;color:var(--lav2);margin:0 0 6px}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px 20px;margin:14px 0}
-input,select,textarea{width:100%;background:#07060c;border:1px solid var(--line);border-radius:10px;color:var(--fg);font:14px Arial;padding:10px 12px;margin:4px 0 10px}
-button{font:13px Arial;border:1px solid var(--lav);border-radius:999px;padding:9px 16px;background:transparent;color:var(--fg);cursor:pointer}
-button.p{background:var(--lav);color:#0b0a10}button.no{border-color:#ff9c9c;color:#ffb4b4}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #15131f;font-size:13px}th{color:var(--faint);font-weight:400;font-size:11px;letter-spacing:.1em}
-tr.row{cursor:pointer}tr.row:hover td{background:#100e1a}
-.st{font-size:11px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);white-space:nowrap}
-.st.needs_review{color:#ffd59a;border-color:rgba(255,213,154,.4)}.st.approved,.st.id_approved{color:#7ee0a8;border-color:rgba(126,224,168,.4)}.st.rejected,.st.id_declined{color:#ffb4b4;border-color:rgba(255,156,156,.4)}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.g div span{display:block;font-size:10.5px;color:var(--faint);letter-spacing:.08em}
-.docs button{margin:4px 6px 4px 0}.log{font-size:12px;color:var(--muted);max-height:260px;overflow:auto}.log div{padding:4px 0;border-bottom:1px solid #15131f}
-.out{word-break:break-all;color:#cfc4ff;font-size:12.5px}.err{color:#ffb4b4}
-iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
-@media(max-width:700px){.g{grid-template-columns:1fr}}
+:root{--bg:#000;--panel:#0b0a12;--line:#1f1d2b;--line2:#2a2640;--fg:#fff;--text:#ececf3;--muted:#a9a6bd;--dim:#8b8899;--faint:#6f6b88;--lav:#b9a8ff;--lav2:#9a92c9;--ok:#7ee0a8;--warn:#ffd59a;--bad:#ffb4b4;--blue:#7cc4ff}
+*{box-sizing:border-box}html{overflow-x:clip}body{margin:0;background:radial-gradient(120% 50% at 85% 0%,rgba(120,100,220,.10),rgba(0,0,0,0) 60%),var(--bg);background-attachment:fixed;color:var(--text);font:14px/1.55 Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+button,a,label{-webkit-tap-highlight-color:transparent}
+.ws-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #16141f;background:transparent}
+.ws-brand{display:flex;align-items:center;gap:10px}.ws-brand b{font-weight:400;letter-spacing:.2em;font-size:11px;color:#fff}
+.ws-me{display:flex;align-items:center;gap:18px;font-size:12px;color:var(--dim)}.ws-me button{background:none;border:0;padding:0;color:var(--dim);font:12px Arial,Helvetica,sans-serif;cursor:pointer}.ws-me button:hover{color:#fff}
+.ws-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#b9a8ff,#6f5bd8);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:10px;vertical-align:middle}
+.nav{position:relative;display:flex;gap:6px;padding:10px 28px;border-bottom:1px solid rgba(255,255,255,.05);overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav button,.seg2 button{position:relative;z-index:1;background:none;border:0;border-radius:999px;padding:7px 14px;color:var(--dim);font:12px Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap;transition:color .25s ease .05s}
+.nav button:hover{color:#fff}.nav button.on,.seg2 button.on{color:#fff}.nav .nw{font-size:8px;letter-spacing:.08em;background:var(--lav);color:#000;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.pl{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:rgba(185,168,255,.13);box-shadow:inset 0 0 0 1px rgba(185,168,255,.32);pointer-events:none;transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),top .45s,height .45s}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 28px 60px}
+.pg{transition:opacity .25s ease-in-out,transform .25s ease-in-out}.pg.out{opacity:0;transform:translateY(-5px)}.pg.pre{opacity:0;transform:translateY(5px);transition:none}
+.ph{display:flex;align-items:center;gap:12px;margin:0 0 4px}.ph h1{font-size:30px;font-weight:400;color:#fff;margin:0;letter-spacing:-.01em}.cnt{min-width:26px;height:26px;padding:0 7px;border:1px solid #3a3366;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--lav)}
+.psub{margin:0 0 18px;color:var(--dim);font-size:13.5px}
+.k{font-size:10px;letter-spacing:.22em;color:var(--lav2);margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0e0d16,#09080e);padding:18px 20px;margin:0 0 12px;position:relative}
+.r1{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:0 0 12px}.r1 .card{margin:0}
+.r2{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:0 0 12px}.r2 .card{margin:0}
+.hero{display:flex;gap:18px;align-items:center;overflow:hidden;background:radial-gradient(circle at 78% 25%,rgba(74,222,128,.16),rgba(0,0,0,0) 60%),linear-gradient(180deg,#0e0d16,#09080e)}
+.hero .e{font-size:10px;letter-spacing:.22em;color:#4ade80}.hero .e i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:7px;vertical-align:1px}
+.hero strong{display:block;font-weight:400;font-size:22px;color:#fff;margin:6px 0 4px}.hero small{display:block;font-size:12.5px;color:var(--dim);line-height:1.55}
+.ring{width:92px;height:92px;flex:none}
+.stc i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--dim)}.stc strong{display:block;font-weight:400;font-size:34px;color:#fff;margin:8px 0 0;line-height:1.1}.stc small{display:block;font-size:12px;color:var(--dim);margin-top:2px}.stc svg{display:block;margin-top:12px;width:100%;height:30px}
+.stc .okv{font-size:22px;color:var(--ok);margin-top:14px}
+input,select,textarea{width:100%;background:#07060c;border:1px solid var(--line2);border-radius:14px;color:var(--fg);font:14px Arial;padding:11px 13px;margin:5px 0 12px;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#5d5a74}input:focus,textarea:focus,select:focus{outline:0;border-color:rgba(185,168,255,.6)}
+label{font-size:12px;color:var(--dim)}
+button{font:13px Arial;border:1px solid var(--lav);border-radius:999px;padding:9px 16px;background:transparent;color:var(--fg);cursor:pointer;transition:transform .18s ease,background .2s}
+button:active{transform:scale(.97)}button.p{background:var(--lav);color:#0b0a10;border-color:var(--lav)}button.no{border-color:rgba(255,156,156,.6);color:var(--bad)}
+.go{display:inline-flex;align-items:center;gap:12px;padding:7px 7px 7px 18px}.go i{width:26px;height:26px;border-radius:50%;background:#0b0a10;color:var(--lav);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.seg2{position:relative;display:flex;gap:2px;background:#07060c;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 8px}.seg2 button{flex:1;padding:8px 6px;font-size:12px}
+.hint{font-size:12px;color:var(--dim);margin:0 0 12px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}th{text-align:left;padding:4px 14px;color:var(--faint);font-weight:400;font-size:10px;letter-spacing:.18em}
+td{text-align:left;padding:13px 14px;font-size:13px;background:#0c0b13;border-top:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:middle}
+td:first-child{border-left:1px solid var(--line);border-radius:16px 0 0 16px}td:last-child{border-right:1px solid var(--line);border-radius:0 16px 16px 0}td[colspan]{border-radius:16px;border:1px solid var(--line);color:var(--faint)}
+tr.row{cursor:pointer}tr.row:hover td{background:#12101c}
+.tblc{background:none;border:0;padding:0}
+.st{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 10px;background:#15131f;color:#a9a6bd;white-space:nowrap;border:0}
+.st.needs_review,.st.pending,.st.sent,.st.waiting{color:var(--warn)}.st.approved,.st.id_approved,.st.registered,.st.active{color:var(--ok)}.st.verified,.st.opened{color:var(--blue)}.st.rejected,.st.id_declined,.st.revoked,.st.expired,.st.suspended,.st.paused{color:var(--bad)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}.g div span{display:block;font-size:10px;color:var(--faint);letter-spacing:.12em}
+.docs button{margin:4px 6px 4px 0}.log{font-size:12px;color:var(--muted);max-height:260px;overflow:auto}.log div{padding:5px 0;border-bottom:1px solid #15131f}
+.out{word-break:break-all;color:#cfc4ff;font-size:12.5px}.err{color:var(--bad)}
+iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;background:#fff}
+.qrc{display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,rgba(185,168,255,.16),rgba(0,0,0,0) 65%),linear-gradient(180deg,#0e0d16,#09080e)}
+.qrc .k{align-self:flex-start}.qrb{background:#fff;border-radius:16px;padding:9px;width:156px;height:156px;margin:4px 0 12px}.qrb img{width:100%;height:100%;display:block}
+.qrc p.t{margin:0;font-size:13px;color:#fff}.qrc small{display:block;font-size:12px;color:var(--dim);margin:4px 0 12px}.qrc .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.qrc .empty{color:var(--faint);font-size:13px;margin:40px 0}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 4px;flex-wrap:wrap}.lh h3{font-size:19px;font-weight:400;margin:0;color:#fff}
+.flt{position:relative;display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:4px}.flt button{position:relative;z-index:1;background:none;border:0;border-radius:999px;padding:6px 13px;font-size:12px;color:var(--dim)}.flt button.on{color:#000}.flt .pl{background:#fff;box-shadow:none}
+.dot{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.04em;margin-right:12px;vertical-align:middle;flex:none}
+.who2{display:flex;align-items:center}.who2 b{font-weight:400;color:#fff;display:block}.who2 small{color:var(--dim);font-size:12px}
+.arw{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:#a9a6bd;padding:0;font-size:14px}
+.bar{height:6px;border-radius:9px;background:#15131f;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b9a8ff,#7cc4ff)}
+.login{max-width:520px;margin:60px auto}
+@media(max-width:1000px){.r1{grid-template-columns:1fr 1fr}.r1 .hero{grid-column:1/-1}.r2{grid-template-columns:1fr}}
+@media(max-width:700px){.g{grid-template-columns:1fr}.r1{grid-template-columns:1fr}.wrap,.ws-hd,.nav{padding-left:16px;padding-right:16px}.ph h1{font-size:25px}}
 [hidden]{display:none!important}
-</style></head><body><div class="wrap">
-<p class="k">LIBERTY GUARD · DFIP</p><h1>Investigator verification</h1>
-<div id="login" class="card"><label>Admin key<input id="key" type="password" autocomplete="off"></label><p id="kcount" style="margin:-4px 0 10px;font-size:12px;color:#8b8899">0 characters. The admin key has 48.</p><button class="p" id="go">Sign in</button> <span id="lerr" class="err"></span></div>
-<div id="app" hidden>
- <div class="card"><table><thead><tr><th>SUBMITTED</th><th>NAME</th><th>AGENCY</th><th>COUNTRY</th><th>ID CHECK</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
+</style></head><body>
+<div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me" id="me" hidden><span>Administrator · Liberty Guard<span class="ws-av" aria-hidden="true">LG</span></span><button type="button" id="out">Sign out</button></div></div>
+<div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
+<div class="wrap">
+<div id="login" class="card login"><p class="k">LIBERTY GUARD · ADMIN</p><label>Admin key<input id="key" type="password" autocomplete="off"></label><p id="kcount" style="margin:-4px 0 12px;font-size:12px;color:#8b8899">0 characters. The admin key has 48.</p><button class="p go" id="go">Sign in <i>›</i></button> <span id="lerr" class="err"></span></div>
+<div id="app" hidden><div class="pg" id="pg">
+
+<section data-p="apps">
+ <div class="ph"><h1>Applications</h1><span class="cnt" id="a-n">0</span></div><p class="psub">Investigator applications to the Digital Forensic Intelligence Portal.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="a-ring"></svg><div><span class="e"><i></i>APPROVED</span><strong id="a-h">No applications yet</strong><small id="a-hs">Approved investigators can sign in to the portal.</small></div></div>
+  <div class="card stc"><i>NEEDS REVIEW</i><strong id="a-r">0</strong><small>waiting for a decision</small></div>
+  <div class="card stc"><i>REJECTED</i><strong id="a-x">0</strong><small>not approved</small></div></div>
+ <table><thead><tr><th>SUBMITTED</th><th>NAME</th><th>AGENCY</th><th>COUNTRY</th><th>ID CHECK</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table>
  <div id="detail" class="card" hidden></div>
- <div class="card"><p class="k">CASE REQUESTS (LEGAL AUTHORIZATION)</p><table><thead><tr><th>SUBMITTED</th><th>CASE</th><th>INVESTIGATOR</th><th>LEGAL BASIS</th><th>STATUS</th></tr></thead><tbody id="cases"></tbody></table><div id="case" hidden style="margin-top:14px"></div></div>
- <div class="card"><p class="k">WEBSITE INVITATIONS</p><p style="margin:0 0 12px;color:#8b8899;font-size:13px">Invite an attorney or law firm, a nonprofit or a data collection agency. They scan the QR code or open the link, confirm their work email with a 6-digit code, and reach their own invite page. Each invitation works once and expires after 30 days.</p>
-  <div class="g" style="align-items:end"><label>Invitation for<select id="iv-kind"><option value="law">Attorney or law firm</option><option value="nonprofit">Nonprofit</option><option value="agency">Data collection agency</option></select></label><label>Their work email<input id="iv-email" type="email" autocomplete="off" placeholder="name@organization.org"></label></div>
-  <label>Note for yourself (optional)<input id="iv-note" maxlength="200" placeholder="For example, the firm's name"></label>
-  <button class="p" id="iv-go">Create invitation</button> <span id="iv-err" class="err" style="font-size:13px;margin-left:8px"></span>
-  <div id="iv-new" hidden style="margin-top:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><img id="iv-qr" alt="Invitation QR code" style="width:150px;height:150px;border-radius:12px;background:#fff"><div style="flex:1;min-width:220px"><p class="k" id="iv-for"></p><p class="out" id="iv-url"></p><button id="iv-copy">Copy link</button> <a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR code</button></a><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div>
-  <table style="margin-top:14px"><thead><tr><th>CREATED</th><th>FOR</th><th>WORK EMAIL</th><th>STATUS</th><th>EXPIRES</th><th></th></tr></thead><tbody id="iv-rows"></tbody></table></div>
- <div class="card"><p class="k">TEST MODE</p><p style="margin:0 0 12px;color:#8b8899;font-size:13px">Try every part of the forensics portal with sample cases and a sample recording. Test data is kept apart from real cases and real investigators.</p><button class="p" id="tm-open">Open test mode</button> <button id="tm-reset">Reset test data</button> <span id="tm-msg" style="font-size:13px;color:#8b8899;margin-left:8px"></span></div>
- <div class="card"><p class="k">INVESTIGATOR ACCOUNTS AND DEVICES</p><table><thead><tr><th>NAME</th><th>AGENCY</th><th>STATUS</th><th>DEVICES</th><th></th></tr></thead><tbody id="inv"></tbody></table></div>
-</div>
+</section>
+
+<section data-p="cases" hidden>
+ <div class="ph"><h1>Case requests</h1><span class="cnt" id="c-n">0</span></div><p class="psub">Legal authorizations investigators have sent for access to evidence.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="c-ring"></svg><div><span class="e"><i></i>ACCESS OPEN</span><strong id="c-h">No case requests yet</strong><small id="c-hs">Approved requests give access until their end date.</small></div></div>
+  <div class="card stc"><i>NEEDS REVIEW</i><strong id="c-r">0</strong><small>unclear legal basis</small></div>
+  <div class="card stc"><i>ENDED</i><strong id="c-x">0</strong><small>rejected, revoked or expired</small></div></div>
+ <table><thead><tr><th>SUBMITTED</th><th>CASE</th><th>INVESTIGATOR</th><th>LEGAL BASIS</th><th>STATUS</th></tr></thead><tbody id="cases"></tbody></table>
+ <div id="case" class="card" hidden style="margin-top:6px"></div>
+</section>
+
+<section data-p="inv" hidden>
+ <div class="ph"><h1>Invitations</h1><span class="cnt" id="i-n">0</span></div><p class="psub">Private invitations to Liberty Guard. Each works once and expires after 30 days.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="i-ring"></svg><div><span class="e"><i></i>JOINED</span><strong id="i-h">No invitations yet</strong><small id="i-hs">Create your first invitation below.</small></div></div>
+  <div class="card stc"><i>WAITING</i><strong id="i-w">0</strong><small>not opened yet</small><svg viewBox="0 0 100 30" preserveAspectRatio="none" id="i-sp"></svg></div>
+  <div class="card stc"><i>CODE EMAILS</i><strong class="okv" id="i-mail">Working</strong><small id="i-mails">codes sent from support@</small></div></div>
+ <div class="r2"><div class="card"><p class="k">NEW INVITATION</p>
+   <div class="seg2" id="iv-seg"><button type="button" data-k="personal">Personal</button><button type="button" data-k="family">Family</button><button type="button" data-k="law">Attorney</button><button type="button" data-k="nonprofit" class="on">Nonprofit</button><button type="button" data-k="agency">Data agency</button></div>
+   <input type="hidden" id="iv-kind" value="nonprofit"><p class="hint" id="iv-hint">They confirm their work email with a 6-digit code.</p>
+   <label id="iv-elab">Their work email</label><input id="iv-email" type="email" autocomplete="off" placeholder="name@organization.org">
+   <label>Note for yourself (optional)</label><input id="iv-note" maxlength="200" placeholder="For example, the organisation's name">
+   <button class="p go" id="iv-go">Create invitation <i>›</i></button> <span id="iv-err" class="err" style="font-size:13px;margin-left:8px"></span></div>
+  <div class="card qrc"><p class="k">LATEST INVITATION</p><p class="empty" id="iv-empty">Your new invitation's QR code will appear here.</p>
+   <div id="iv-new" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="iv-qr" alt="Invitation QR code"></div><p class="t" id="iv-for"></p><small id="iv-exp"></small><p class="out" id="iv-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="iv-copy">Copy link</button><a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR</button></a></div><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div></div>
+ <div class="lh"><h3>All invitations</h3><div class="flt" id="iv-flt"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="waiting">Waiting</button><button type="button" data-f="joined">Joined</button><button type="button" data-f="ended">Ended</button></div></div>
+ <table><tbody id="iv-rows"></tbody></table>
+</section>
+
+<section data-p="ref" hidden>
+ <div class="ph"><h1>Referrals</h1><span class="cnt" id="r-n">0</span></div><p class="psub">How each nonprofit's QR code and invitation link reach their community. Totals only, never personal details.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="r-ring"></svg><div><span class="e"><i></i>STARTED</span><strong id="r-h">No visits yet</strong><small id="r-hs">Visitors who tapped to get the Liberty Guard app.</small></div></div>
+  <div class="card stc"><i>QR CODE SCANS</i><strong id="r-q">0</strong><small>visits that came from a scan</small><svg viewBox="0 0 100 30" preserveAspectRatio="none" id="r-qs"></svg></div>
+  <div class="card stc"><i>LINK VISITS</i><strong id="r-l">0</strong><small>visits from the invitation link</small><svg viewBox="0 0 100 30" preserveAspectRatio="none" id="r-ls"></svg></div></div>
+ <table><thead><tr><th>NONPROFIT</th><th>SCANS</th><th>LINK</th><th>STARTED</th><th>APPROVED</th><th>REACH</th><th></th></tr></thead><tbody id="r-rows"></tbody></table>
+ <div class="r2" style="grid-template-columns:1fr 1fr;margin-top:6px">
+  <div class="card qrc" id="r-sel"><p class="k" id="r-selk">NONPROFIT CODE</p><p class="empty" id="r-empty">Choose a nonprofit to see its QR code.</p>
+   <div id="r-box" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="r-qr" alt="Nonprofit QR code"></div><p class="t">One permanent code for all their flyers</p><small id="r-meta"></small><p class="out" id="r-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="r-copy">Copy link</button><a id="r-dl" download="liberty-guard-qr.png"><button type="button">Download QR</button></a><button type="button" id="r-act" class="no">Pause link</button></div></div></div>
+  <div class="card"><p class="k">ADD A NONPROFIT</p><label>Organisation name</label><input id="r-name" maxlength="120" placeholder="Registered nonprofit"><label>City and country</label><input id="r-city" maxlength="120" placeholder="For example, Phoenix, AZ"><button class="p go" id="r-go">Create QR code <i>›</i></button> <span id="r-err" class="err" style="font-size:13px;margin-left:8px"></span><p class="hint" style="margin-top:12px" id="r-next"></p></div></div>
+ <p class="hint">Approved accounts will show here once the Liberty Guard app passes on the nonprofit's code during sign-up.</p>
+</section>
+
+<section data-p="people" hidden>
+ <div class="ph"><h1>Investigators</h1><span class="cnt" id="p-n">0</span></div><p class="psub">Investigator accounts and the devices they sign in from.</p>
+ <table><thead><tr><th>NAME</th><th>AGENCY</th><th>STATUS</th><th>DEVICES</th><th></th></tr></thead><tbody id="inv"></tbody></table>
+</section>
+
+<section data-p="test" hidden>
+ <div class="ph"><h1>Test mode</h1></div><p class="psub">Try every part of the forensics portal with sample cases and a sample recording.</p>
+ <div class="card"><p class="k">TEST MODE</p><p style="margin:0 0 14px;color:#8b8899;font-size:13px">Test data is kept apart from real cases and real investigators.</p><button class="p go" id="tm-open">Open test mode <i>›</i></button> <button id="tm-reset">Reset test data</button> <span id="tm-msg" style="font-size:13px;color:#8b8899;margin-left:8px"></span></div>
+</section>
+
+</div></div></div>
 <script>
 var KEY=sessionStorage.getItem('dfipk')||'';
 function api(p,o){o=o||{};o.headers=Object.assign({authorization:'Bearer '+KEY},o.headers||{});return fetch(p,o)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function start(){var LE=document.getElementById('lerr');api('/api/admin/applications').then(function(r){if(r.status===401){var e=new Error('key');e.k=1;throw e}if(!r.ok){var e2=new Error('code');e2.c=r.status;throw e2}return r.json()}).then(function(list){if(!Array.isArray(list))list=[];LE.textContent='';
-  document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;
+  document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;document.getElementById('me').hidden=false;document.getElementById('nav').hidden=false;aStats(list);if(window._navInit)_navInit();
   document.getElementById('rows').innerHTML=list.map(function(a){return '<tr class="row" data-id="'+esc(a.id)+'"><td>'+esc(String(a.createdAt||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.agency)+'</td><td>'+esc(String(a.jurisdiction||'').toUpperCase())+'</td><td>'+esc(a.didit||'—')+'</td><td><span class="st '+esc(a.status)+'">'+esc(a.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="6">No applications yet.</td></tr>';
   [].forEach.call(document.querySelectorAll('tr.row'),function(t){t.onclick=function(){detail(t.getAttribute('data-id'))}});
  }).catch(function(e){if(!KEY){LE.textContent='';return}if(e&&e.k){sessionStorage.removeItem('dfipk');LE.textContent='Wrong key.';return}if(e&&e.c===429){LE.textContent='Too many tries. Please wait 15 minutes and try again.';return}if(e&&e.c){LE.textContent='The server had a problem (code '+e.c+'). Your key may be right.';return}if(!document.getElementById('app').hidden){LE.textContent='';return}LE.textContent='Could not connect. Check your internet and try again.'})}
@@ -65,14 +155,14 @@ function detail(id){api('/api/admin/applications/'+id).then(function(r){return r
  document.getElementById('gg').onclick=function(){api('/api/admin/applications/'+id+'/grants',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({grantee:document.getElementById('gn').value,email:document.getElementById('ge').value,role:document.getElementById('gr').value,hours:document.getElementById('gh').value,reason:document.getElementById('gw').value})}).then(function(r){return r.json()}).then(function(j){document.getElementById('gout').textContent=j.url?('Send this private link to the attorney (valid until '+j.expiresAt.replace('T',' ').slice(0,16)+' UTC): '+j.url):(j.error||'Could not create the link.')})};
  el.scrollIntoView({behavior:'smooth'});})}
 function invs(){api('/api/admin/investigators').then(function(r){return r.ok?r.json():[]}).then(function(list){
-  document.getElementById('inv').innerHTML=list.map(function(a){return '<tr><td>'+esc(a.name)+'<br><span style="color:#6f6b88">'+esc(a.email)+'</span></td><td>'+esc(a.agency)+'</td><td><span class="st '+(a.status==='active'?'approved':'rejected')+'">'+esc(a.status)+'</span></td><td>'+
+  document.getElementById('p-n').textContent=list.length;document.getElementById('inv').innerHTML=list.map(function(a){return '<tr><td>'+esc(a.name)+'<br><span style="color:#6f6b88">'+esc(a.email)+'</span></td><td>'+esc(a.agency)+'</td><td><span class="st '+(a.status==='active'?'approved':'rejected')+'">'+esc(a.status)+'</span></td><td>'+
    a.devices.map(function(d){return '<div style="margin:3px 0">'+esc(d.label)+' · '+(d.approved?'<span style="color:#7ee0a8">approved</span>':'<span style="color:#ffd59a">waiting</span> <button data-e="'+esc(a.email)+'" data-d="'+esc(d.id)+'" data-a="approve_device">Approve</button>')+' <button class="no" data-e="'+esc(a.email)+'" data-d="'+esc(d.id)+'" data-a="remove_device">Remove</button></div>'}).join('')+
    '</td><td><button class="no" data-e="'+esc(a.email)+'" data-a="'+(a.status==='active'?'suspend':'reactivate')+'">'+(a.status==='active'?'Suspend':'Reactivate')+'</button></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6f6b88">No investigator accounts yet.</td></tr>';
   [].forEach.call(document.querySelectorAll('#inv button'),function(b){b.onclick=function(){var act=b.getAttribute('data-a');if((act==='remove_device'||act==='suspend')&&!confirm(act==='suspend'?'Suspend this investigator and end their session now?':'Remove this device from the account?'))return;
    api('/api/admin/investigators',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:b.getAttribute('data-e'),device:b.getAttribute('data-d'),action:act})}).then(invs)}});
  })}
 function cases(){api('/api/admin/cases').then(function(r){return r.ok?r.json():[]}).then(function(list){
-  document.getElementById('cases').innerHTML=list.map(function(c){return '<tr class="row" data-c="'+esc(c.id)+'"><td>'+esc(c.createdAt.slice(0,16).replace('T',' '))+'</td><td>'+esc(c.caseNumber)+'</td><td>'+esc(c.investigator)+'<br><span style="color:#6f6b88">'+esc(c.agency)+'</span></td><td>'+esc(c.legalBasis)+'</td><td><span class="st '+esc(c.status)+'">'+esc(c.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6f6b88">No case requests yet.</td></tr>';
+  cStats(list);document.getElementById('cases').innerHTML=list.map(function(c){return '<tr class="row" data-c="'+esc(c.id)+'"><td>'+esc(c.createdAt.slice(0,16).replace('T',' '))+'</td><td>'+esc(c.caseNumber)+'</td><td>'+esc(c.investigator)+'<br><span style="color:#6f6b88">'+esc(c.agency)+'</span></td><td>'+esc(c.legalBasis)+'</td><td><span class="st '+esc(c.status)+'">'+esc(c.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="5" style="color:#6f6b88">No case requests yet.</td></tr>';
   [].forEach.call(document.querySelectorAll('#cases tr.row'),function(t){t.onclick=function(){caseDetail(t.getAttribute('data-c'))}});})}
 function caseDetail(id){api('/api/admin/cases/'+id).then(function(r){return r.json()}).then(function(d){var c=d.case,v=c.review||{},el=document.getElementById('case');el.hidden=false;
   el.innerHTML='<p class="k">CASE REQUEST '+esc(c.id)+' · '+esc(c.status.toUpperCase())+'</p><div class="g">'+
@@ -87,19 +177,86 @@ function caseDetail(id){api('/api/admin/cases/'+id).then(function(r){return r.js
   function dec(v){api('/api/admin/cases/'+id+'/decision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({decision:v,note:document.getElementById('cnote').value,notify:document.getElementById('cquiet').checked?'no':'yes'})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);caseDetail(id);cases()})}
   document.getElementById('capp').onclick=function(){dec('approved')};document.getElementById('crej').onclick=function(){dec('rejected')};document.getElementById('crev').onclick=function(){if(confirm('Revoke this investigator\'s access for this case now?'))dec('revoked')};
  })}
-function ivList(){api('/api/admin/invites').then(function(r){return r.ok?r.json():[]}).then(function(list){var L={sent:'Waiting',verified:'Email confirmed',registered:'Registered',revoked:'Cancelled',expired:'Expired'};
-  document.getElementById('iv-rows').innerHTML=list.map(function(i){return '<tr><td>'+esc(String(i.createdAt).slice(0,10))+'</td><td>'+esc(i.type)+(i.note?'<br><small style="color:#8b8899">'+esc(i.note)+'</small>':'')+'</td><td>'+esc(i.email)+'</td><td><span class="st'+(i.status==='registered'||i.status==='verified'?' approved':i.status==='revoked'||i.status==='expired'?' rejected':'')+'">'+esc(L[i.status]||i.status)+'</span>'+(i.registration?'<br><small style="color:#8b8899">'+esc(i.registration.organization)+' · '+esc(i.registration.area)+'</small>':'')+'</td><td>'+esc(String(i.expiresAt).slice(0,10))+'</td><td>'+(i.status==='sent'||i.status==='verified'?'<button class="no" data-rv="'+esc(i.id)+'">Cancel</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6">No invitations yet.</td></tr>';
-  [].forEach.call(document.querySelectorAll('[data-rv]'),function(b){b.onclick=function(){if(!confirm('Cancel this invitation? The link and QR code will stop working.'))return;api('/api/admin/invites/'+b.getAttribute('data-rv')+'/revoke',{method:'POST'}).then(ivList)}});})}
+var IVL=[],IVF='all';
+function ivList(){api('/api/admin/invites').then(function(r){return r.ok?r.json():[]}).then(function(list){IVL=list;ivRender();ivStats()})}
+var IVLAB={sent:'Waiting',opened:'Opened',verified:'Email confirmed',registered:'Registered',revoked:'Cancelled',expired:'Expired'};
+var IVCOL={law:['AT','rgba(124,196,255,.12)','#7cc4ff'],nonprofit:['NP','rgba(126,224,168,.12)','#7ee0a8'],agency:['DA','rgba(255,213,154,.12)','#ffd59a'],personal:['PE','rgba(185,168,255,.14)','#b9a8ff'],family:['FA','rgba(244,114,182,.12)','#f472b6']};
+function ivGroup(i){return i.status==='sent'?'waiting':(i.status==='registered'||i.status==='opened'||i.status==='verified')?'joined':'ended'}
+function ivRender(){var L=IVL.filter(function(i){return IVF==='all'||ivGroup(i)===IVF});
+  document.getElementById('iv-rows').innerHTML=L.map(function(i){var c=IVCOL[i.kind]||IVCOL.law;var title=i.registration?i.registration.organization:(i.note||i.type);
+   return '<tr><td><div class="who2"><span class="dot" style="background:'+c[1]+';color:'+c[2]+'">'+c[0]+'</span><div><b>'+esc(title)+'</b><small>'+esc(i.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(i.type)+'</td><td style="color:#8b8899">Sent '+esc(String(i.createdAt).slice(0,10))+(i.status==='sent'?'<br><small>Expires '+esc(String(i.expiresAt).slice(0,10))+'</small>':'')+'</td><td><span class="st '+esc(i.status)+'">'+esc(IVLAB[i.status]||i.status)+'</span>'+(i.registration?'<br><small style="color:#8b8899">'+esc(i.registration.area)+'</small>':'')+'</td><td style="text-align:right">'+(i.status==='sent'||i.status==='verified'||i.status==='opened'?'<button class="no" data-rv="'+esc(i.id)+'">Cancel</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="5">'+(IVL.length?'No invitations here.':'No invitations yet.')+'</td></tr>';
+  [].forEach.call(document.querySelectorAll('[data-rv]'),function(b){b.onclick=function(){if(!confirm('Cancel this invitation? The link and QR code will stop working.'))return;api('/api/admin/invites/'+b.getAttribute('data-rv')+'/revoke',{method:'POST'}).then(ivList)}});}
+function ivStats(){var n=IVL.length,j=IVL.filter(function(i){return i.status==='registered'||i.status==='opened'}).length,v=IVL.filter(function(i){return i.status==='verified'}).length,w=IVL.filter(function(i){return i.status==='sent'}).length;
+  document.getElementById('i-n').textContent=n;document.getElementById('i-w').textContent=w;ring('i-ring',n?j/n:0,n?j+'/'+n:'0');
+  document.getElementById('i-h').textContent=n?j+' of '+n+' invitation'+(n===1?'':'s'):'No invitations yet';
+  document.getElementById('i-hs').textContent=n?(w+' '+(w===1?'is':'are')+' waiting to be opened. '+v+' '+(v===1?'has':'have')+' confirmed their email.'):'Create your first invitation below.';
+  var days=[];for(var d=13;d>=0;d--){var t=new Date(Date.now()-d*864e5).toISOString().slice(0,10);days.push(IVL.filter(function(i){return String(i.createdAt).slice(0,10)===t}).length)}spark('i-sp',days,'#b9a8ff')}
 document.getElementById('iv-go').onclick=function(){var er=document.getElementById('iv-err'),btn=this;er.textContent='';btn.disabled=true;
   api('/api/admin/invites',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:document.getElementById('iv-kind').value,email:document.getElementById('iv-email').value,note:document.getElementById('iv-note').value})})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})}).then(function(j){
     var src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(j.qr);document.getElementById('iv-qr').src=src;
     document.getElementById('iv-for').textContent=(j.type+' · '+j.email).toUpperCase();document.getElementById('iv-url').textContent=j.url;
-    document.getElementById('iv-warn').hidden=!!j.emailReady;document.getElementById('iv-new').hidden=false;
+    document.getElementById('iv-warn').hidden=!!j.emailReady||/Personal|Family/.test(j.type);document.getElementById('iv-new').hidden=false;document.getElementById('iv-empty').hidden=true;document.getElementById('iv-exp').textContent='Works once · expires '+String(j.expiresAt).slice(0,10);
     var dl=document.getElementById('iv-dl');dl.href=src;dl.download='liberty-guard-invitation.svg';var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=600;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,600,600);c.toBlob(function(bl){if(bl){dl.href=URL.createObjectURL(bl);dl.download='liberty-guard-invitation.png'}},'image/png')}catch(e){}};im.src=src;
     document.getElementById('iv-email').value='';document.getElementById('iv-note').value='';ivList();})
   .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
 document.getElementById('iv-copy').onclick=function(){var b=this,t=document.getElementById('iv-url').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('iv-url'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
-var _start=start;start=function(){_start();invs();cases();ivList()};
+var _start=start;start=function(){_start();invs();cases();ivList();refList()};
+</script>
+<script>
+(function(){
+  function cube(size,thin,fill){var s=20,r=13.2,c=Math.cos(Math.PI/6),p=[],i,j,k,sw=thin?1.2:2;for(i=0;i<3;i++)for(j=0;j<3;j++)for(k=0;k<3;k++)p.push([i,j,k]);p.sort(function(a,b){return(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])});
+    var g=p.map(function(q){var x=50+(q[0]-q[1])*c*s,y=58+(q[0]+q[1]-2)*.5*s-(q[2]-1)*s;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+fill+'" stroke="#b9a6f5" stroke-width="'+sw+'"/>'}).join('');
+    return '<svg width="'+size+'" height="'+Math.round(size*1.12)+'" viewBox="0 2 100 112" aria-hidden="true" style="display:block">'+g+'</svg>'}
+  document.querySelectorAll('.cube').forEach(function(e){e.innerHTML=cube(+e.getAttribute('data-s'),false,'#000')});
+})();
+function ring(id,f,label){var el=document.getElementById(id);if(!el)return;f=Math.max(0,Math.min(1,f||0));var C=2*Math.PI*38;
+  el.innerHTML='<circle cx="46" cy="46" r="38" fill="none" stroke="#1d2a22" stroke-width="8"/>'+(f>0?'<circle cx="46" cy="46" r="38" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-f)).toFixed(1)+'" transform="rotate(-90 46 46)"/>':'')+'<text x="46" y="51" text-anchor="middle" fill="#fff" font-size="16" font-family="Arial">'+esc(label)+'</text>'}
+function spark(id,v,col){var el=document.getElementById(id);if(!el)return;var m=Math.max.apply(null,v.concat([1])),n=v.length,pts=v.map(function(x,i){return (i/(n-1)*100).toFixed(1)+' '+(27-x/m*24).toFixed(1)});
+  el.innerHTML='<path d="M'+pts.join(' L')+' L100 30 L0 30Z" fill="'+col+'" opacity=".12"/><path d="M'+pts.join(' L')+'" fill="none" stroke="'+col+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>'}
+function aStats(list){var n=list.length,ap=list.filter(function(a){return a.status==='approved'}).length,r=list.filter(function(a){return a.status==='needs_review'||a.status==='pending'}).length,x=list.filter(function(a){return a.status==='rejected'}).length;
+  document.getElementById('a-n').textContent=n;document.getElementById('a-r').textContent=r;document.getElementById('a-x').textContent=x;ring('a-ring',n?ap/n:0,n?ap+'/'+n:'0');
+  document.getElementById('a-h').textContent=n?ap+' of '+n+' application'+(n===1?'':'s'):'No applications yet'}
+function cStats(list){var n=list.length,op=list.filter(function(c){return c.status==='approved'}).length,r=list.filter(function(c){return c.status==='needs_review'}).length,x=list.filter(function(c){return /rejected|revoked|expired/.test(c.status)}).length;
+  document.getElementById('c-n').textContent=n;document.getElementById('c-r').textContent=r;document.getElementById('c-x').textContent=x;ring('c-ring',n?op/n:0,n?op+'/'+n:'0');
+  document.getElementById('c-h').textContent=n?op+' of '+n+' request'+(n===1?'':'s'):'No case requests yet'}
+/* sliding pills (same as the forensics portal) */
+function skPill(c,v){if(!c||c._pill)return;var p=document.createElement('span');p.className='pl';c.insertBefore(p,c.firstChild);c._pill=p;var first=true;
+  function mv(){var t=c.querySelector(':scope>button.on');if(!t||!t.offsetWidth){p.style.opacity='0';first=true;return}if(first)p.style.transition='none';p.style.opacity='1';p.style.left=t.offsetLeft+'px';p.style.top=t.offsetTop+'px';p.style.width=t.offsetWidth+'px';p.style.height=t.offsetHeight+'px';if(first){void p.offsetWidth;p.style.transition='';first=false}}
+  new MutationObserver(mv).observe(c,{subtree:true,attributes:true,attributeFilter:['class']});if(window.ResizeObserver)new ResizeObserver(mv).observe(c);addEventListener('resize',mv);mv();c._mv=mv}
+function fadeSwap(el,fn){var id=el._fs=(el._fs||0)+1;el.classList.add('out');setTimeout(function(){if(el._fs!==id)return;try{fn()}finally{el.classList.remove('out');el.classList.add('pre');void el.offsetWidth;el.classList.remove('pre')}},250)}
+function showView(v,quick){[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});try{sessionStorage.setItem('lgadm_v',v)}catch(e){}
+  var go=function(){[].forEach.call(document.querySelectorAll('#pg>section'),function(sec){sec.hidden=sec.getAttribute('data-p')!==v})};if(quick)go();else fadeSwap(document.getElementById('pg'),go)}
+window._navInit=function(){if(window._navDone)return;window._navDone=1;var v='apps';try{v=sessionStorage.getItem('lgadm_v')||'apps'}catch(e){}showView(v,true);skPill(document.getElementById('nav'));skPill(document.getElementById('iv-seg'));skPill(document.getElementById('iv-flt'))};
+[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.addEventListener('click',function(){if(!b.classList.contains('on'))showView(b.getAttribute('data-v'))})});
+[].forEach.call(document.querySelectorAll('#iv-seg button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#iv-seg button'),function(x){x.classList.toggle('on',x===b)});var k=b.getAttribute('data-k'),open=k==='personal'||k==='family';
+  document.getElementById('iv-kind').value=k;document.getElementById('iv-hint').textContent=open?'They open their plan page directly. No email code.':'They confirm their work email with a 6-digit code.';
+  document.getElementById('iv-elab').textContent=open?'Their email':'Their work email';document.getElementById('iv-email').placeholder=open?'name@example.com':'name@organization.org'})});
+[].forEach.call(document.querySelectorAll('#iv-flt button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#iv-flt button'),function(x){x.classList.toggle('on',x===b)});IVF=b.getAttribute('data-f');ivRender()})});
+document.getElementById('out').onclick=function(){try{sessionStorage.removeItem('dfipk');sessionStorage.removeItem('lgadm_v')}catch(e){}location.reload()};
+/* referrals */
+var REF=[],RSEL='';
+function svgToPng(svg,a,name){var src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);a.href=src;a.download=name+'.svg';var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=900;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,900,900);c.toBlob(function(bl){if(bl){a.href=URL.createObjectURL(bl);a.download=name+'.png'}},'image/png')}catch(e){}};im.src=src;return src}
+function refList(){api('/api/admin/referrals').then(function(r){return r.ok?r.json():[]}).then(function(list){REF=list;refRender();if(RSEL)refSel(RSEL)})}
+function refRender(){var n=REF.length,q=0,l=0,ap=0,u=0,mx=1,dq=[],dl=[],i;for(i=0;i<30;i++){dq.push(0);dl.push(0)}
+  REF.forEach(function(r){q+=r.qr;l+=r.link;ap+=r.app;u+=r.unique;mx=Math.max(mx,r.qr+r.link);r.days.forEach(function(d,k){dq[k]+=d.qr;dl[k]+=d.link})});
+  document.getElementById('r-n').textContent=n;document.getElementById('r-q').textContent=q;document.getElementById('r-l').textContent=l;spark('r-qs',dq,'#b9a8ff');spark('r-ls',dl,'#7cc4ff');
+  ring('r-ring',u?Math.min(1,ap/u):0,u?Math.round(Math.min(1,ap/u)*100)+'%':'0');
+  document.getElementById('r-h').textContent=u?ap+' of '+u+' visitor'+(u===1?'':'s'):'No visits yet';
+  document.getElementById('r-rows').innerHTML=REF.map(function(r){return '<tr class="row" data-r="'+esc(r.id)+'"><td><div class="who2"><span class="dot" style="background:rgba(126,224,168,.12);color:#7ee0a8">NP</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.id)+' · '+esc(r.city)+'</small></div></div></td><td>'+r.qr+'</td><td>'+r.link+'</td><td>'+r.app+'</td><td style="color:#6f6b88">—</td><td><div class="bar"><i style="width:'+Math.round((r.qr+r.link)/mx*100)+'%"></i></div></td><td style="text-align:right">'+(r.active?'<span class="st active">Active</span>':'<span class="st paused">Paused</span>')+'</td></tr>'}).join('')||'<tr><td colspan="7">No nonprofit codes yet. Add your first nonprofit below.</td></tr>';
+  [].forEach.call(document.querySelectorAll('#r-rows tr.row'),function(t){t.onclick=function(){refSel(t.getAttribute('data-r'));document.getElementById('r-sel').scrollIntoView({behavior:'smooth',block:'center'})}});
+  var nx=n+1;document.getElementById('r-next').textContent='The next code will be LG-NP-'+String(nx).padStart(3,'0')+'.'}
+function refSel(id){RSEL=id;api('/api/admin/referrals/'+id).then(function(r){return r.json()}).then(function(j){if(!j.id)return;
+  document.getElementById('r-empty').hidden=true;document.getElementById('r-box').hidden=false;document.getElementById('r-selk').textContent=(j.name+' · '+j.id).toUpperCase();
+  document.getElementById('r-qr').src=svgToPng(j.qr,document.getElementById('r-dl'),'liberty-guard-'+j.id);document.getElementById('r-url').textContent=j.linkUrl;
+  document.getElementById('r-meta').textContent=(j.active?'Link active':'Link paused')+' · created '+String(j.createdAt).slice(0,10);
+  var b=document.getElementById('r-act');b.textContent=j.active?'Pause link':'Turn link back on';b.className=j.active?'no':'';
+  b.onclick=function(){if(j.active&&!confirm('Pause this code? Visits through it will stop being counted until you turn it back on.'))return;api('/api/admin/referrals/'+j.id+'/active',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({active:!j.active})}).then(refList)};})}
+document.getElementById('r-copy').onclick=function(){var b=this,t=document.getElementById('r-url').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)},function(){})};
+document.getElementById('r-go').onclick=function(){var er=document.getElementById('r-err'),btn=this;er.textContent='';btn.disabled=true;
+  api('/api/admin/referrals',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:document.getElementById('r-name').value,city:document.getElementById('r-city').value})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})}).then(function(j){document.getElementById('r-name').value='';document.getElementById('r-city').value='';RSEL=j.id;refList()})
+  .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
 if(KEY)start();
-</script></div></body></html>
+</script>
+</body></html>

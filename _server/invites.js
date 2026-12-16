@@ -11,6 +11,8 @@ const KINDS = {
   law: { hash: 'invite-law', label: 'Attorney or law firm' },
   nonprofit: { hash: 'invite-nonprofit', label: 'Nonprofit' },
   agency: { hash: 'invite-agency', label: 'Data collection agency' },
+  personal: { hash: 'invite-personal', label: 'Personal', open: true },
+  family: { hash: 'invite-family', label: 'Family', open: true },
 };
 const INVITE_DAYS = 30, CODE_MIN = 10, CODE_TRIES = 5, PASS_HOURS = 24;
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
@@ -97,9 +99,11 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
 
     if (action === 'check') {
       if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st], kind: inv.kind, page: KINDS[inv.kind].hash }, H);
+      if (KINDS[inv.kind].open && inv.status === 'sent') { inv.status = 'opened'; inv.openedAt = new Date().toISOString(); inv.events = (inv.events || []).concat({ at: inv.openedAt, what: 'opened' }).slice(-50); await putJSON(key(t), inv); }
       return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash }, H);
     }
     if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st] }, H);
+    if (KINDS[inv.kind].open) return send(res, 400, { error: 'This invitation does not need an email code.' }, H);
 
     if (action === 'send') {
       const email = lower(b.email);
@@ -137,7 +141,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     }
 
     if (action === 'register') {
-      if (inv.kind === 'law') return send(res, 404, { error: 'not found' }, H);
+      if (inv.kind !== 'nonprofit' && inv.kind !== 'agency') return send(res, 404, { error: 'not found' }, H);
       if (!inv.pass || Date.parse(inv.pass.exp) < now() || !/^[0-9a-f]{64}$/.test(String(b.pass || '')) || sha(b.pass) !== inv.pass.h)
         return send(res, 401, { error: 'Please confirm your work email again to register.' }, H);
       const f = b.fields || {};
@@ -158,7 +162,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     for (const k of keys) {
       const i = await getJSON(k); if (!i) continue;
       out.push({ id: i.id, kind: i.kind, type: KINDS[i.kind].label, email: i.email, note: i.note || '', createdAt: i.createdAt, expiresAt: i.expiresAt,
-        status: state(i) === 'expired' ? 'expired' : i.status, verifiedAt: i.verifiedAt || null, registration: i.registration || null });
+        status: state(i) === 'expired' ? 'expired' : i.status, open: !!KINDS[i.kind].open, openedAt: i.openedAt || null, verifiedAt: i.verifiedAt || null, registration: i.registration || null });
     }
     return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
@@ -168,7 +172,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       const b = await body(req);
       const kind = KINDS[b.kind] ? b.kind : ''; const email = lower(b.email);
       if (!kind) return send(res, 400, { error: 'Choose who the invitation is for.' });
-      if (!EMAIL_RE.test(email)) return send(res, 400, { error: 'Enter their work email.' });
+      if (!EMAIL_RE.test(email)) return send(res, 400, { error: KINDS[kind].open ? 'Enter their email.' : 'Enter their work email.' });
       const token = rid(32); const id = sha(token).slice(0, 12);
       const inv = { id, kind, email, note: clean(b.note, 200), createdAt: new Date().toISOString(), expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [] };
       await putJSON(key(token), inv);
