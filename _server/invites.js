@@ -58,7 +58,15 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     return getJSON(key(t));
   }
 
+  const smtp = require('./smtp')(E);
+  const emailReady = () => smtp.ready() || !!E.EMAILJS_INVITE_TEMPLATE;
   async function sendCode(inv, code) {
+    if (smtp.ready()) {
+      const text = `Your Liberty Guard verification code is ${code}. It expires in ${CODE_MIN} minutes. If you didn't ask for this code, you can ignore this email.`;
+      const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#111">Your Liberty Guard verification code is<div style="font-size:30px;letter-spacing:.3em;font-weight:bold;margin:14px 0">${code}</div>It expires in ${CODE_MIN} minutes. If you didn't ask for this code, you can ignore this email.<p style="margin-top:22px;color:#666;font-size:12px">Liberty Guard Support</p></div>`;
+      try { await smtp.send({ to: inv.email, subject: 'Your Liberty Guard code', text, html }); return { ok: true }; }
+      catch (e) { console.error(new Date().toISOString(), 'invite email failed (smtp)', e.message); return { ok: false }; }
+    }
     if (!E.EMAILJS_INVITE_TEMPLATE) return { ok: false, off: true };
     const payload = {
       service_id: E.EMAILJS_SERVICE_ID || 'service_19rfz2b',
@@ -165,7 +173,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       const inv = { id, kind, email, note: clean(b.note, 200), createdAt: new Date().toISOString(), expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [] };
       await putJSON(key(token), inv);
       const url = `${SITE}/?invite=${token}#${KINDS[kind].hash}`;
-      return send(res, 200, { id, url, qr: qrSvg(url), expiresAt: inv.expiresAt, type: KINDS[kind].label, email, emailReady: !!E.EMAILJS_INVITE_TEMPLATE });
+      return send(res, 200, { id, url, qr: qrSvg(url), expiresAt: inv.expiresAt, type: KINDS[kind].label, email, emailReady: emailReady() });
     }
     if (req.method === 'POST' && parts.length === 2 && parts[1] === 'revoke' && /^[0-9a-f]{12}$/.test(parts[0])) {
       const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
@@ -174,5 +182,5 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     }
     return send(res, 404, { error: 'not found' });
   }
-  return { route, admin, qrSvg, emailReady: () => !!E.EMAILJS_INVITE_TEMPLATE };
+  return { route, admin, qrSvg, emailReady };
 };
