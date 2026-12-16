@@ -21,7 +21,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;b
 @media(max-width:700px){.g{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <p class="k">LIBERTY GUARD · DFIP</p><h1>Investigator verification</h1>
-<div id="login" class="card"><label>Admin key<input id="key" type="password" autocomplete="off"></label><button class="p" id="go">Sign in</button> <span id="lerr" class="err"></span></div>
+<div id="login" class="card"><label>Admin key<input id="key" type="password" autocomplete="off"></label><p id="kcount" style="margin:-4px 0 10px;font-size:12px;color:#8b8899">0 characters. The admin key has 48.</p><button class="p" id="go">Sign in</button> <span id="lerr" class="err"></span></div>
 <div id="app" hidden>
  <div class="card"><table><thead><tr><th>SUBMITTED</th><th>NAME</th><th>AGENCY</th><th>COUNTRY</th><th>ID CHECK</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
  <div id="detail" class="card" hidden></div>
@@ -46,6 +46,7 @@ function start(){var LE=document.getElementById('lerr');api('/api/admin/applicat
  }).catch(function(e){if(!KEY){LE.textContent='';return}if(e&&e.k){sessionStorage.removeItem('dfipk');LE.textContent='Wrong key.';return}if(e&&e.c===429){LE.textContent='Too many tries. Please wait 15 minutes and try again.';return}if(e&&e.c){LE.textContent='The server had a problem (code '+e.c+'). Your key may be right.';return}if(!document.getElementById('app').hidden){LE.textContent='';return}LE.textContent='Could not connect. Check your internet and try again.'})}
 document.getElementById('tm-open').onclick=function(){var w=window.open('about:blank','_blank');api('/api/admin/test-mode',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'open'})}).then(function(r){return r.json()}).then(function(j){if(!j.url)throw 0;if(w)w.location=j.url;else location.href=j.url;document.getElementById('tm-msg').textContent='Test mode opened in a new tab. The link works once, within 1 hour.'}).catch(function(){if(w)w.close();document.getElementById('tm-msg').textContent='Test mode could not be opened.'})};
 document.getElementById('tm-reset').onclick=function(){if(!confirm('Start again with fresh sample data? Anything you did in test mode will be cleared.'))return;api('/api/admin/test-mode',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'reset'})}).then(function(r){document.getElementById('tm-msg').textContent=r.ok?'Test data reset. Open test mode again to start fresh.':'Reset failed.'})};
+document.getElementById('key').addEventListener('input',function(){var n=this.value.trim().length,c=document.getElementById('kcount');c.textContent=n+' characters. The admin key has 48.'+(n===96?' It looks like it was pasted twice: clear the box and paste once.':n&&n!==48?' Clear the box and paste it again.':'');c.style.color=n===48?'#7ee0a8':n?'#ffd59a':'#8b8899'});
 document.getElementById('go').onclick=function(){KEY=document.getElementById('key').value.trim();sessionStorage.setItem('dfipk',KEY);start()};
 function detail(id){api('/api/admin/applications/'+id).then(function(r){return r.json()}).then(function(d){var r=d.record,c=r.credentials,el=document.getElementById('detail');el.hidden=false;
  el.innerHTML='<p class="k">APPLICATION '+esc(r.id)+'</p><div class="g">'+
