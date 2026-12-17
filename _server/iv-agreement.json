@@ -1,0 +1,106 @@
+{
+ "version": "iv-2026-12-16",
+ "title": "Investigator Confidentiality and Unauthorized Media Disclosure Acknowledgment",
+ "heading": "LIBERTY GUARD",
+ "chips": [
+  "DFIP investigators",
+  "Mandatory Signature Required Before Investigative Portal Access",
+  "8 sections"
+ ],
+ "confirm": "By signing below, I confirm that I have read, understood and voluntarily agreed to these restrictions.",
+ "fields": [
+  [
+   "fullLegalName",
+   "FULL LEGAL NAME",
+   "Full legal name"
+  ],
+  [
+   "organization",
+   "ORGANIZATION / AGENCY",
+   "Agency name"
+  ],
+  [
+   "professionalTitle",
+   "PROFESSIONAL TITLE",
+   "Title"
+  ],
+  [
+   "accountId",
+   "AUTHORIZED ACCOUNT / USER ID",
+   "Account ID"
+  ]
+ ],
+ "dateLabel": "DATE",
+ "signatureLabel": "INVESTIGATOR SIGNATURE",
+ "kind": "investigator",
+ "blocks": [
+  [
+   "p",
+   "I acknowledge and agree to the following conditions as a prerequisite to receiving or maintaining access to the Liberty Guard Government and Investigative Portal."
+  ],
+  [
+   "s",
+   "1. Confidentiality Obligations"
+  ],
+  [
+   "p",
+   "I understand that all recordings, digital evidence, investigative materials, personal information and associated case information accessed through Liberty Guard must be treated as confidential and handled only for authorized purposes."
+  ],
+  [
+   "s",
+   "2. Absolute Restriction on Independent Media Disclosure"
+  ],
+  [
+   "p",
+   "I acknowledge that my access to Liberty Guard does not grant me the authority to release, distribute, transmit, disclose or provide any recordings, evidence, screenshots, extracts or investigative information to journalists, broadcasters, news organizations or other media representatives."
+  ],
+  [
+   "s",
+   "3. No Independent Release Authority"
+  ],
+  [
+   "p",
+   "I understand that I have no independent authority, by virtue of my investigator account or professional position, to approve or authorize the release of Liberty Guard evidence for media publication or broadcasting."
+  ],
+  [
+   "s",
+   "4. Mandatory Media Authorization Process"
+  ],
+  [
+   "p",
+   "All media requests must be directed through Liberty Guard’s designated Media Evidence Request and Authorization process. I must not bypass this process, arrange unofficial transfers or facilitate unauthorized access."
+  ],
+  [
+   "s",
+   "5. No Circumvention"
+  ],
+  [
+   "p",
+   "I agree not to use my credentials, investigative privileges or access to evidence repositories to circumvent Liberty Guard’s separate media authorization controls."
+  ],
+  [
+   "s",
+   "6. Breach of Agreement"
+  ],
+  [
+   "p",
+   "I understand that violating these requirements may result in immediate access suspension or revocation, investigation, notification to the relevant organization and other lawful remedies."
+  ],
+  [
+   "s",
+   "7. Legally Compelled Disclosure"
+  ],
+  [
+   "p",
+   "Nothing in this acknowledgment prevents compliance with a valid court order or other binding legal obligation. Any such disclosure must follow the applicable legal process and must not be treated as discretionary media authorization."
+  ],
+  [
+   "s",
+   "8. Acknowledgment and Consent"
+  ],
+  [
+   "p",
+   "By signing below, I confirm that I have read, understood and voluntarily agreed to these restrictions. I understand that compliance is a condition of my access to Liberty Guard and that unauthorized disclosure may have serious legal and professional consequences."
+  ]
+ ]
+}

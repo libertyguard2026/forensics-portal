@@ -175,7 +175,15 @@ module.exports = function makeTestMode(d) {
     }
     const s = session(req); if (!s) return out(req, res, 401, { error: 'Signed out' });
     if (parts[0] === 'me') return out(req, res, 200, { name: ACCT.name, agency: ACCT.agency, badge: ACCT.badge, classification: ACCT.classification, jurisdiction: ACCT.jurisdiction, test: true,
-      expiresAt: new Date(Math.min(s.created + MAX_MS, s.seen + IDLE_MS)).toISOString(), idleMinutes: IDLE_MS / 60e3 });
+      expiresAt: new Date(Math.min(s.created + MAX_MS, s.seen + IDLE_MS)).toISOString(), idleMinutes: IDLE_MS / 60e3,
+      agreementNeeded: !s.agreed, agreementVersion: 'iv-2026-12-16' });
+    if (parts[0] === 'agreement' && req.method === 'POST') {
+      // Test mode: the signature only lives in this test session (sample data, never stored).
+      if (req.headers.origin !== PORTAL) return out(req, res, 403, { error: 'forbidden' });
+      let b; try { b = JSON.parse((await readBody(req, 600 * 1024)).toString() || '{}'); } catch (e) { b = {}; }
+      if (b.readToEnd !== true || b.confirmed !== true || !/^data:image\/png;base64,/.test(String(b.signaturePng || ''))) return out(req, res, 400, { error: 'Please read, tick the box and sign.' });
+      const live = sessions.get(s.sid); if (live) live.agreed = true; return out(req, res, 200, { ok: true, acceptedAt: new Date().toISOString() });
+    }
     if (parts[0] === 'logout') { sessions.delete(s.sid); return out(req, res, 200, { ok: true }, setCookie('', 0)); }
     if (parts[0] === 'appeals') { if (req.method === 'POST' && req.headers.origin !== PORTAL) return out(req, res, 403, { error: 'forbidden' }); return build().appeals.route(req, res, parts, s); }
     if (parts[0] === 'cases' || parts[0] === 'index' || parts[0] === 'reports') {

@@ -111,6 +111,27 @@ module.exports = function makeInvestigators(ctx) {
   const pend = new Map();     // short-lived challenges and half-finished sign-ins
 
   const acctKey = (email) => `investigators/${sha(String(email).toLowerCase())}.json`;
+
+  // ---------- mandatory Investigator Confidentiality and Unauthorized Media Disclosure Acknowledgment ----------
+  // David's text, word for word (iv-agreement.json). Must be signed before any case, index or report data opens.
+  const IV_AGREEMENT = require('./iv-agreement.json');
+  const IV_SHA = crypto.createHash('sha256').update(JSON.stringify([IV_AGREEMENT.version, IV_AGREEMENT.title, IV_AGREEMENT.blocks, IV_AGREEMENT.confirm])).digest('hex');
+  function agreed(acct) { return !!(acct && acct.agreement && acct.agreement.version === IV_AGREEMENT.version); }
+  async function agreementSign(req, res) {
+    const s = await session(req); if (!s) return out(req, res, 401, { error: 'Signed out' });
+    let b; try { b = JSON.parse((await readBody(req, 600 * 1024)).toString() || '{}'); } catch (e) { b = {}; }
+    if (b.version !== IV_AGREEMENT.version) return out(req, res, 409, { error: 'The acknowledgment has been updated. Please reload and read the new version.' });
+    if (b.readToEnd !== true || b.confirmed !== true) return out(req, res, 400, { error: 'Please read the acknowledgment to the end and tick the box.' });
+    const fields = {};
+    for (const [k] of IV_AGREEMENT.fields) { const v = clean(b.fields && b.fields[k], 160); if (v.length < 2) return out(req, res, 400, { error: 'Please fill in every field.' }); fields[k] = v; }
+    const sig = typeof b.signaturePng === 'string' ? b.signaturePng : '';
+    if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sig) || sig.length < 200 || sig.length > 500000) return out(req, res, 400, { error: 'Please sign with your finger.' });
+    const acct = s.acct;
+    acct.agreement = { version: IV_AGREEMENT.version, textSha256: IV_SHA, acceptedAt: new Date().toISOString(), fields, signaturePng: sig, ip: clientIp(req), ua: clean(req.headers['user-agent'], 200) };
+    await putJSON(acctKey(acct.email), acct);
+    await audit(acct.appId, 'investigator', 'agreement_signed', IV_AGREEMENT.version, req);
+    return out(req, res, 200, { ok: true, acceptedAt: acct.agreement.acceptedAt });
+  }
   const issuer = 'Liberty Guard DFIP';
 
   function corsC(req) { return req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {}; }
@@ -236,7 +257,8 @@ module.exports = function makeInvestigators(ctx) {
   async function me(req, res) {
     const s = await session(req); if (!s) return out(req, res, 401, { error: 'Signed out' });
     const a = s.acct; return out(req, res, 200, { name: a.name, agency: a.agency, badge: a.badge, classification: a.classification, jurisdiction: a.jurisdiction,
-      expiresAt: new Date(Math.min(s.created + MAX_MS, s.seen + IDLE_MS)).toISOString(), idleMinutes: IDLE_MS / 60e3 });
+      expiresAt: new Date(Math.min(s.created + MAX_MS, s.seen + IDLE_MS)).toISOString(), idleMinutes: IDLE_MS / 60e3,
+      agreementNeeded: !agreed(a), agreementVersion: IV_AGREEMENT.version });
   }
   async function logout(req, res) {
     const s = await session(req); if (s) { sessions.delete(s.sid); await audit(s.appId, 'investigator', 'signed_out', '', req); }
@@ -253,6 +275,7 @@ module.exports = function makeInvestigators(ctx) {
     const name = parts.join('/');
     if (req.method === 'GET' && name === 'me') return me(req, res);
     if (req.method !== 'POST') return out(req, res, 404, { error: 'not found' });
+    if (name === 'agreement') return agreementSign(req, res);
     const b = await body(req);
     if (name === 'status') return status(req, res, b);
     if (name === 'setup/start') return setupStart(req, res, b);
@@ -288,5 +311,5 @@ module.exports = function makeInvestigators(ctx) {
   /** A fresh private setup/status link for an approved applicant (e.g. if they lost theirs). */
   async function adminSetupLink(appId, req) { const t = await newStatusToken(appId); await audit(appId, 'admin', 'setup_link_created', '', req); return { url: `${PORTAL}/#account=${t.token}`, number: t.number }; }
 
-  return { route, session, newStatusToken, listAccounts, adminAction, adminSetupLink, _test: { b32enc, b32dec, hotp, totpCheck, cbor, verifyRegistration, verifyAssertion } };
+  return { route, session, agreed, IV_AGREEMENT, newStatusToken, listAccounts, adminAction, adminSetupLink, _test: { b32enc, b32dec, hotp, totpCheck, cbor, verifyRegistration, verifyAssertion } };
 };

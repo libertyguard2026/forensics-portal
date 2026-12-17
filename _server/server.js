@@ -452,11 +452,13 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
       if (limited('appeals:' + clientIp(req), 600, 900e3)) return send(res, 429, { error: 'Too many requests' });
       const s = await inv.session(req); if (!s) return send(res, 401, { error: 'Signed out' }, req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {});
+      if (!inv.agreed(s.acct)) return send(res, 403, { error: 'Please sign the Investigator Confidentiality and Unauthorized Media Disclosure Acknowledgment first.', code: 'AGREEMENT_REQUIRED' }, req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {});
       return await appeals.route(req, res, parts.slice(2), s);
     }
     if (parts[0] === 'api' && parts[1] === 'inv' && (parts[2] === 'cases' || parts[2] === 'index') && req.method !== 'OPTIONS') {
       if (req.method === 'POST' && req.headers.origin !== PORTAL) return send(res, 403, { error: 'forbidden' });
       if (limited('cases:' + clientIp(req), 3000, 900e3)) return send(res, 429, { error: 'Too many requests' });
+      { const s0 = await inv.session(req); if (s0 && !inv.agreed(s0.acct)) return send(res, 403, { error: 'Please sign the Investigator Confidentiality and Unauthorized Media Disclosure Acknowledgment first.', code: 'AGREEMENT_REQUIRED' }, req.headers.origin === PORTAL ? { 'access-control-allow-origin': PORTAL, 'access-control-allow-credentials': 'true', vary: 'Origin' } : {}); }
       return await cases.route(req, res, parts.slice(2));
     }
     if (parts[0] === 'api' && parts[1] === 'inv') return await inv.route(req, res, parts.slice(2));
