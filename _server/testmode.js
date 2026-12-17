@@ -176,7 +176,7 @@ module.exports = function makeTestMode(d) {
     const s = session(req); if (!s) return out(req, res, 401, { error: 'Signed out' });
     if (parts[0] === 'me') return out(req, res, 200, { name: ACCT.name, agency: ACCT.agency, badge: ACCT.badge, classification: ACCT.classification, jurisdiction: ACCT.jurisdiction, test: true,
       expiresAt: new Date(Math.min(s.created + MAX_MS, s.seen + IDLE_MS)).toISOString(), idleMinutes: IDLE_MS / 60e3,
-      agreementNeeded: !s.agreed, agreementVersion: 'iv-2026-12-16' });
+      agreementNeeded: !s.agreed, agreementVersion: 'iv-2026-12-16.2' });
     if (parts[0] === 'agreement' && req.method === 'POST') {
       // Test mode: the signature only lives in this test session (sample data, never stored).
       if (req.headers.origin !== PORTAL) return out(req, res, 403, { error: 'forbidden' });

@@ -1,5 +1,5 @@
 {
- "version": "iv-2026-12-16",
+ "version": "iv-2026-12-16.2",
  "title": "Investigator Confidentiality and Unauthorized Media Disclosure Acknowledgment",
  "heading": "LIBERTY GUARD",
  "chips": [
@@ -102,5 +102,6 @@
    "p",
    "By signing below, I confirm that I have read, understood and voluntarily agreed to these restrictions. I understand that compliance is a condition of my access to Liberty Guard and that unauthorized disclosure may have serious legal and professional consequences."
   ]
- ]
+ ],
+ "effectiveDate": "16 December 2026"
 }
