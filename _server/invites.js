@@ -151,6 +151,12 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       inv.registration = reg; inv.status = 'registered'; inv.pass = null;
       inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
       // One-time app code + QR code for linking this registration in the app.
+      // Data collection agencies: access opens 6 months after the app launches, so their code is held until then
+      // and sent from the admin portal (approved by David, Dec 23 2026).
+      if (inv.kind === 'agency') {
+        await putJSON(key(t), inv);
+        return send(res, 200, { ok: true, link: null, held: true }, H);
+      }
       const link = await links.issue(inv, key(t), inv.kind, { organization: reg.organization, country: reg.country, area: reg.area, contact: reg.contact });
       await putJSON(key(t), inv);
       const emailed = await links.email(smtp, inv, link);
@@ -217,9 +223,11 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
         if (i.link && i.link.status === 'linked') return send(res, 400, { error: 'This registration is already linked to an app account.' });
         const portal = i.kind === 'law' ? (i.registration.as === 'firm' ? 'firm' : 'attorney') : i.kind;
         const prev = i.link && i.link.key ? await getJSON(i.link.key) : null;
-        const link = await links.issue(i, k, portal, (prev && prev.details) || { organization: i.registration.organization });
+        const r = i.registration;
+        const link = await links.issue(i, k, portal, (prev && prev.details) || { organization: r.organization, country: r.country, area: r.area, contact: r.contact });
         await putJSON(k, i);
-        return send(res, 200, { ok: true, link, email: i.email });
+        const emailed = await links.email(smtp, i, link);
+        return send(res, 200, { ok: true, link, email: i.email, emailed });
       }
       return send(res, 404, { error: 'not found' });
     }
