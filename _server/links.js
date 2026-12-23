@@ -112,5 +112,5 @@ module.exports = function makeLinks({ E, putJSON, getJSON, sha, send, readBody, 
     return send(res, 404, { error: 'not found' });
   }
 
-  return { PORTALS, issue, email, internal, normCode, CODE_RE, pretty };
+  return { PORTALS, issue, email, internal, normCode, CODE_RE, pretty, trusted };
 };

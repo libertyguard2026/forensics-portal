@@ -62,6 +62,20 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
 
   const smtp = require('./smtp')(E);
   const links = require('./links')({ E, putJSON, getJSON, sha, send, readBody, limited, qrSvg });
+  const alerts = require('./alerts')({ E, putJSON, getJSON, smtp });
+  const regions = require('./regions');
+  /** Category shown on the admin Registrations page and in alerts. */
+  const category = (inv) => inv.kind === 'law' ? (inv.registration && inv.registration.as === 'firm' ? 'Law firm' : inv.registration && inv.registration.as === 'attorney' ? 'Attorney' : 'Attorney or law firm') : KINDS[inv.kind].label;
+  const whoOf = (inv) => (inv.registration && inv.registration.organization) || inv.email || 'Someone';
+  /** Records an invitation event and sends the matching alert (email and text) without waiting for it. */
+  function addEvent(inv, what, at) {
+    at = at || new Date().toISOString();
+    inv.events = (inv.events || []).concat({ at, what }).slice(-50);
+    if (what === 'opened' || what === 'email_confirmed' || what === 'registered') {
+      const reg = inv.registration || {};
+      alerts.notify({ type: what, who: whoOf(inv), category: category(inv), region: reg.region || '', at }).catch(() => {});
+    }
+  }
   const emailReady = () => smtp.ready() || !!E.EMAILJS_INVITE_TEMPLATE;
   async function sendCode(inv, code) {
     if (smtp.ready()) {
@@ -100,7 +114,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
 
     if (action === 'check') {
       if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st], kind: inv.kind, page: KINDS[inv.kind].hash }, H);
-      if (KINDS[inv.kind].open && inv.status === 'sent') { inv.status = 'opened'; inv.openedAt = new Date().toISOString(); inv.events = (inv.events || []).concat({ at: inv.openedAt, what: 'opened' }).slice(-50); await putJSON(key(t), inv); }
+      // First visit to the invitation page (every kind): recorded for the admin Registrations page and alerted.
+      if (!inv.openedAt) { inv.openedAt = new Date().toISOString(); if (KINDS[inv.kind].open && inv.status === 'sent') inv.status = 'opened'; addEvent(inv, 'opened', inv.openedAt); await putJSON(key(t), inv); }
       return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash }, H);
     }
     if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st] }, H);
@@ -136,7 +151,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       const pass = rid(32);
       inv.code = null; inv.status = 'verified'; inv.verifiedAt = inv.verifiedAt || new Date().toISOString();
       inv.pass = { h: sha(pass), exp: new Date(now() + PASS_HOURS * 3600e3).toISOString() };
-      inv.events = (inv.events || []).concat({ at: new Date().toISOString(), what: 'email_confirmed' }).slice(-50);
+      addEvent(inv, 'email_confirmed');
       await putJSON(key(t), inv);
       return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash, pass }, H);
     }
@@ -146,10 +161,12 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       if (!inv.pass || Date.parse(inv.pass.exp) < now() || !/^[0-9a-f]{64}$/.test(String(b.pass || '')) || sha(b.pass) !== inv.pass.h)
         return send(res, 401, { error: 'Please confirm your work email again to register.' }, H);
       const f = b.fields || {};
-      const reg = { organization: clean(f.organization, 200), type: KINDS[inv.kind].label, country: clean(f.country, 80), area: clean(f.area, 200), contact: clean(f.contact, 200), email: inv.email, foundingPrice: true, registeredAt: new Date().toISOString() };
+      const where = regions.normalize(f.country, f.region);
+      const reg = { organization: clean(f.organization, 200), type: KINDS[inv.kind].label, country: clean(f.country, 80), region: where ? where.region : '', area: clean(f.area, 200), contact: clean(f.contact, 200), email: inv.email, foundingPrice: true, registeredAt: new Date().toISOString() };
       if (!reg.organization || !reg.country || !reg.area || !reg.contact) return send(res, 400, { error: 'Please fill in every field.' }, H);
+      if (!where) return send(res, 400, { error: reg.country === 'United Kingdom' ? 'Please choose your region in England.' : 'Please choose your state.' }, H);
       inv.registration = reg; inv.status = 'registered'; inv.pass = null;
-      inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
+      addEvent(inv, 'registered', reg.registeredAt);
       // One-time app code + QR code for linking this registration in the app.
       // Data collection agencies: access opens 6 months after the app launches, so their code is held until then
       // and sent from the admin portal (approved by David, Dec 23 2026).
@@ -157,7 +174,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
         await putJSON(key(t), inv);
         return send(res, 200, { ok: true, link: null, held: true }, H);
       }
-      const link = await links.issue(inv, key(t), inv.kind, { organization: reg.organization, country: reg.country, area: reg.area, contact: reg.contact });
+      const link = await links.issue(inv, key(t), inv.kind, { organization: reg.organization, country: where.country, region: where.region, area: reg.area, contact: reg.contact });
       await putJSON(key(t), inv);
       const emailed = await links.email(smtp, inv, link);
       return send(res, 200, { ok: true, link, emailed }, H);
@@ -173,10 +190,13 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       const name = clean(b.name, 200);
       if (!as) return send(res, 400, { error: 'Choose Attorney or Law firm.' }, H);
       if (!name) return send(res, 400, { error: as === 'firm' ? "Enter your firm's name." : 'Enter your full name.' }, H);
-      const reg = { organization: name, type: as === 'firm' ? 'Law firm' : 'Attorney', as, email: inv.email, registeredAt: new Date().toISOString() };
+      const where = regions.normalize(b.country, b.region);
+      if (!where) return send(res, 400, { error: String(b.country || '') === 'United Kingdom' ? 'Please choose your region in England.' : 'Please choose where you practise.' }, H);
+      const reg = { organization: name, type: as === 'firm' ? 'Law firm' : 'Attorney', as, country: where.country === 'US' ? 'United States' : 'United Kingdom', region: where.region, email: inv.email, registeredAt: new Date().toISOString() };
       inv.registration = reg; inv.status = 'registered'; inv.pass = null;
-      inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
-      const link = await links.issue(inv, key(t), as, as === 'firm' ? { organization: name, firmName: name } : { fullName: name });
+      addEvent(inv, 'registered', reg.registeredAt);
+      const place = { country: where.country, region: where.region };
+      const link = await links.issue(inv, key(t), as, as === 'firm' ? { organization: name, firmName: name, ...place } : { fullName: name, ...place });
       await putJSON(key(t), inv);
       const emailed = await links.email(smtp, inv, link);
       return send(res, 200, { ok: true, link, emailed }, H);
@@ -224,7 +244,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
         const portal = i.kind === 'law' ? (i.registration.as === 'firm' ? 'firm' : 'attorney') : i.kind;
         const prev = i.link && i.link.key ? await getJSON(i.link.key) : null;
         const r = i.registration;
-        const link = await links.issue(i, k, portal, (prev && prev.details) || { organization: r.organization, country: r.country, area: r.area, contact: r.contact });
+        const place = regions.normalize(r.country, r.region);
+        const link = await links.issue(i, k, portal, (prev && prev.details) || { organization: r.organization, country: place ? place.country : r.country, region: r.region || '', area: r.area, contact: r.contact });
         await putJSON(k, i);
         const emailed = await links.email(smtp, i, link);
         return send(res, 200, { ok: true, link, email: i.email, emailed });
@@ -233,5 +254,42 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     }
     return send(res, 404, { error: 'not found' });
   }
-  return { route, admin, qrSvg, emailReady, links };
+  // ---------- same-server feed for the Liberty Guard admin portal (Admin → Registrations) ----------
+  async function internal(req, res, parts) {
+    if (!links.trusted(req)) return send(res, 403, { error: 'forbidden' });
+    const b = req.method === 'POST' ? await body(req) : {};
+    if (parts[0] === 'registrations') {
+      const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
+      const out = [];
+      for (const k of keys) {
+        const i = await getJSON(k); if (!i || !i.id) continue;
+        const r = i.registration || null;
+        const lk = i.link && i.link.key ? await getJSON(i.link.key).catch(() => null) : null;
+        out.push({ id: i.id, kind: i.kind, category: category(i), email: i.email, status: state(i) === 'expired' ? 'expired' : i.status,
+          createdAt: i.createdAt, openedAt: i.openedAt || null, verifiedAt: i.verifiedAt || null,
+          registration: r ? { organization: r.organization || '', as: r.as || '', country: r.country || '', region: r.region || '', registeredAt: r.registeredAt || null } : null,
+          app: lk ? { status: lk.status, linkedAt: lk.linkedAt || null } : null,
+          events: (i.events || []).filter((e) => e.what !== 'code_sent').slice(-20) });
+      }
+      return send(res, 200, { ok: true, invites: out });
+    }
+    if (parts[0] === 'alerts' && parts[1] === 'settings') {
+      const s = b && b.settings ? await alerts.save(b.settings) : await alerts.settings();
+      return send(res, 200, { ok: true, settings: s, channels: alerts.channels() });
+    }
+    if (parts[0] === 'alerts' && parts[1] === 'test') {
+      const r = await alerts.notify({ type: 'registered', who: 'Test alert', category: 'Liberty Guard admin portal', at: new Date().toISOString() }, true);
+      return send(res, 200, { ok: true, sent: r, channels: alerts.channels() });
+    }
+    if (parts[0] === 'alerts' && parts[1] === 'send') {
+      // Events that happen in the app (ID verified / failed) are alerted through here.
+      const type = b.type === 'id_failed' ? 'id_failed' : b.type === 'id_verified' ? 'id_verified' : '';
+      if (!type) return send(res, 400, { error: 'bad type' });
+      const r = await alerts.notify({ type, who: clean(b.who, 120), category: clean(b.category, 60), region: clean(b.region, 60), at: new Date().toISOString() });
+      return send(res, 200, { ok: true, sent: r });
+    }
+    return send(res, 404, { error: 'not found' });
+  }
+
+  return { route, admin, qrSvg, emailReady, links, internal, alerts };
 };
