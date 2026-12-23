@@ -7,6 +7,8 @@ DIR="$(cd "$(dirname "$0")" && pwd)"; APPENV="$HOME/Liberty-guard-/.env"; DENV="
 KEY="$(openssl rand -hex 32)"
 setv(){ if grep -q "^$2=" "$1"; then sed -i "s|^$2=.*|$2=$3|" "$1"; else echo "$2=$3" >> "$1"; fi; }
 APORT="$(grep -E '^PORT=' "$APPENV" | tail -1 | cut -d= -f2 | tr -d '"'"'"' ')"; APORT="${APORT:-3000}"
+DPORT="$(grep -E '^PORT=' "$DENV" 2>/dev/null | tail -1 | cut -d= -f2 | tr -d '"'"'"' ')"; DPORT="${DPORT:-4100}"
+setv "$APPENV" DFIP_LINK_URL "http://127.0.0.1:$DPORT/internal/link"
 setv "$APPENV" DFIP_BRIDGE_KEY "$KEY"; setv "$DENV" DFIP_BRIDGE_KEY "$KEY"; setv "$DENV" APP_BRIDGE_URL "http://127.0.0.1:$APORT/internal/dfip"
 chmod 600 "$DENV"
 cd "$HOME/Liberty-guard-"; if ! git pull --ff-only >/dev/null; then echo "STOPPED: the app update could not be downloaded from GitHub. Send a screenshot of this."; exit 1; fi; pm2 restart liberty-guard >/dev/null

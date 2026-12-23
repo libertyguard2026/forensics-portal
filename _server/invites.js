@@ -61,6 +61,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
   }
 
   const smtp = require('./smtp')(E);
+  const links = require('./links')({ E, putJSON, getJSON, sha, send, readBody, limited, qrSvg });
   const emailReady = () => smtp.ready() || !!E.EMAILJS_INVITE_TEMPLATE;
   async function sendCode(inv, code) {
     if (smtp.ready()) {
@@ -149,8 +150,30 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       if (!reg.organization || !reg.country || !reg.area || !reg.contact) return send(res, 400, { error: 'Please fill in every field.' }, H);
       inv.registration = reg; inv.status = 'registered'; inv.pass = null;
       inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
+      // One-time app code + QR code for linking this registration in the app.
+      const link = await links.issue(inv, key(t), inv.kind, { organization: reg.organization, country: reg.country, area: reg.area, contact: reg.contact });
       await putJSON(key(t), inv);
-      return send(res, 200, { ok: true }, H);
+      const emailed = await links.email(smtp, inv, link);
+      return send(res, 200, { ok: true, link, emailed }, H);
+    }
+
+    if (action === 'link') {
+      // Attorneys and law firms: after confirming their work email they choose Attorney or Law firm and get their app code.
+      // Identity and licence verification are completed in the app's attorney portal.
+      if (inv.kind !== 'law') return send(res, 404, { error: 'not found' }, H);
+      if (!inv.pass || Date.parse(inv.pass.exp) < now() || !/^[0-9a-f]{64}$/.test(String(b.pass || '')) || sha(b.pass) !== inv.pass.h)
+        return send(res, 401, { error: 'Please confirm your work email again to continue.' }, H);
+      const as = b.as === 'firm' ? 'firm' : b.as === 'attorney' ? 'attorney' : '';
+      const name = clean(b.name, 200);
+      if (!as) return send(res, 400, { error: 'Choose Attorney or Law firm.' }, H);
+      if (!name) return send(res, 400, { error: as === 'firm' ? "Enter your firm's name." : 'Enter your full name.' }, H);
+      const reg = { organization: name, type: as === 'firm' ? 'Law firm' : 'Attorney', as, email: inv.email, registeredAt: new Date().toISOString() };
+      inv.registration = reg; inv.status = 'registered'; inv.pass = null;
+      inv.events = (inv.events || []).concat({ at: reg.registeredAt, what: 'registered' }).slice(-50);
+      const link = await links.issue(inv, key(t), as, as === 'firm' ? { organization: name, firmName: name } : { fullName: name });
+      await putJSON(key(t), inv);
+      const emailed = await links.email(smtp, inv, link);
+      return send(res, 200, { ok: true, link, emailed }, H);
     }
     return send(res, 404, { error: 'not found' }, H);
   }
@@ -162,7 +185,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     for (const k of keys) {
       const i = await getJSON(k); if (!i) continue;
       out.push({ id: i.id, kind: i.kind, type: KINDS[i.kind].label, email: i.email, note: i.note || '', createdAt: i.createdAt, expiresAt: i.expiresAt,
-        status: state(i) === 'expired' ? 'expired' : i.status, open: !!KINDS[i.kind].open, openedAt: i.openedAt || null, verifiedAt: i.verifiedAt || null, registration: i.registration || null });
+        status: state(i) === 'expired' ? 'expired' : i.status, open: !!KINDS[i.kind].open, openedAt: i.openedAt || null, verifiedAt: i.verifiedAt || null, registration: i.registration || null,
+        app: i.link ? { portal: i.link.portal, status: i.link.status, issuedAt: i.link.issuedAt, linkedAt: i.link.linkedAt || null } : null });
     }
     return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
@@ -184,7 +208,22 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       for (const k of keys) { const i = await getJSON(k); if (i && i.id === parts[0]) { i.status = 'revoked'; i.code = null; i.pass = null; await putJSON(k, i); return send(res, 200, { ok: true }); } }
       return send(res, 404, { error: 'not found' });
     }
+    if (req.method === 'POST' && parts.length === 2 && parts[1] === 'app-code' && /^[0-9a-f]{12}$/.test(parts[0])) {
+      // A new app code for a registered organisation or attorney who lost theirs (the old code stops working).
+      const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
+      for (const k of keys) {
+        const i = await getJSON(k); if (!i || i.id !== parts[0]) continue;
+        if (i.status !== 'registered' || !i.registration) return send(res, 400, { error: 'This invitation has not been registered yet.' });
+        if (i.link && i.link.status === 'linked') return send(res, 400, { error: 'This registration is already linked to an app account.' });
+        const portal = i.kind === 'law' ? (i.registration.as === 'firm' ? 'firm' : 'attorney') : i.kind;
+        const prev = i.link && i.link.key ? await getJSON(i.link.key) : null;
+        const link = await links.issue(i, k, portal, (prev && prev.details) || { organization: i.registration.organization });
+        await putJSON(k, i);
+        return send(res, 200, { ok: true, link, email: i.email });
+      }
+      return send(res, 404, { error: 'not found' });
+    }
     return send(res, 404, { error: 'not found' });
   }
-  return { route, admin, qrSvg, emailReady };
+  return { route, admin, qrSvg, emailReady, links };
 };

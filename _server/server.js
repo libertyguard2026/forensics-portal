@@ -441,6 +441,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
     if (parts[0] === 'api' && parts[1] === 'invite') return await invites.route(req, res, parts.slice(2));
+    if (parts[0] === 'internal' && parts[1] === 'link') return await invites.links.internal(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'ref') return await referrals.route(req, res, parts.slice(2));
     if (req.method === 'POST' && url.pathname === '/api/applications') return await submit(req, res);
     if (req.method === 'POST' && url.pathname === '/api/didit/webhook') return await diditWebhook(req, res);
