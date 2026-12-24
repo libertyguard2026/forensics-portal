@@ -64,6 +64,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
   const links = require('./links')({ E, putJSON, getJSON, sha, send, readBody, limited, qrSvg });
   const alerts = require('./alerts')({ E, putJSON, getJSON, smtp });
   const regions = require('./regions');
+  const emails = require('./emails')({ E, smtp });
   /** Category shown on the admin Registrations page and in alerts. */
   const category = (inv) => inv.kind === 'law' ? (inv.registration && inv.registration.as === 'firm' ? 'Law firm' : inv.registration && inv.registration.as === 'attorney' ? 'Attorney' : 'Attorney or law firm') : KINDS[inv.kind].label;
   const whoOf = (inv) => (inv.registration && inv.registration.organization) || inv.email || 'Someone';
@@ -257,7 +258,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
   // ---------- same-server feed for the Liberty Guard admin portal (Admin → Registrations) ----------
   async function internal(req, res, parts) {
     if (!links.trusted(req)) return send(res, 403, { error: 'forbidden' });
-    const b = req.method === 'POST' ? await body(req) : {};
+    let b = {};
+    if (req.method === 'POST') { try { b = JSON.parse((await readBody(req, parts[0] === 'mail' ? 20e6 : 20000)).toString() || '{}'); } catch (e) { b = {}; } }
     if (parts[0] === 'registrations') {
       const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
       const out = [];
@@ -281,6 +283,11 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     if (parts[0] === 'alerts' && parts[1] === 'test') {
       const r = await alerts.notify({ type: 'registered', who: 'Test alert', category: 'Liberty Guard admin portal', at: new Date().toISOString() }, true);
       return send(res, 200, { ok: true, sent: r, channels: alerts.channels() });
+    }
+    if (parts[0] === 'mail') {
+      // Member emails for the app (unlock code, launch email). Same-server only, with the private key.
+      const r = await emails.handle(b);
+      return send(res, r.status, r.body);
     }
     if (parts[0] === 'alerts' && parts[1] === 'send') {
       // Events that happen in the app (ID verified / failed) are alerted through here.
