@@ -271,7 +271,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
           app: lk ? { status: lk.status, linkedAt: lk.linkedAt || null } : null,
           events: (i.events || []).filter((e) => e.what !== 'code_sent').slice(-20) });
       }
-      return send(res, 200, { ok: true, invites: out });
+      const wl = await waitlist.feed(store, BUCKET).catch(() => []);
+      return send(res, 200, { ok: true, invites: out, waitlist: wl });
     }
     if (parts[0] === 'alerts' && parts[1] === 'settings') {
       const s = b && b.settings ? await alerts.save(b.settings) : await alerts.settings();
@@ -291,5 +292,6 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     return send(res, 404, { error: 'not found' });
   }
 
-  return { route, admin, qrSvg, emailReady, links, internal, alerts };
+  const waitlist = require('./waitlist')({ E, putJSON, getJSON, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp });
+  return { route, admin, qrSvg, emailReady, links, internal, alerts, waitlist };
 };

@@ -441,6 +441,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
     if (parts[0] === 'api' && parts[1] === 'invite') return await invites.route(req, res, parts.slice(2));
+    if (parts[0] === 'api' && parts[1] === 'waitlist') return await invites.waitlist.route(req, res, parts.slice(2));
     if (parts[0] === 'internal' && parts[1] === 'link') return await invites.links.internal(req, res, parts.slice(2));
     if (parts[0] === 'internal' && parts[1] === 'activity') return await invites.internal(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'ref') return await referrals.route(req, res, parts.slice(2));
