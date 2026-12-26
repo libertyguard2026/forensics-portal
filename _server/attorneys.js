@@ -18,6 +18,8 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
   const now = () => Date.now();
   const iso = () => new Date().toISOString();
   const resumeUrl = (rec, pass, extra) => `${SITE}/?att=${encodeURIComponent(pass)}&e=${encodeURIComponent(rec.email)}${extra || ''}#invite-law`;
+  // No verification fee in England (approved by David, Dec 26 2026): UK checks use the free SRA register.
+  const feeFree = (r) => r.country === 'United Kingdom';
   const nameOf = (r) => (r.as === 'firm' ? r.firm : `${r.firstName} ${r.lastName}`).trim();
   const ev = (rec, what) => { rec.events = (rec.events || []).concat({ at: iso(), what }).slice(-40); };
 
@@ -47,6 +49,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
       const st = clean(j.status, 40);
       if (!st || st === rec.didit.status) return false;
       rec.didit.status = st; rec.didit.updatedAt = iso();
+      if (st === 'Approved' && feeFree(rec) && !rec.review) { rec.review = { status: 'pending', since: iso() }; ev(rec, 'fee_not_required'); }
       if (st === 'Approved') { ev(rec, 'id_verified'); alerts.notify({ type: 'id_verified', who: nameOf(rec), category: rec.as === 'firm' ? 'Law firm' : 'Attorney', region: rec.region, at: iso() }).catch(() => {}); }
       if (st === 'Declined') { ev(rec, 'id_failed'); alerts.notify({ type: 'id_failed', who: nameOf(rec), category: rec.as === 'firm' ? 'Law firm' : 'Attorney', region: rec.region, at: iso() }).catch(() => {}); }
       return true;
@@ -83,12 +86,13 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
 
   function view(rec) {
     const id = rec.didit ? rec.didit.status : 'Not Started';
+    const free = feeFree(rec);
     const paid = !!(rec.payment && rec.payment.status === 'paid');
     const review = rec.review ? rec.review.status : null;
-    const step = review === 'approved' ? 5 : paid ? 4 : id === 'Approved' ? 3 : 2;
+    const step = review === 'approved' ? 5 : (paid || free) && id === 'Approved' ? 4 : id === 'Approved' ? 3 : 2;
     return { ok: true, step, as: rec.as, firstName: rec.firstName, name: nameOf(rec), email: rec.email,
       id: id === 'Approved' ? 'verified' : id === 'Declined' ? 'declined' : id === 'In Review' ? 'review' : rec.didit ? 'started' : 'not_started',
-      paid, review, reason: review === 'declined' ? rec.review.reason || '' : '', fee: FEE_CENTS / 100,
+      paid, feeFree: free, review, reason: review === 'declined' ? rec.review.reason || '' : '', fee: FEE_CENTS / 100,
       idOn: diditOn(), payOn: stripeOn() };
   }
 
@@ -177,6 +181,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
 
     if (action === 'pay') {
       if (!rec.didit || rec.didit.status !== 'Approved') return send(res, 400, { error: 'Please verify your ID first.' }, H);
+      if (feeFree(rec)) return send(res, 409, { error: 'There is no verification fee for attorneys and law firms in England.' }, H);
       if (rec.payment && rec.payment.status === 'paid') return send(res, 409, { error: 'Your verification fee is already paid.' }, H);
       if (!stripeOn()) return send(res, 503, { error: 'Payments are not switched on yet. Please try again later. Your progress is saved.' }, H);
       if (limited('attpay:' + rec.id, 10, 3600e3)) return send(res, 429, { error: 'Too many attempts. Please try again in an hour.' }, H);
@@ -203,7 +208,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
     for (const x of keys) {
       const r = await getJSON(x).catch(() => null); if (!r || !r.email) continue;
       out.push({ id: r.id, as: r.as, name: nameOf(r), email: r.email, country: r.country, region: r.region, bar: r.bar, year: r.year, regulator: r.regulator,
-        createdAt: r.createdAt, id_check: r.didit ? r.didit.status : 'Not Started', paid: !!(r.payment && r.payment.status === 'paid'), paidAt: r.payment && r.payment.paidAt || null,
+        createdAt: r.createdAt, id_check: r.didit ? r.didit.status : 'Not Started', paid: !!(r.payment && r.payment.status === 'paid'), feeFree: feeFree(r), paidAt: r.payment && r.payment.paidAt || null,
         review: r.review ? r.review.status : null, reviewAt: r.review && r.review.at || null, events: (r.events || []).slice(-12) });
     }
     return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
@@ -215,7 +220,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
       const keys = (await store.list(BUCKET, 'attorneys/')).filter((x) => x.endsWith('.json'));
       for (const x of keys) {
         const r = await getJSON(x).catch(() => null); if (!r || r.id !== parts[0]) continue;
-        if (!(r.payment && r.payment.status === 'paid') || !(r.didit && r.didit.status === 'Approved')) return send(res, 400, { error: 'The ID check and the fee must be complete first.' });
+        if (!(feeFree(r) || (r.payment && r.payment.status === 'paid')) || !(r.didit && r.didit.status === 'Approved')) return send(res, 400, { error: 'The ID check and the fee must be complete first.' });
         if (parts[1] === 'approve') {
           r.review = { status: 'approved', at: iso(), by: 'admin', since: (r.review || {}).since };
           ev(r, 'approved');
@@ -237,7 +242,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
         }
         r.review = { status: 'declined', at: iso(), by: 'admin', reason: clean(b.reason, 300), since: (r.review || {}).since };
         ev(r, 'declined'); await putJSON(x, r);
-        mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
+        mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', feeFree(r) ? 'If you believe this is a mistake, reply to this email.' : 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
         return send(res, 200, { ok: true });
       }
       return send(res, 404, { error: 'not found' });
