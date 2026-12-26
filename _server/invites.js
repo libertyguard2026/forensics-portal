@@ -117,7 +117,9 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st], kind: inv.kind, page: KINDS[inv.kind].hash }, H);
       // First visit to the invitation page (every kind): recorded for the admin Registrations page and alerted.
       if (!inv.openedAt) { inv.openedAt = new Date().toISOString(); if (KINDS[inv.kind].open && inv.status === 'sent') inv.status = 'opened'; addEvent(inv, 'opened', inv.openedAt); await putJSON(key(t), inv); }
-      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash }, H);
+      // Attorneys and law firms (Dec 26 2026): their personal invitation link opens the Attorney Connect page straight away
+      // (no email code); the invited email is used for their pre-verification.
+      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash, ...(inv.kind === 'law' ? { email: inv.email } : {}) }, H);
     }
     if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st] }, H);
     if (KINDS[inv.kind].open) return send(res, 400, { error: 'This invitation does not need an email code.' }, H);

@@ -1,6 +1,6 @@
 'use strict';
 // Attorney Connect prelaunch pre-verification (approved by David, Dec 26 2026).
-// On the attorney invite page, after the invited work email is confirmed:
+// On the attorney invite page, opened from the attorney's personal invitation link or QR code:
 //   1 Details (professional details + declaration) → 2 Didit ID check → 3 $115 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
 // Licence / standing review: done by the admin until the MicroBilt check is connected. On approval the attorney's
 // app code is issued and emailed (to activate the Attorney Portal when the app launches).
@@ -105,9 +105,11 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
       // Needs the invitation and the pass from the confirmed work email.
       const t = String(b.t || '');
       const inv = await loadInvite(t);
+      // The personal invitation link (or its QR code) is the proof: it works once and expires after 30 days (Dec 26 2026).
       if (!inv || inv.kind !== 'law') return send(res, 404, { error: 'This invitation link is not valid. Please open the link from your invitation email again.' }, H);
-      if (!inv.pass || Date.parse(inv.pass.exp) < now() || !/^[0-9a-f]{64}$/.test(String(b.pass || '')) || sha(b.pass) !== inv.pass.h)
-        return send(res, 401, { error: 'Please confirm your work email again to continue.' }, H);
+      if (inv.status === 'revoked') return send(res, 410, { error: 'This invitation is no longer valid.' }, H);
+      if (inv.status === 'registered') return send(res, 410, { error: 'This invitation has already been used. Check your email for the link to continue your pre-verification.' }, H);
+      if (Date.parse(inv.expiresAt) < now()) return send(res, 410, { error: 'This invitation has expired. Please ask Liberty Guard for a new one.' }, H);
       const f = b.fields || {};
       const as = f.as === 'firm' ? 'firm' : 'attorney';
       const d = {
