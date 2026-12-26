@@ -300,5 +300,6 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
   }
 
   const waitlist = require('./waitlist')({ E, putJSON, getJSON, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp });
-  return { route, admin, qrSvg, emailReady, links, internal, alerts, waitlist };
+  const attorneys = require('./attorneys')({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp, loadInvite: load, inviteKey: key, links });
+  return { route, admin, qrSvg, emailReady, links, internal, alerts, waitlist, attorneys };
 };

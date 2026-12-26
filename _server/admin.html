@@ -62,7 +62,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
 [hidden]{display:none!important}
 </style></head><body>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me" id="me" hidden><span>Administrator · Liberty Guard<span class="ws-av" aria-hidden="true">LG</span></span><button type="button" id="out">Sign out</button></div></div>
-<div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
+<div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="att">Attorneys</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
 <div class="wrap">
 <div id="login" class="card login"><p class="k">LIBERTY GUARD · ADMIN</p><label>Admin key<input id="key" type="password" autocomplete="off"></label><p id="kcount" style="margin:-4px 0 12px;font-size:12px;color:#8b8899">0 characters. The admin key has 48.</p><button class="p go" id="go">Sign in <i>›</i></button> <span id="lerr" class="err"></span></div>
 <div id="app" hidden><div class="pg" id="pg">
@@ -100,6 +100,14 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
    <div id="iv-new" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="iv-qr" alt="Invitation QR code"></div><p class="t" id="iv-for"></p><small id="iv-exp"></small><p class="out" id="iv-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="iv-copy">Copy link</button><a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR</button></a></div><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div></div>
  <div class="lh"><h3>All invitations</h3><div class="flt" id="iv-flt"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="waiting">Waiting</button><button type="button" data-f="joined">Joined</button><button type="button" data-f="ended">Ended</button></div></div>
  <table><tbody id="iv-rows"></tbody></table>
+</section>
+
+<section data-p="att" hidden>
+ <div class="ph"><h1>Attorney pre-verification</h1><span class="cnt" id="at-n">0</span></div><p class="psub">Attorneys and law firms who applied from their invitation: ID check (Didit), $115 USD fee (Stripe), then your review of their licence and standing.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="at-ring"></svg><div><span class="e"><i></i>APPROVED</span><strong id="at-h">No applications yet</strong><small id="at-hs">Approved attorneys are on the prelaunch waiting list.</small></div></div>
+  <div class="card stc"><i>READY FOR REVIEW</i><strong id="at-r">0</strong><small>ID verified and fee paid</small></div>
+  <div class="card stc"><i>IN PROGRESS</i><strong id="at-p">0</strong><small>ID check or fee not finished</small></div></div>
+ <table><thead><tr><th>NAME</th><th>WHERE</th><th>LICENCE</th><th>ID CHECK</th><th>FEE</th><th>STATUS</th><th></th></tr></thead><tbody id="at-rows"></tbody></table>
 </section>
 
 <section data-p="ref" hidden>
@@ -202,7 +210,18 @@ document.getElementById('iv-go').onclick=function(){var er=document.getElementBy
     document.getElementById('iv-email').value='';document.getElementById('iv-note').value='';ivList();})
   .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
 document.getElementById('iv-copy').onclick=function(){var b=this,t=document.getElementById('iv-url').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('iv-url'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
-var _start=start;start=function(){_start();invs();cases();ivList();refList()};
+
+var ATL=[];
+function atList(){api('/api/admin/attorneys').then(function(r){return r.ok?r.json():[]}).then(function(l){ATL=l;atRender()})}
+function atRender(){var n=ATL.length,ap=ATL.filter(function(a){return a.review==='approved'}).length,rd=ATL.filter(function(a){return a.paid&&a.id_check==='Approved'&&a.review==='pending'}).length;
+  document.getElementById('at-n').textContent=n;document.getElementById('at-r').textContent=rd;document.getElementById('at-p').textContent=ATL.filter(function(a){return !a.paid}).length;
+  ring('at-ring',n?ap/n:0,n?ap+'/'+n:'0');document.getElementById('at-h').textContent=n?ap+' of '+n+' approved':'No applications yet';
+  document.getElementById('at-rows').innerHTML=ATL.map(function(a){var st=a.review==='approved'?'<span class="okv">Approved</span>':a.review==='declined'?'<span class="err">Declined</span>':a.review==='pending'?'Ready for review':'In progress';
+   var act=(a.review==='pending'&&a.paid&&a.id_check==='Approved')?'<button class="p" data-ap="'+a.id+'">Approve</button> <button class="no" data-dc="'+a.id+'">Decline</button>':'';
+   return '<tr><td><div class="who2"><span class="dot" style="background:rgba(124,196,255,.12);color:#7cc4ff">'+(a.as==='firm'?'LF':'AT')+'</span><div><b>'+esc(a.name)+'</b><small>'+esc(a.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(a.region)+', '+esc(a.country)+'</td><td style="color:#a9a6bd">'+esc(a.bar)+'<br><small style="color:#8b8899">'+esc(a.regulator)+' · '+esc(a.year)+'</small></td><td>'+esc(a.id_check)+'</td><td>'+(a.paid?'<span class="okv">Paid</span>':'Not paid')+'</td><td>'+st+'</td><td>'+act+'</td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No attorney applications yet.</td></tr>';
+  [].forEach.call(document.querySelectorAll('[data-ap]'),function(b){b.onclick=function(){if(!confirm('Approve this attorney? They are emailed their approval and their app code.'))return;api('/api/admin/attorneys/'+b.getAttribute('data-ap')+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});
+  [].forEach.call(document.querySelectorAll('[data-dc]'),function(b){b.onclick=function(){var why=prompt('Reason for declining (sent to them by email):');if(why===null)return;api('/api/admin/attorneys/'+b.getAttribute('data-dc')+'/decline',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reason:why})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});}
+var _start=start;start=function(){_start();invs();cases();ivList();refList();atList()};
 </script>
 <script>
 (function(){
