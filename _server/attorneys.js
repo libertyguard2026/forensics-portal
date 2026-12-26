@@ -1,13 +1,13 @@
 'use strict';
 // Attorney Connect prelaunch pre-verification (approved by David, Dec 26 2026).
 // On the attorney invite page, opened from the attorney's personal invitation link or QR code:
-//   1 Details (professional details + declaration) → 2 Didit ID check → 3 $115 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
+//   1 Details (professional details + declaration) → 2 Didit ID check → 3 $145.99 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
 // Licence / standing review: done by the admin until the MicroBilt check is connected. On approval the attorney's
 // app code is issued and emailed (to activate the Attorney Portal when the app launches).
 // Records: attorneys/<sha(email)>.json. Didit and Stripe are checked by polling (no extra webhooks needed).
 const crypto = require('crypto');
 const PASS_DAYS = 30;
-const FEE_CENTS = 11500;
+const FEE_CENTS = 14599;
 const YEAR_NOW = () => new Date().getUTCFullYear();
 
 module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp, loadInvite, inviteKey, links }) {
@@ -53,7 +53,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
     } catch (e) { return false; }
   }
 
-  // ---------- Stripe ($115 USD verification fee) ----------
+  // ---------- Stripe ($145.99 USD verification fee) ----------
   const stripeOn = () => /^sk_(live|test)_/.test(E.STRIPE_SECRET_KEY || '');
   const form = (o, p = '') => Object.entries(o).flatMap(([k, v]) => {
     const n = p ? `${p}[${k}]` : k;
@@ -74,7 +74,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
         rec.payment.status = 'paid'; rec.payment.paidAt = iso(); rec.payment.intent = clean(s.payment_intent, 80);
         if (!rec.review) rec.review = { status: 'pending', since: iso() };
         ev(rec, 'fee_paid');
-        mail(rec.email, 'Liberty Guard: verification in progress', [`Thank you, ${rec.firstName}. We received your $115 USD verification fee.`, 'Your credentials and professional information are now being verified. You will receive notification once your verification status has been determined.']).catch(() => {});
+        mail(rec.email, 'Liberty Guard: verification in progress', [`Thank you, ${rec.firstName}. We received your $145.99 USD verification fee.`, 'Your credentials and professional information are now being verified. You will receive notification once your verification status has been determined.']).catch(() => {});
         return true;
       }
     } catch (e) { console.error(iso(), 'stripe check failed', e.message); }
@@ -237,7 +237,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
         }
         r.review = { status: 'declined', at: iso(), by: 'admin', reason: clean(b.reason, 300), since: (r.review || {}).since };
         ev(r, 'declined'); await putJSON(x, r);
-        mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', 'The $115 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
+        mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
         return send(res, 200, { ok: true });
       }
       return send(res, 404, { error: 'not found' });
