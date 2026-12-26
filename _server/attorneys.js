@@ -182,9 +182,9 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
         const s = await stripe('POST', 'checkout/sessions', {
           mode: 'payment', client_reference_id: rec.id, customer_email: rec.email,
           success_url: resumeUrl(rec, pass, '&paid=1'), cancel_url: resumeUrl(rec, pass),
-          line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: FEE_CENTS, product_data: { name: 'Third-Party Professional Verification Fee', description: 'Liberty Guard Attorney Connect Network. One-time, non-refundable.' } } } },
+          line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: FEE_CENTS, product_data: { name: 'Third-Party Professional Verification Fee', description: 'Liberty Guard, LLC · Attorney Connect Network. One-time, non-refundable.' } } } },
           metadata: { attorney_record: rec.id, purpose: 'attorney_verification_fee' },
-          payment_intent_data: { description: 'Liberty Guard attorney verification fee', metadata: { attorney_record: rec.id } }
+          payment_intent_data: { description: 'Liberty Guard, LLC attorney verification fee', metadata: { attorney_record: rec.id } }
         });
         rec.payment = { sessionId: s.id, status: 'open', createdAt: iso(), amount: FEE_CENTS / 100, currency: 'USD' };
         ev(rec, 'payment_started'); await putJSON(k, rec);
