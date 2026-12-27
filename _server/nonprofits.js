@@ -1,18 +1,20 @@
 'use strict';
 // Nonprofit Community Partnership registration (approved by David, Dec 27 2026).
 // On the nonprofit invite page, opened from the nonprofit's own invitation link or QR code:
-//   1 Organization details → 2 Didit verification: the organization (KYB) then the representative's ID (KYC)
+//   1 Organization details → 2 $10.00 USD fee (Stripe) → 3 Didit verification: the organization (KYB) then the representative's ID (KYC)
 //   → 3 Confirmed automatically when both are approved → 4 Invite packet: printable Personal Protection and Family Care
 //   flyers carrying the nonprofit's own referral QR code (LG-NP-…), plus its referral links.
 // Records: nonprofits/<sha('np:'+email)>.json. Didit is checked by polling (no extra webhooks needed).
 const crypto = require('crypto');
 const PASS_DAYS = 60;
+const FEE_CENTS = 1000; // $10.00 USD organization verification fee, non-refundable (approved by David, Dec 27 2026)
 const flyer = require('./flyer');
 
 module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp, loadInvite, inviteKey, QRCode, QRLevel, qrPng }) {
   const SITE = (E.SITE_ORIGIN || 'https://libertyguardapp.com').replace(/\/$/, '');
   const PUBLIC = (E.PUBLIC_URL || 'https://api.libertyguardapp.com').replace(/\/$/, '');
   const DIDIT = (E.DIDIT_BASE || 'https://verification.didit.me').replace(/\/$/, '');
+  const STRIPE = (E.STRIPE_API_BASE || 'https://api.stripe.com').replace(/\/$/, '');
   const key = (email) => `nonprofits/${sha('np:' + email)}.json`;
   const now = () => Date.now();
   const iso = () => new Date().toISOString();
@@ -57,6 +59,27 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
     } catch (e) { return null; }
   }
 
+  // ---------- Stripe ($10.00 USD organization verification fee) ----------
+  const stripeOn = () => /^sk_(live|test)_/.test(E.STRIPE_SECRET_KEY || '');
+  const form = (o, p = '') => Object.entries(o).flatMap(([k, v]) => { const n = p ? `${p}[${k}]` : k; return v && typeof v === 'object' ? form(v, n) : [`${encodeURIComponent(n)}=${encodeURIComponent(v)}`]; });
+  async function stripe(method, path, data) {
+    const r = await fetch(`${STRIPE}/v1/${path}`, { method, headers: { authorization: `Bearer ${E.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded' }, body: data ? form(data).join('&') : undefined, signal: AbortSignal.timeout(20000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || 'Stripe ' + r.status);
+    return j;
+  }
+  const paid = (rec) => !!(rec.payment && rec.payment.status === 'paid');
+  async function payRefresh(rec) {
+    if (!rec.payment || !rec.payment.sessionId || paid(rec) || !stripeOn()) return false;
+    try {
+      const s = await stripe('GET', `checkout/sessions/${encodeURIComponent(rec.payment.sessionId)}`);
+      if (s.payment_status === 'paid' && s.amount_total === FEE_CENTS && String(s.currency).toLowerCase() === 'usd' && s.client_reference_id === rec.id) {
+        rec.payment.status = 'paid'; rec.payment.paidAt = iso(); rec.payment.intent = clean(s.payment_intent, 80); ev(rec, 'fee_paid'); return true;
+      }
+    } catch (e) { console.error(iso(), 'nonprofit stripe check failed', e.message); }
+    return false;
+  }
+
   // ---------- referral code (same LG-NP-… codes as the admin Referrals tab) ----------
   async function newReferral(rec) {
     const seq = (await getJSON('referrals/_seq.json').catch(() => null)) || { n: 0 };
@@ -81,7 +104,7 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
     return true;
   }
   async function refresh(rec, pass) {
-    let changed = false;
+    let changed = await payRefresh(rec);
     const a = await diditStatus(rec.kyb);
     if (a) { rec.kyb.status = a; rec.kyb.updatedAt = iso(); changed = true; if (a === 'Approved') ev(rec, 'kyb_verified'); }
     const b = await diditStatus(rec.kyc);
@@ -92,11 +115,11 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
 
   function view(rec) {
     const k = rec.kyb ? rec.kyb.status : 'Not Started', i = rec.kyc ? rec.kyc.status : 'Not Started';
-    const step = rec.status === 'confirmed' ? 4 : rec.status === 'declined' ? 2 : 2;
+    const step = rec.status === 'confirmed' ? 4 : paid(rec) || rec.status === 'declined' ? 3 : 2;
     const out = { ok: true, step, status: rec.status || 'started', org: rec.org, firstName: rec.firstName, email: rec.email,
       kyb: k === 'Approved' ? 'verified' : k === 'Declined' ? 'declined' : k === 'In Review' ? 'review' : rec.kyb ? 'started' : 'not_started',
       id: i === 'Approved' ? 'verified' : i === 'Declined' ? 'declined' : i === 'In Review' ? 'review' : rec.kyc ? 'started' : 'not_started',
-      kybOn: kybOn(), idOn: kycOn() };
+      paid: paid(rec), fee: FEE_CENTS / 100, payOn: stripeOn(), kybOn: kybOn(), idOn: kycOn() };
     if (rec.status === 'confirmed' && rec.ref) {
       const L = refLinks(rec.ref);
       out.packet = { ref: rec.ref, personal: L.personal, family: L.family,
@@ -175,7 +198,26 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
       if (await refresh(rec, pass)) await putJSON(k, rec);
       return send(res, 200, view(rec), H);
     }
+    if (action === 'pay') {
+      if (paid(rec)) return send(res, 409, { error: 'Your verification fee is already paid.' }, H);
+      if (!stripeOn()) return send(res, 503, { error: 'Payments are not switched on yet. Please try again later. Your details are saved.' }, H);
+      if (limited('nppay:' + rec.id, 10, 3600e3)) return send(res, 429, { error: 'Too many attempts. Please try again in an hour.' }, H);
+      try {
+        const s = await stripe('POST', 'checkout/sessions', {
+          mode: 'payment', client_reference_id: rec.id, customer_email: rec.email,
+          success_url: resumeUrl(rec, pass, '&paid=1'), cancel_url: resumeUrl(rec, pass),
+          line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: FEE_CENTS, product_data: { name: 'Organization Verification Fee', description: 'Liberty Guard APP LLC · Nonprofit Community Partnership. One-time, non-refundable.' } } } },
+          metadata: { nonprofit_record: rec.id, purpose: 'nonprofit_verification_fee' },
+          payment_intent_data: { description: 'Liberty Guard APP LLC nonprofit verification fee', metadata: { nonprofit_record: rec.id } }
+        });
+        rec.payment = { sessionId: s.id, status: 'open', createdAt: iso(), amount: FEE_CENTS / 100, currency: 'USD' };
+        ev(rec, 'payment_started'); await putJSON(k, rec);
+        return send(res, 200, { ok: true, url: s.url }, H);
+      } catch (e) { console.error(iso(), 'nonprofit stripe session failed', e.message); return send(res, 503, { error: 'The payment page could not open just now. Please try again.' }, H); }
+    }
+
     if (action === 'verify') {
+      if (!paid(rec)) return send(res, 400, { error: 'Please pay the verification fee first.' }, H);
       // One button: the organization (KYB) first, then the representative's ID.
       if (!b.consent) return send(res, 400, { error: 'Please agree to the Didit checks first.' }, H);
       if (rec.status === 'confirmed') return send(res, 409, { error: 'Your organization is already confirmed.' }, H);
@@ -209,7 +251,7 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
       out.push({ id: r.id, org: r.org, ein: r.ein, website: r.website, name: `${r.firstName} ${r.lastName}`.trim(), role: r.role, email: r.email,
         country: r.country === 'US' ? 'United States' : 'United Kingdom', region: r.region, createdAt: r.createdAt, status: r.status || 'started',
         kyb: r.kyb ? r.kyb.status : 'Not Started', id_check: r.kyc ? r.kyc.status : 'Not Started', ref: r.ref || null,
-        visits: (c.qr || 0) + (c.link || 0), registrations: c.reg || 0, events: (r.events || []).slice(-12) });
+        paid: paid(r), visits: (c.qr || 0) + (c.link || 0), registrations: c.reg || 0, events: (r.events || []).slice(-12) });
     }
     return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
