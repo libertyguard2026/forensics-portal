@@ -276,7 +276,10 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
           events: (i.events || []).filter((e) => e.what !== 'code_sent').slice(-20) });
       }
       const wl = await waitlist.feed(store, BUCKET).catch(() => []);
-      return send(res, 200, { ok: true, invites: out, waitlist: wl });
+      // Attorney pre-verification steps (ID check, approval) for the app's Recent activity.
+      const at = (await attorneys.list().catch(() => [])).map((r) => ({ as: r.as, name: r.name, email: r.email, country: r.country, region: r.region,
+        events: (r.events || []).filter((e) => ['id_verified', 'id_failed', 'approved', 'declined'].includes(e.what)) }));
+      return send(res, 200, { ok: true, invites: out, waitlist: wl, attorneys: at });
     }
     if (parts[0] === 'alerts' && parts[1] === 'settings') {
       const s = b && b.settings ? await alerts.save(b.settings) : await alerts.settings();
