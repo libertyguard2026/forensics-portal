@@ -59,6 +59,23 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
 .login{max-width:520px;margin:60px auto}
 @media(max-width:1000px){.r1{grid-template-columns:1fr 1fr}.r1 .hero{grid-column:1/-1}.r2{grid-template-columns:1fr}}
 @media(max-width:700px){.g{grid-template-columns:1fr}.r1{grid-template-columns:1fr}.wrap,.ws-hd,.nav{padding-left:16px;padding-right:16px}.ph h1{font-size:25px}}
+.seg3{display:flex;width:fit-content;gap:2px;background:#07060c;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 12px}
+.seg3 button{background:none;border:0;border-radius:999px;padding:6px 16px;color:var(--dim);font:12px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+.seg3 button.on{background:rgba(185,168,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(185,168,255,.45)}
+.pvb{margin-left:10px;background:none;border:1px solid rgba(185,168,255,.55);color:#e9e4ff;border-radius:999px;padding:10px 18px;font:13px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .2s ease}.pvb:hover{background:rgba(185,168,255,.1)}
+.bl{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px;text-align:left;max-height:420px;overflow:auto}
+.bl .it{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#0c0b13;animation:blIn .35s ease both}
+@keyframes blIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bl .it img{width:46px;height:46px;background:#fff;border-radius:8px;padding:3px;flex:none}
+.bl .it div{flex:1;min-width:0}.bl .it b{display:block;font-size:13px;color:#fff;font-weight:400;overflow:hidden;text-overflow:ellipsis}.bl .it small{display:block;margin:2px 0 0!important;font-size:11.5px;color:#8b8899!important}
+.ms{flex:none;white-space:nowrap;font-size:12px;border-radius:999px;padding:5px 11px;border:1px solid rgba(139,136,153,.4);color:#8b8899;transition:color .3s ease,border-color .3s ease}
+.ms.sent{color:#b9a8ff;border-color:rgba(185,168,255,.45)}.ms.opened{color:#7cc4ff;border-color:rgba(124,196,255,.45)}.ms.registered{color:var(--ok);border-color:rgba(126,224,168,.45)}.ms.failed,.ms.cancelled{color:var(--bad);border-color:rgba(255,180,180,.4)}
+.qrc .sum{font-size:13px;color:#fff;margin:0 0 2px;align-self:flex-start}.qrc .sumt{align-self:flex-start;text-align:left;margin:2px 0 10px!important}
+.skp{align-self:flex-start;text-align:left;font-size:12px;color:#8b8899;margin:12px 0 0}
+#pv{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#pv.on{opacity:1;pointer-events:auto}#pv .pvw{width:min(720px,100%);height:min(88vh,1000px);display:flex;flex-direction:column;gap:12px;transform:translateY(8px);transition:transform .25s ease}#pv.on .pvw{transform:none}
+#pv iframe{flex:1;width:100%;border:1px solid var(--line2);border-radius:18px;background:#f4f2fa}#pv .pvf{display:flex;justify-content:space-between;align-items:center;gap:10px}#pv .pvf span{font-size:13px;color:var(--dim)}
+@media(max-width:700px){.pvb{margin:10px 0 0}.bl .it{flex-wrap:wrap}.bl .it div{flex-basis:calc(100% - 70px)}.bl .it .ms{margin-left:58px}}
 [hidden]{display:none!important}
 </style></head><body>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me" id="me" hidden><span>Administrator · Liberty Guard<span class="ws-av" aria-hidden="true">LG</span></span><button type="button" id="out">Sign out</button></div></div>
@@ -93,13 +110,16 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
  <div class="r2"><div class="card"><p class="k">NEW INVITATION</p>
    <div class="seg2" id="iv-seg"><button type="button" data-k="personal">Personal</button><button type="button" data-k="family">Family</button><button type="button" data-k="law">Attorney</button><button type="button" data-k="nonprofit" class="on">Nonprofit</button><button type="button" data-k="agency">Data agency</button></div>
    <input type="hidden" id="iv-kind" value="nonprofit"><p class="hint" id="iv-hint">They confirm their work email with a 6-digit code.</p>
-   <label id="iv-elab">Their work email</label><input id="iv-email" type="email" autocomplete="off" placeholder="name@organization.org">
+   <div class="seg3" id="iv-mode" hidden><button type="button" data-m="one" class="on">One attorney</button><button type="button" data-m="many">Many attorneys</button></div>
+   <label id="iv-elab">Their work email</label><input id="iv-email" type="email" autocomplete="off" placeholder="name@organization.org"><textarea id="iv-many" rows="7" hidden placeholder="jane@lawfirm.com&#10;sam@solicitors.co.uk"></textarea>
    <label>Note for yourself (optional)</label><input id="iv-note" maxlength="200" placeholder="For example, the organisation's name">
-   <button class="p go" id="iv-go">Create invitation <i>›</i></button> <span id="iv-err" class="err" style="font-size:13px;margin-left:8px"></span></div>
-  <div class="card qrc"><p class="k">LATEST INVITATION</p><p class="empty" id="iv-empty">Your new invitation's QR code will appear here.</p>
-   <div id="iv-new" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="iv-qr" alt="Invitation QR code"></div><p class="t" id="iv-for"></p><small id="iv-exp"></small><p class="out" id="iv-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="iv-copy">Copy link</button><a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR</button></a></div><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div></div>
+   <button class="p go" id="iv-go">Create invitation <i>›</i></button><button type="button" class="pvb" id="iv-pv" hidden>Preview email</button> <span id="iv-err" class="err" style="font-size:13px;margin-left:8px"></span></div>
+  <div class="card qrc"><p class="k" id="iv-ck">LATEST INVITATION</p><p class="empty" id="iv-empty">Your new invitation's QR code will appear here.</p>
+   <div id="iv-bulk" hidden style="width:100%;display:flex;flex-direction:column"><p class="sum" id="iv-bsum"></p><small class="sumt">Sent from support@libertyguardapp.com, each with the attorney's own button and QR code. The rest go out automatically, a few at a time.</small><div class="bl" id="iv-blist"></div><p class="skp" id="iv-bskip" hidden></p></div>
+   <div id="iv-new" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="iv-qr" alt="Invitation QR code"></div><p class="t" id="iv-for"></p><small id="iv-exp"></small><p class="out" id="iv-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="iv-copy">Copy link</button><a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR</button></a></div><p id="iv-mst" style="font-size:12.5px;color:var(--dim);margin:12px 0 0" hidden></p><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div></div>
  <div class="lh"><h3>All invitations</h3><div class="flt" id="iv-flt"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="waiting">Waiting</button><button type="button" data-f="joined">Joined</button><button type="button" data-f="ended">Ended</button></div></div>
  <table><tbody id="iv-rows"></tbody></table>
+ <div id="pv" aria-hidden="true"><div class="pvw"><iframe id="pv-f" title="Attorney invitation email preview"></iframe><div class="pvf"><span id="pv-s"></span><button type="button" class="pvb" id="pv-x" style="margin:0">Close preview</button></div></div></div>
 </section>
 
 <section data-p="att" hidden>
@@ -187,12 +207,13 @@ function caseDetail(id){api('/api/admin/cases/'+id).then(function(r){return r.js
  })}
 var IVL=[],IVF='all';
 function ivList(){api('/api/admin/invites').then(function(r){return r.ok?r.json():[]}).then(function(list){IVL=list;ivRender();ivStats()})}
+var IVMAIL={queued:'Email waiting to send',sent:'Email sent',failed:'Email could not be sent',cancelled:'Email not sent'};
 var IVLAB={sent:'Waiting',opened:'Opened',verified:'Email confirmed',registered:'Registered',revoked:'Cancelled',expired:'Expired'};
 var IVCOL={law:['AT','rgba(124,196,255,.12)','#7cc4ff'],nonprofit:['NP','rgba(126,224,168,.12)','#7ee0a8'],agency:['DA','rgba(255,213,154,.12)','#ffd59a'],personal:['PE','rgba(185,168,255,.14)','#b9a8ff'],family:['FA','rgba(244,114,182,.12)','#f472b6']};
 function ivGroup(i){return i.status==='sent'?'waiting':(i.status==='registered'||i.status==='opened'||i.status==='verified')?'joined':'ended'}
 function ivRender(){var L=IVL.filter(function(i){return IVF==='all'||ivGroup(i)===IVF});
   document.getElementById('iv-rows').innerHTML=L.map(function(i){var c=IVCOL[i.kind]||IVCOL.law;var title=i.registration?i.registration.organization:(i.note||i.type);
-   return '<tr><td><div class="who2"><span class="dot" style="background:'+c[1]+';color:'+c[2]+'">'+c[0]+'</span><div><b>'+esc(title)+'</b><small>'+esc(i.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(i.type)+'</td><td style="color:#8b8899">Sent '+esc(String(i.createdAt).slice(0,10))+(i.status==='sent'?'<br><small>Expires '+esc(String(i.expiresAt).slice(0,10))+'</small>':'')+'</td><td><span class="st '+esc(i.status)+'">'+esc(IVLAB[i.status]||i.status)+'</span>'+(i.registration&&i.registration.area?'<br><small style="color:#8b8899">'+esc(i.registration.area)+'</small>':'')+(i.app?'<br><small style="color:'+(i.app.status==='linked'?'var(--ok)':'#a9a6bd')+'">App: '+(i.app.status==='linked'?'linked '+esc(String(i.app.linkedAt||'').slice(0,10)):'code sent')+'</small>':(i.kind==='agency'&&i.status==='registered'?'<br><small style="color:#a9a6bd">App code held until access opens</small>':''))+'</td><td style="text-align:right">'+(i.status==='sent'||i.status==='verified'||i.status==='opened'?'<button class="no" data-rv="'+esc(i.id)+'">Cancel</button>':'')+(i.status==='registered'&&!(i.app&&i.app.status==='linked')?'<button class="no" data-ac="'+esc(i.id)+'">'+(i.app?'New app code':'Send app code')+'</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="5">'+(IVL.length?'No invitations here.':'No invitations yet.')+'</td></tr>';
+   return '<tr><td><div class="who2"><span class="dot" style="background:'+c[1]+';color:'+c[2]+'">'+c[0]+'</span><div><b>'+esc(title)+'</b><small>'+esc(i.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(i.type)+'</td><td style="color:#8b8899">Sent '+esc(String(i.createdAt).slice(0,10))+(i.status==='sent'?'<br><small>Expires '+esc(String(i.expiresAt).slice(0,10))+'</small>':'')+'</td><td><span class="st '+esc(i.status)+'">'+esc(IVLAB[i.status]||i.status)+'</span>'+(i.mail?'<br><small style="color:'+(i.mail.status==='sent'?'#b9a8ff':i.mail.status==='failed'?'var(--bad)':'#8b8899')+'">'+esc(IVMAIL[i.mail.status]||'')+'</small>':'')+(i.registration&&i.registration.area?'<br><small style="color:#8b8899">'+esc(i.registration.area)+'</small>':'')+(i.app?'<br><small style="color:'+(i.app.status==='linked'?'var(--ok)':'#a9a6bd')+'">App: '+(i.app.status==='linked'?'linked '+esc(String(i.app.linkedAt||'').slice(0,10)):'code sent')+'</small>':(i.kind==='agency'&&i.status==='registered'?'<br><small style="color:#a9a6bd">App code held until access opens</small>':''))+'</td><td style="text-align:right">'+(i.status==='sent'||i.status==='verified'||i.status==='opened'?'<button class="no" data-rv="'+esc(i.id)+'">Cancel</button>':'')+(i.status==='registered'&&!(i.app&&i.app.status==='linked')?'<button class="no" data-ac="'+esc(i.id)+'">'+(i.app?'New app code':'Send app code')+'</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="5">'+(IVL.length?'No invitations here.':'No invitations yet.')+'</td></tr>';
   [].forEach.call(document.querySelectorAll('[data-ac]'),function(b){b.onclick=function(){if(!confirm(b.textContent==='Send app code'?'Send their app code now? It will be emailed to them.':'Make a new app code? Their old code will stop working.'))return;api('/api/admin/invites/'+b.getAttribute('data-ac')+'/app-code',{method:'POST'}).then(function(r){return r.json()}).then(function(j){if(j&&j.link)prompt((j.emailed?'Emailed to ':'Email could not be sent. Copy it and send it to ')+j.email+':',j.link.code+'   '+j.link.url);else alert((j&&j.error)||'Could not make a new code.');ivList()})}});
   [].forEach.call(document.querySelectorAll('[data-rv]'),function(b){b.onclick=function(){if(!confirm('Cancel this invitation? The link and QR code will stop working.'))return;api('/api/admin/invites/'+b.getAttribute('data-rv')+'/revoke',{method:'POST'}).then(ivList)}});}
 function ivStats(){var n=IVL.length,j=IVL.filter(function(i){return i.status==='registered'||i.status==='opened'}).length,v=IVL.filter(function(i){return i.status==='verified'}).length,w=IVL.filter(function(i){return i.status==='sent'}).length;
@@ -207,7 +228,7 @@ document.getElementById('iv-go').onclick=function(){var er=document.getElementBy
     document.getElementById('iv-for').textContent=(j.type+' · '+j.email).toUpperCase();document.getElementById('iv-url').textContent=j.url;
     document.getElementById('iv-warn').hidden=!!j.emailReady||/Personal|Family/.test(j.type);document.getElementById('iv-new').hidden=false;document.getElementById('iv-empty').hidden=true;document.getElementById('iv-exp').textContent='Works once · expires '+String(j.expiresAt).slice(0,10);
     var dl=document.getElementById('iv-dl');dl.href=src;dl.download='liberty-guard-invitation.svg';var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=600;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,600,600);c.toBlob(function(bl){if(bl){dl.href=URL.createObjectURL(bl);dl.download='liberty-guard-invitation.png'}},'image/png')}catch(e){}};im.src=src;
-    document.getElementById('iv-email').value='';document.getElementById('iv-note').value='';ivList();})
+    document.getElementById('iv-email').value='';document.getElementById('iv-note').value='';window._ivLast=j.mail?j.id:null;document.getElementById('iv-bulk').hidden=true;ivList();})
   .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
 document.getElementById('iv-copy').onclick=function(){var b=this,t=document.getElementById('iv-url').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('iv-url'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
 
@@ -251,7 +272,45 @@ window._navInit=function(){if(window._navDone)return;window._navDone=1;var v='ap
 [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.addEventListener('click',function(){if(!b.classList.contains('on'))showView(b.getAttribute('data-v'))})});
 [].forEach.call(document.querySelectorAll('#iv-seg button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#iv-seg button'),function(x){x.classList.toggle('on',x===b)});var k=b.getAttribute('data-k'),open=k==='personal'||k==='family';
   document.getElementById('iv-kind').value=k;document.getElementById('iv-hint').textContent=open?'They open their plan page directly. No email code.':k==='law'?'Their link and QR code open the Attorney Connect page and pre-verification directly. You see when they open it.':'They confirm their work email with a 6-digit code.';
-  document.getElementById('iv-elab').textContent=open?'Their email':'Their work email';document.getElementById('iv-email').placeholder=open?'name@example.com':'name@organization.org'})});
+  document.getElementById('iv-elab').textContent=open?'Their email':'Their work email';document.getElementById('iv-email').placeholder=open?'name@example.com':'name@organization.org';
+  document.getElementById('iv-mode').hidden=k!=='law';document.getElementById('iv-pv').hidden=k!=='law';ivMode(IVM)})});
+// ---------- many attorneys at once: the portal emails each one their own invitation ----------
+var IVM='one',IVB=null,IVP=null;
+function ivMode(m){IVM=m;[].forEach.call(document.querySelectorAll('#iv-mode button'),function(x){x.classList.toggle('on',x.getAttribute('data-m')===m)});
+  var k=document.getElementById('iv-kind').value,many=m==='many'&&k==='law';
+  document.getElementById('iv-email').hidden=many;document.getElementById('iv-many').hidden=!many;
+  document.getElementById('iv-elab').textContent=many?'Attorney emails, one per line':(k==='personal'||k==='family'?'Their email':'Their work email');ivCount()}
+function ivEmails(){return document.getElementById('iv-many').value.split(/[\s,;]+/).map(function(x){return x.trim().toLowerCase()}).filter(function(x,i,a){return x&&a.indexOf(x)===i})}
+function ivCount(){var many=IVM==='many'&&document.getElementById('iv-kind').value==='law',n=ivEmails().filter(function(x){return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x)}).length;
+  document.getElementById('iv-go').innerHTML=(many?('Create and send '+(n?n+' ':'')+'invitation'+(n===1?'':'s')):'Create invitation')+' <i>›</i>'}
+[].forEach.call(document.querySelectorAll('#iv-mode button'),function(b){b.onclick=function(){ivMode(b.getAttribute('data-m'))}});
+document.getElementById('iv-many').addEventListener('input',ivCount);
+function ivMailState(i){if(!i)return['queued','Waiting to send'];if(i.status==='registered')return['registered','Registered'];if(i.openedAt||i.status==='opened')return['opened','Opened'];var m=i.mail&&i.mail.status;
+  return m==='sent'?['sent','Sent']:m==='failed'?['failed','Could not be sent']:m==='cancelled'?['cancelled','Not sent']:['queued','Waiting to send']}
+function ivPoll(on){if(on&&!IVP)IVP=setInterval(ivList,15000);if(!on&&IVP){clearInterval(IVP);IVP=null}}
+function ivBulkRender(){if(!IVB)return false;var by={};IVL.forEach(function(i){by[i.id]=i});var sent=0,wait=0;
+  document.getElementById('iv-blist').innerHTML=IVB.created.map(function(c){var st=ivMailState(by[c.id]);if(st[0]!=='queued')sent++;else wait++;
+    return '<div class="it"><img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.qr)+'"><div><b>'+esc(c.email)+'</b><small>Attorney invitation</small></div><span class="ms '+st[0]+'">'+st[1]+'</span></div>'}).join('');
+  var n=IVB.created.length;document.getElementById('iv-bsum').textContent=n+' invitation'+(n===1?'':'s')+' created \u00b7 '+sent+' sent';
+  var sk=IVB.skipped||[];var e=document.getElementById('iv-bskip');e.hidden=!sk.length;e.textContent=sk.length?'Not sent: '+sk.map(function(x){return x.email+' ('+x.reason.toLowerCase()+')'}).join(', '):'';
+  return wait>0}
+function ivSingleMail(){var id=window._ivLast,el=document.getElementById('iv-mst');if(!id){el.hidden=true;return false}var i=IVL.filter(function(x){return x.id===id})[0];if(!i||!i.mail){el.hidden=true;return false}
+  var st=ivMailState(i);el.hidden=false;el.textContent='Invitation email: '+st[1];return st[0]==='queued'}
+var _ivRender=ivRender;ivRender=function(){_ivRender();var a=ivBulkRender(),b=ivSingleMail();ivPoll(a||b)};
+var _ivGo=document.getElementById('iv-go').onclick;
+document.getElementById('iv-go').onclick=function(){var law=document.getElementById('iv-kind').value==='law';
+  if(!(law&&IVM==='many')){IVB=null;document.getElementById('iv-bulk').hidden=true;document.getElementById('iv-ck').textContent='LATEST INVITATION';return _ivGo.apply(this,arguments)}
+  var er=document.getElementById('iv-err'),btn=this,list=ivEmails();er.textContent='';if(!list.length){er.textContent='Paste at least one attorney email.';return}
+  if(!confirm('Create '+list.length+' invitation'+(list.length===1?'':'s')+' and email each attorney from support@libertyguardapp.com?'))return;btn.disabled=true;
+  api('/api/admin/invites/bulk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({emails:list,note:document.getElementById('iv-note').value})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})}).then(function(j){
+    IVB=j;window._ivLast=null;document.getElementById('iv-ck').textContent='INVITATION EMAILS';document.getElementById('iv-empty').hidden=true;document.getElementById('iv-new').hidden=true;document.getElementById('iv-bulk').hidden=false;
+    document.getElementById('iv-many').value='';document.getElementById('iv-note').value='';ivCount();ivBulkRender();ivList()})
+  .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
+document.getElementById('iv-pv').onclick=function(){var b=this;b.disabled=true;api('/api/admin/invites/preview').then(function(r){return r.json()}).then(function(j){
+  document.getElementById('pv-f').srcdoc=j.html||'';document.getElementById('pv-s').textContent='Subject: '+(j.subject||'');var o=document.getElementById('pv');o.setAttribute('aria-hidden','false');o.classList.add('on')}).catch(function(){}).then(function(){b.disabled=false})};
+function pvClose(){var o=document.getElementById('pv');o.classList.remove('on');o.setAttribute('aria-hidden','true')}
+document.getElementById('pv-x').onclick=pvClose;document.getElementById('pv').addEventListener('click',function(e){if(e.target===this)pvClose()});
 [].forEach.call(document.querySelectorAll('#iv-flt button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#iv-flt button'),function(x){x.classList.toggle('on',x===b)});IVF=b.getAttribute('data-f');ivRender()})});
 document.getElementById('out').onclick=function(){try{sessionStorage.removeItem('dfipk');sessionStorage.removeItem('lgadm_v')}catch(e){}location.reload()};
 /* referrals */
