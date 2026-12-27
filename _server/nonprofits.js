@@ -35,7 +35,9 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
   }
 
   // ---------- Didit: organization (KYB) and representative ID (KYC) ----------
-  const kybOn = () => !!(E.DIDIT_API_KEY && E.DIDIT_KYB_WORKFLOW_ID);
+  // Didit "Company onboarding" KYB workflow published by David on Dec 27 2026 (a workflow ID is not a secret).
+  const KYB_WF = E.DIDIT_KYB_WORKFLOW_ID || '1d9b6e8a-bb49-43c5-b91a-d3e216920eff';
+  const kybOn = () => !!(E.DIDIT_API_KEY && KYB_WF);
   const kycOn = () => !!(E.DIDIT_API_KEY && (E.DIDIT_NONPROFIT_WORKFLOW_ID || E.DIDIT_WORKFLOW_ID));
   async function diditStart(workflow, vendor, callback) {
     const r = await fetch(`${DIDIT}/v3/session/`, { method: 'POST', headers: { 'x-api-key': E.DIDIT_API_KEY, 'content-type': 'application/json' },
@@ -182,7 +184,7 @@ module.exports = function makeNonprofits({ E, putJSON, getJSON, store, BUCKET, s
       try {
         if (!kybDone) {
           if (!kybOn()) return send(res, 503, { error: 'Organization checks are not switched on yet. Please try again later. Your details are saved.' }, H);
-          const s = await diditStart(E.DIDIT_KYB_WORKFLOW_ID, 'np-' + rec.id, resumeUrl(rec, pass, '&v=returned'));
+          const s = await diditStart(KYB_WF, 'np-' + rec.id, resumeUrl(rec, pass, '&v=returned'));
           rec.kyb = { sessionId: s.sessionId, status: 'Not Started', consentAt: iso(), updatedAt: iso() }; ev(rec, 'kyb_started'); await putJSON(k, rec);
           return send(res, 200, { ok: true, url: s.url, check: 'organization' }, H);
         }
