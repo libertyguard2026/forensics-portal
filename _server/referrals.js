@@ -13,8 +13,8 @@ module.exports = function makeReferrals({ E, putJSON, getJSON, store, BUCKET, sh
   function pub(r) {
     const c = r.counts || {};
     const days = [];
-    for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const x = (r.days || {})[d] || {}; days.push({ d, qr: x.qr || 0, link: x.link || 0, app: x.app || 0 }); }
-    return { id: r.id, name: r.name, city: r.city, active: r.active, createdAt: r.createdAt, qr: c.qr || 0, link: c.link || 0, app: c.app || 0, unique: (r.uniq || []).length, days, ...links(r.id) };
+    for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const x = (r.days || {})[d] || {}; days.push({ d, qr: x.qr || 0, link: x.link || 0, app: x.app || 0, reg: x.reg || 0 }); }
+    return { id: r.id, name: r.name, city: r.city, active: r.active, createdAt: r.createdAt, qr: c.qr || 0, link: c.link || 0, app: c.app || 0, reg: c.reg || 0, unique: (r.uniq || []).length, days, ...links(r.id) };
   }
 
   // ---------- public (from libertyguardapp.com) ----------

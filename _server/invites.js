@@ -46,6 +46,9 @@ function qrPng(text, scale = 8) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 const inviteEmail = require('./attorney-invite-email');
+const npEmail = require('./nonprofit-invite-email');
+// Invitation emails the portal sends (Dec 26-27 2026): attorneys and nonprofits.
+const MAILS = { law: inviteEmail, nonprofit: npEmail };
 
 module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, readBody, clientIp, limited }) {
   const SITE = (E.SITE_ORIGIN || 'https://libertyguardapp.com').replace(/\/$/, '');
@@ -131,8 +134,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
     if (req.method === 'GET' && parts[0] === 'qr' && /^[0-9a-f]{64}\.png$/.test(parts[1] || '')) {
       if (limited('invite-qr:' + clientIp(req), 600, 900e3)) return send(res, 429, { error: 'Too many requests.' });
       const t = parts[1].slice(0, 64); const inv = await load(t);
-      if (!inv || inv.kind !== 'law') return send(res, 404, { error: 'not found' });
-      const png = qrPng(`${SITE}/?invite=${t}#${KINDS.law.hash}`);
+      if (!inv || !MAILS[inv.kind]) return send(res, 404, { error: 'not found' });
+      const png = qrPng(`${SITE}/?invite=${t}#${KINDS[inv.kind].hash}`);
       res.writeHead(200, { 'content-type': 'image/png', 'content-length': png.length, 'cache-control': 'private, max-age=86400' });
       return res.end(png);
     }
@@ -152,7 +155,7 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       if (!inv.openedAt) { inv.openedAt = new Date().toISOString(); if (KINDS[inv.kind].open && inv.status === 'sent') inv.status = 'opened'; addEvent(inv, 'opened', inv.openedAt); await putJSON(key(t), inv); }
       // Attorneys and law firms (Dec 26 2026): their personal invitation link opens the Attorney Connect page straight away
       // (no email code); the invited email is used for their pre-verification.
-      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash, ...(inv.kind === 'law' ? { email: inv.email } : {}) }, H);
+      return send(res, 200, { ok: true, kind: inv.kind, page: KINDS[inv.kind].hash, ...(inv.kind === 'law' || inv.kind === 'nonprofit' ? { email: inv.email } : {}) }, H);
     }
     if (st !== 'ok') return send(res, 410, { error: STATE_MSG[st] }, H);
     if (KINDS[inv.kind].open) return send(res, 400, { error: 'This invitation does not need an email code.' }, H);
@@ -263,39 +266,41 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       const token = rid(32); const id = sha(token).slice(0, 12);
       const inv = { id, kind, email, note: clean(b.note, 200), createdAt: new Date().toISOString(), expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [] };
       // Attorneys: the portal emails them the invitation (approved by David, Dec 26 2026).
-      if (kind === 'law') inv.mail = { status: 'queued', queuedAt: inv.createdAt, tries: 0 };
+      if (MAILS[kind]) inv.mail = { status: 'queued', queuedAt: inv.createdAt, tries: 0 };
       await putJSON(key(token), inv);
-      if (kind === 'law') await putJSON(tokKey(token), { token });
+      if (MAILS[kind]) await putJSON(tokKey(token), { token });
       const url = `${SITE}/?invite=${token}#${KINDS[kind].hash}`;
-      if (kind === 'law') mailSoon();
+      if (MAILS[kind]) mailSoon();
       return send(res, 200, { id, url, qr: qrSvg(url), expiresAt: inv.expiresAt, type: KINDS[kind].label, email, emailReady: emailReady(), mail: inv.mail ? 'queued' : null });
     }
     if (req.method === 'POST' && parts.length === 1 && parts[0] === 'bulk') {
       // Many attorneys at once: one invitation (own tracked link and QR code) and one email each.
       let b = {}; try { b = JSON.parse((await readBody(req, 300000)).toString() || '{}'); } catch (e) { b = {}; }
+      const bk = b.kind === 'nonprofit' ? 'nonprofit' : 'law';
       const raw = Array.isArray(b.emails) ? b.emails : String(b.emails || '').split(/[\s,;]+/);
       const seen = new Set(), list = [], skipped = [];
       for (const r of raw) { const e = lower(r).replace(/^<|>$/g, ''); if (!e) continue; if (seen.has(e)) continue; seen.add(e); if (!EMAIL_RE.test(e)) skipped.push({ email: e, reason: 'Not a valid email' }); else list.push(e); }
-      if (!list.length) return send(res, 400, { error: skipped.length ? 'None of these are valid email addresses.' : 'Paste at least one attorney email.' });
+      if (!list.length) return send(res, 400, { error: skipped.length ? 'None of these are valid email addresses.' : bk === 'nonprofit' ? 'Paste at least one nonprofit email.' : 'Paste at least one attorney email.' });
       if (list.length > 500) return send(res, 400, { error: 'Please paste up to 500 emails at a time.' });
       const active = new Set();
-      for (const k of (await store.list(BUCKET, 'invites/')).filter((x) => x.endsWith('.json'))) { const i = await getJSON(k).catch(() => null); if (i && i.kind === 'law' && state(i) !== 'revoked' && state(i) !== 'expired') active.add(i.email); }
+      for (const k of (await store.list(BUCKET, 'invites/')).filter((x) => x.endsWith('.json'))) { const i = await getJSON(k).catch(() => null); if (i && i.kind === bk && state(i) !== 'revoked' && state(i) !== 'expired') active.add(i.email); }
       const created = [];
       for (const email of list) {
         if (active.has(email)) { skipped.push({ email, reason: 'Already invited' }); continue; }
         const token = rid(32); const id = sha(token).slice(0, 12); const at = new Date().toISOString();
-        const inv = { id, kind: 'law', email, note: clean(b.note, 200), createdAt: at, expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [], mail: { status: 'queued', queuedAt: at, tries: 0 } };
+        const inv = { id, kind: bk, email, note: clean(b.note, 200), createdAt: at, expiresAt: new Date(now() + INVITE_DAYS * 864e5).toISOString(), status: 'sent', events: [], mail: { status: 'queued', queuedAt: at, tries: 0 } };
         await putJSON(key(token), inv); await putJSON(tokKey(token), { token });
-        const url = `${SITE}/?invite=${token}#${KINDS.law.hash}`;
+        const url = `${SITE}/?invite=${token}#${KINDS[bk].hash}`;
         created.push({ id, email, url, qr: qrSvg(url), expiresAt: inv.expiresAt });
       }
       if (created.length) mailSoon();
       return send(res, 200, { ok: true, created, skipped, mailReady: smtp.ready() });
     }
-    if (req.method === 'GET' && parts.length === 1 && parts[0] === 'preview') {
+    if (req.method === 'GET' && (parts.length === 1 || parts.length === 2) && parts[0] === 'preview') {
+      const pk = parts[1] === 'nonprofit' ? 'nonprofit' : 'law';
       // The attorney invitation email as attorneys receive it (example link and QR code).
-      const url = `${SITE}/?invite=${'0'.repeat(64)}#${KINDS.law.hash}`;
-      const m = inviteEmail.build({ url, qrUrl: 'data:image/png;base64,' + qrPng(url, 6).toString('base64') });
+      const url = `${SITE}/?invite=${'0'.repeat(64)}#${KINDS[pk].hash}`;
+      const m = MAILS[pk].build({ url, qrUrl: 'data:image/png;base64,' + qrPng(url, 6).toString('base64') });
       return send(res, 200, { subject: m.subject, html: m.html });
     }
     if (req.method === 'POST' && parts.length === 2 && parts[1] === 'revoke' && /^[0-9a-f]{12}$/.test(parts[0])) {
@@ -342,8 +347,8 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       }
       if (!next) return;
       const token = await tokenFor(next.k); if (!token) { next.i.mail.status = 'failed'; await putJSON(next.k, next.i); return; }
-      const url = `${SITE}/?invite=${token}#${KINDS.law.hash}`;
-      const m = inviteEmail.build({ url, qrUrl: `${PUBLIC}/api/invite/qr/${token}.png` });
+      const url = `${SITE}/?invite=${token}#${KINDS[next.i.kind].hash}`;
+      const m = (MAILS[next.i.kind] || inviteEmail).build({ url, qrUrl: `${PUBLIC}/api/invite/qr/${token}.png` });
       lastSent = now();
       try {
         await smtp.send({ to: next.i.email, subject: m.subject, text: m.text, html: m.html, fromName: 'Liberty Guard' });
@@ -387,7 +392,9 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       // Attorney pre-verification steps (ID check, approval) for the app's Recent activity.
       const at = (await attorneys.list().catch(() => [])).map((r) => ({ as: r.as, name: r.name, email: r.email, country: r.country, region: r.region,
         events: (r.events || []).filter((e) => ['id_verified', 'id_failed', 'approved', 'declined'].includes(e.what)) }));
-      return send(res, 200, { ok: true, invites: out, waitlist: wl, attorneys: at });
+      const nps = (await nonprofits.list().catch(() => [])).map((r) => ({ as: 'nonprofit', name: r.org, email: r.email, country: r.country, region: r.region,
+        events: (r.events || []).filter((e) => ['kyb_verified', 'id_verified', 'approved', 'declined', 'kyb_failed', 'id_failed'].includes(e.what)) }));
+      return send(res, 200, { ok: true, invites: out, waitlist: wl, attorneys: at, nonprofits: nps });
     }
     if (parts[0] === 'alerts' && parts[1] === 'settings') {
       const s = b && b.settings ? await alerts.save(b.settings) : await alerts.settings();
@@ -414,5 +421,6 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
 
   const waitlist = require('./waitlist')({ E, putJSON, getJSON, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp });
   const attorneys = require('./attorneys')({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp, loadInvite: load, inviteKey: key, links });
-  return { route, admin, qrSvg, emailReady, links, internal, alerts, waitlist, attorneys };
+  const nonprofits = require('./nonprofits')({ E, putJSON, getJSON, store, BUCKET, sha, rid, clean, send, smtp, alerts, regions, cors, preflight, body, limited, clientIp, loadInvite: load, inviteKey: key, QRCode, QRLevel, qrPng });
+  return { route, admin, qrSvg, emailReady, links, internal, alerts, waitlist, attorneys, nonprofits };
 };

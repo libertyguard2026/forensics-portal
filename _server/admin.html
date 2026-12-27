@@ -79,7 +79,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
 [hidden]{display:none!important}
 </style></head><body>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me" id="me" hidden><span>Administrator · Liberty Guard<span class="ws-av" aria-hidden="true">LG</span></span><button type="button" id="out">Sign out</button></div></div>
-<div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="att">Attorneys</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
+<div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="att">Attorneys</button><button data-v="np">Nonprofits</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
 <div class="wrap">
 <div id="login" class="card login"><p class="k">LIBERTY GUARD · ADMIN</p><label>Admin key<input id="key" type="password" autocomplete="off"></label><p id="kcount" style="margin:-4px 0 12px;font-size:12px;color:#8b8899">0 characters. The admin key has 48.</p><button class="p go" id="go">Sign in <i>›</i></button> <span id="lerr" class="err"></span></div>
 <div id="app" hidden><div class="pg" id="pg">
@@ -115,7 +115,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
    <label>Note for yourself (optional)</label><input id="iv-note" maxlength="200" placeholder="For example, the organisation's name">
    <button class="p go" id="iv-go">Create invitation <i>›</i></button><button type="button" class="pvb" id="iv-pv" hidden>Preview email</button> <span id="iv-err" class="err" style="font-size:13px;margin-left:8px"></span></div>
   <div class="card qrc"><p class="k" id="iv-ck">LATEST INVITATION</p><p class="empty" id="iv-empty">Your new invitation's QR code will appear here.</p>
-   <div id="iv-bulk" hidden style="width:100%;display:flex;flex-direction:column"><p class="sum" id="iv-bsum"></p><small class="sumt">Sent from support@libertyguardapp.com, each with the attorney's own button and QR code. The rest go out automatically, a few at a time.</small><div class="bl" id="iv-blist"></div><p class="skp" id="iv-bskip" hidden></p></div>
+   <div id="iv-bulk" hidden style="width:100%;display:flex;flex-direction:column"><p class="sum" id="iv-bsum"></p><small class="sumt">Sent from support@libertyguardapp.com, each with their own button and QR code. The rest go out automatically, a few at a time.</small><div class="bl" id="iv-blist"></div><p class="skp" id="iv-bskip" hidden></p></div>
    <div id="iv-new" hidden style="display:flex;flex-direction:column;align-items:center"><div class="qrb"><img id="iv-qr" alt="Invitation QR code"></div><p class="t" id="iv-for"></p><small id="iv-exp"></small><p class="out" id="iv-url" style="margin:0 0 12px"></p><div class="bt"><button type="button" id="iv-copy">Copy link</button><a id="iv-dl" download="liberty-guard-invitation.png"><button type="button">Download QR</button></a></div><p id="iv-mst" style="font-size:12.5px;color:var(--dim);margin:12px 0 0" hidden></p><p id="iv-warn" class="err" style="font-size:12.5px" hidden>Invitation emails are not switched on yet, so this person can't receive their 6-digit code until the email setup is finished.</p></div></div></div>
  <div class="lh"><h3>All invitations</h3><div class="flt" id="iv-flt"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="waiting">Waiting</button><button type="button" data-f="joined">Joined</button><button type="button" data-f="ended">Ended</button></div></div>
  <table><tbody id="iv-rows"></tbody></table>
@@ -128,6 +128,14 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
   <div class="card stc"><i>READY FOR REVIEW</i><strong id="at-r">0</strong><small>ID verified and fee paid</small></div>
   <div class="card stc"><i>IN PROGRESS</i><strong id="at-p">0</strong><small>ID check or fee not finished</small></div></div>
  <table><thead><tr><th>NAME</th><th>WHERE</th><th>LICENCE</th><th>ID CHECK</th><th>FEE</th><th>STATUS</th><th></th></tr></thead><tbody id="at-rows"></tbody></table>
+</section>
+
+<section data-p="np" hidden>
+ <div class="ph"><h1>Nonprofit registrations</h1><span class="cnt" id="np-n">0</span></div><p class="psub">Nonprofits who registered from their invitation: organization check (Didit KYB) and the representative's ID, then confirmed automatically with their invite packet and LG-NP code.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="np-ring"></svg><div><span class="e"><i></i>CONFIRMED</span><strong id="np-h">No registrations yet</strong><small>Confirmed nonprofits have their printable flyers and QR codes.</small></div></div>
+  <div class="card stc"><i>VISITS FROM FLYERS</i><strong id="np-v">0</strong><small>QR scans and link visits</small></div>
+  <div class="card stc"><i>REGISTRATIONS</i><strong id="np-g">0</strong><small>Personal and Family sign-ups they brought</small></div></div>
+ <table><thead><tr><th>ORGANIZATION</th><th>WHERE</th><th>ORGANIZATION CHECK</th><th>ID CHECK</th><th>CODE</th><th>REACH</th><th>STATUS</th><th></th></tr></thead><tbody id="np-rows"></tbody></table>
 </section>
 
 <section data-p="ref" hidden>
@@ -242,7 +250,18 @@ function atRender(){var n=ATL.length,ap=ATL.filter(function(a){return a.review==
    return '<tr><td><div class="who2"><span class="dot" style="background:rgba(124,196,255,.12);color:#7cc4ff">'+(a.as==='firm'?'LF':'AT')+'</span><div><b>'+esc(a.name)+'</b><small>'+esc(a.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(a.region)+', '+esc(a.country)+'</td><td style="color:#a9a6bd">'+esc(a.bar)+'<br><small style="color:#8b8899">'+esc(a.regulator)+' · '+esc(a.year)+'</small></td><td>'+esc(a.id_check)+'</td><td>'+(a.feeFree?'<span class="okv">Free (England)</span>':a.paid?'<span class="okv">Paid</span>':'Not paid')+'</td><td>'+st+'</td><td>'+act+'</td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No attorney applications yet.</td></tr>';
   [].forEach.call(document.querySelectorAll('[data-ap]'),function(b){b.onclick=function(){if(!confirm('Approve this attorney? They are emailed their approval and their app code.'))return;api('/api/admin/attorneys/'+b.getAttribute('data-ap')+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});
   [].forEach.call(document.querySelectorAll('[data-dc]'),function(b){b.onclick=function(){var why=prompt('Reason for declining (sent to them by email):');if(why===null)return;api('/api/admin/attorneys/'+b.getAttribute('data-dc')+'/decline',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reason:why})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});}
-var _start=start;start=function(){_start();invs();cases();ivList();refList();atList()};
+var NPL=[];
+function npList(){api('/api/admin/nonprofits').then(function(r){return r.ok?r.json():[]}).then(function(l){NPL=l;npRender()})}
+function npRender(){var n=NPL.length,c=NPL.filter(function(a){return a.status==='confirmed'}).length,v=0,g=0;NPL.forEach(function(a){v+=a.visits||0;g+=a.registrations||0});
+  document.getElementById('np-n').textContent=n;document.getElementById('np-v').textContent=v;document.getElementById('np-g').textContent=g;
+  ring('np-ring',n?c/n:0,n?c+'/'+n:'0');document.getElementById('np-h').textContent=n?c+' of '+n+' confirmed':'No registrations yet';
+  document.getElementById('np-rows').innerHTML=NPL.map(function(a){var st=a.status==='confirmed'?'<span class="okv">Confirmed</span>':a.status==='declined'?'<span class="err">Declined</span>':'In progress';
+   var rv=(a.kyb==='In Review'||a.id_check==='In Review')&&a.status!=='confirmed'&&a.status!=='declined';
+   var act=rv?'<button class="p" data-npc="'+a.id+'">Confirm</button> <button class="no" data-npd="'+a.id+'">Decline</button>':'';
+   return '<tr><td><div class="who2"><span class="dot" style="background:rgba(126,224,168,.12);color:#7ee0a8">NP</span><div><b>'+esc(a.org)+'</b><small>'+esc(a.name)+' · '+esc(a.role)+'<br>'+esc(a.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(a.region)+', '+esc(a.country)+'<br><small style="color:#8b8899">'+esc(a.ein)+'</small></td><td>'+esc(a.kyb)+'</td><td>'+esc(a.id_check)+'</td><td>'+(a.ref?esc(a.ref):'<span style="color:#8b8899">After confirmation</span>')+'</td><td style="color:#a9a6bd">'+(a.ref?(a.visits||0)+' visits<br><small style="color:#8b8899">'+(a.registrations||0)+' registered</small>':'')+'</td><td>'+st+'</td><td>'+act+'</td></tr>'}).join('')||'<tr><td colspan="8" class="empty">No nonprofit registrations yet.</td></tr>';
+  [].forEach.call(document.querySelectorAll('[data-npc]'),function(b){b.onclick=function(){if(!confirm('Confirm this nonprofit? Its invite packet opens and it gets its LG-NP code.'))return;api('/api/admin/nonprofits/'+b.getAttribute('data-npc')+'/confirm',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);npList()})}});
+  [].forEach.call(document.querySelectorAll('[data-npd]'),function(b){b.onclick=function(){if(!confirm('Decline this nonprofit?'))return;api('/api/admin/nonprofits/'+b.getAttribute('data-npd')+'/decline',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);npList()})}});}
+var _start=start;start=function(){_start();invs();cases();ivList();refList();atList();npList()};
 </script>
 <script>
 (function(){
@@ -271,17 +290,18 @@ function showView(v,quick){[].forEach.call(document.querySelectorAll('#nav butto
 window._navInit=function(){if(window._navDone)return;window._navDone=1;var v='apps';try{v=sessionStorage.getItem('lgadm_v')||'apps'}catch(e){}showView(v,true);skPill(document.getElementById('nav'));skPill(document.getElementById('iv-seg'));skPill(document.getElementById('iv-flt'))};
 [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.addEventListener('click',function(){if(!b.classList.contains('on'))showView(b.getAttribute('data-v'))})});
 [].forEach.call(document.querySelectorAll('#iv-seg button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('#iv-seg button'),function(x){x.classList.toggle('on',x===b)});var k=b.getAttribute('data-k'),open=k==='personal'||k==='family';
-  document.getElementById('iv-kind').value=k;document.getElementById('iv-hint').textContent=open?'They open their plan page directly. No email code.':k==='law'?'Their link and QR code open the Attorney Connect page and pre-verification directly. You see when they open it.':'They confirm their work email with a 6-digit code.';
+  document.getElementById('iv-kind').value=k;document.getElementById('iv-hint').textContent=open?'They open their plan page directly. No email code.':k==='law'?'Their link and QR code open the Attorney Connect page and pre-verification directly. You see when they open it.':k==='nonprofit'?'Their link and QR code open the Nonprofit Community Partnership page and registration directly. You see when they open it.':'They confirm their work email with a 6-digit code.';
   document.getElementById('iv-elab').textContent=open?'Their email':'Their work email';document.getElementById('iv-email').placeholder=open?'name@example.com':'name@organization.org';
-  document.getElementById('iv-mode').hidden=k!=='law';document.getElementById('iv-pv').hidden=k!=='law';ivMode(IVM)})});
+  var em=k==='law'||k==='nonprofit';document.getElementById('iv-mode').hidden=!em;document.getElementById('iv-pv').hidden=!em;
+  var w=k==='nonprofit'?'nonprofit':'attorney';var mb=document.querySelectorAll('#iv-mode button');mb[0].textContent='One '+w;mb[1].textContent='Many '+w+'s';ivMode(IVM)})});
 // ---------- many attorneys at once: the portal emails each one their own invitation ----------
 var IVM='one',IVB=null,IVP=null;
 function ivMode(m){IVM=m;[].forEach.call(document.querySelectorAll('#iv-mode button'),function(x){x.classList.toggle('on',x.getAttribute('data-m')===m)});
-  var k=document.getElementById('iv-kind').value,many=m==='many'&&k==='law';
+  var k=document.getElementById('iv-kind').value,many=m==='many'&&(k==='law'||k==='nonprofit');
   document.getElementById('iv-email').hidden=many;document.getElementById('iv-many').hidden=!many;
-  document.getElementById('iv-elab').textContent=many?'Attorney emails, one per line':(k==='personal'||k==='family'?'Their email':'Their work email');ivCount()}
+  document.getElementById('iv-elab').textContent=many?(k==='nonprofit'?'Nonprofit emails, one per line':'Attorney emails, one per line'):(k==='personal'||k==='family'?'Their email':'Their work email');ivCount()}
 function ivEmails(){return document.getElementById('iv-many').value.split(/[\s,;]+/).map(function(x){return x.trim().toLowerCase()}).filter(function(x,i,a){return x&&a.indexOf(x)===i})}
-function ivCount(){var many=IVM==='many'&&document.getElementById('iv-kind').value==='law',n=ivEmails().filter(function(x){return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x)}).length;
+function ivCount(){var kk=document.getElementById('iv-kind').value,many=IVM==='many'&&(kk==='law'||kk==='nonprofit'),n=ivEmails().filter(function(x){return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x)}).length;
   document.getElementById('iv-go').innerHTML=(many?('Create and send '+(n?n+' ':'')+'invitation'+(n===1?'':'s')):'Create invitation')+' <i>›</i>'}
 [].forEach.call(document.querySelectorAll('#iv-mode button'),function(b){b.onclick=function(){ivMode(b.getAttribute('data-m'))}});
 document.getElementById('iv-many').addEventListener('input',ivCount);
@@ -290,7 +310,7 @@ function ivMailState(i){if(!i)return['queued','Waiting to send'];if(i.status==='
 function ivPoll(on){if(on&&!IVP)IVP=setInterval(ivList,15000);if(!on&&IVP){clearInterval(IVP);IVP=null}}
 function ivBulkRender(){if(!IVB)return false;var by={};IVL.forEach(function(i){by[i.id]=i});var sent=0,wait=0;
   document.getElementById('iv-blist').innerHTML=IVB.created.map(function(c){var st=ivMailState(by[c.id]);if(st[0]!=='queued')sent++;else wait++;
-    return '<div class="it"><img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.qr)+'"><div><b>'+esc(c.email)+'</b><small>Attorney invitation</small></div><span class="ms '+st[0]+'">'+st[1]+'</span></div>'}).join('');
+    return '<div class="it"><img alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.qr)+'"><div><b>'+esc(c.email)+'</b><small>'+(IVB.kind==='nonprofit'?'Nonprofit invitation':'Attorney invitation')+'</small></div><span class="ms '+st[0]+'">'+st[1]+'</span></div>'}).join('');
   var n=IVB.created.length;document.getElementById('iv-bsum').textContent=n+' invitation'+(n===1?'':'s')+' created \u00b7 '+sent+' sent';
   var sk=IVB.skipped||[];var e=document.getElementById('iv-bskip');e.hidden=!sk.length;e.textContent=sk.length?'Not sent: '+sk.map(function(x){return x.email+' ('+x.reason.toLowerCase()+')'}).join(', '):'';
   return wait>0}
@@ -298,16 +318,16 @@ function ivSingleMail(){var id=window._ivLast,el=document.getElementById('iv-mst
   var st=ivMailState(i);el.hidden=false;el.textContent='Invitation email: '+st[1];return st[0]==='queued'}
 var _ivRender=ivRender;ivRender=function(){_ivRender();var a=ivBulkRender(),b=ivSingleMail();ivPoll(a||b)};
 var _ivGo=document.getElementById('iv-go').onclick;
-document.getElementById('iv-go').onclick=function(){var law=document.getElementById('iv-kind').value==='law';
+document.getElementById('iv-go').onclick=function(){var kk=document.getElementById('iv-kind').value,law=kk==='law'||kk==='nonprofit';
   if(!(law&&IVM==='many')){IVB=null;document.getElementById('iv-bulk').hidden=true;document.getElementById('iv-ck').textContent='LATEST INVITATION';return _ivGo.apply(this,arguments)}
-  var er=document.getElementById('iv-err'),btn=this,list=ivEmails();er.textContent='';if(!list.length){er.textContent='Paste at least one attorney email.';return}
-  if(!confirm('Create '+list.length+' invitation'+(list.length===1?'':'s')+' and email each attorney from support@libertyguardapp.com?'))return;btn.disabled=true;
-  api('/api/admin/invites/bulk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({emails:list,note:document.getElementById('iv-note').value})})
+  var er=document.getElementById('iv-err'),btn=this,list=ivEmails();er.textContent='';if(!list.length){er.textContent=kk==='nonprofit'?'Paste at least one nonprofit email.':'Paste at least one attorney email.';return}
+  if(!confirm('Create '+list.length+' invitation'+(list.length===1?'':'s')+' and email each '+(kk==='nonprofit'?'nonprofit':'attorney')+' from support@libertyguardapp.com?'))return;btn.disabled=true;
+  api('/api/admin/invites/bulk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:kk,emails:list,note:document.getElementById('iv-note').value})})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})}).then(function(j){
-    IVB=j;window._ivLast=null;document.getElementById('iv-ck').textContent='INVITATION EMAILS';document.getElementById('iv-empty').hidden=true;document.getElementById('iv-new').hidden=true;document.getElementById('iv-bulk').hidden=false;
+    IVB=j;IVB.kind=kk;window._ivLast=null;document.getElementById('iv-ck').textContent='INVITATION EMAILS';document.getElementById('iv-empty').hidden=true;document.getElementById('iv-new').hidden=true;document.getElementById('iv-bulk').hidden=false;
     document.getElementById('iv-many').value='';document.getElementById('iv-note').value='';ivCount();ivBulkRender();ivList()})
   .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
-document.getElementById('iv-pv').onclick=function(){var b=this;b.disabled=true;api('/api/admin/invites/preview').then(function(r){return r.json()}).then(function(j){
+document.getElementById('iv-pv').onclick=function(){var b=this;b.disabled=true;api('/api/admin/invites/preview'+(document.getElementById('iv-kind').value==='nonprofit'?'/nonprofit':'')).then(function(r){return r.json()}).then(function(j){
   document.getElementById('pv-f').srcdoc=j.html||'';document.getElementById('pv-s').textContent='Subject: '+(j.subject||'');var o=document.getElementById('pv');o.setAttribute('aria-hidden','false');o.classList.add('on')}).catch(function(){}).then(function(){b.disabled=false})};
 function pvClose(){var o=document.getElementById('pv');o.classList.remove('on');o.setAttribute('aria-hidden','true')}
 document.getElementById('pv-x').onclick=pvClose;document.getElementById('pv').addEventListener('click',function(e){if(e.target===this)pvClose()});

@@ -64,6 +64,8 @@ module.exports = function makeWaitlist({ E, putJSON, getJSON, sha, rid, clean, s
       const at = new Date().toISOString();
       rec = Object.assign(rec || { id: rid(8), email, createdAt: at, events: [] }, {
         kind, firstName: first, lastName: last, country: where.country, region: where.region, members: members || null,
+        // Nonprofit referral (flyer QR code or link, LG-NP-…): kept so the registration is counted for that nonprofit.
+        ref: (rec && rec.ref) || (/^LG-NP-\d{3,5}$/.test(String(b.ref || '').toUpperCase()) ? String(b.ref).toUpperCase() : null),
         status: rec && (rec.status === 'registered' || rec.status === 'verified') ? rec.status : 'started',
         code: { h: sha(email + ':' + code), exp: new Date(now() + CODE_MIN * 60e3).toISOString(), tries: 0, sentAt: at }
       });
@@ -96,6 +98,8 @@ module.exports = function makeWaitlist({ E, putJSON, getJSON, sha, rid, clean, s
         rec.events = (rec.events || []).concat({ at, what: 'email_confirmed' }, { at, what: 'registered' }).slice(-30);
         const ev = { who: `${rec.firstName} ${rec.lastName}`, category: LABEL[rec.kind], region: rec.region === 'District of Columbia' ? 'Washington, D.C.' : rec.region, at };
         alerts.notify({ type: 'email_confirmed', ...ev }).catch(() => {});
+        if (rec.ref) { const rk = `referrals/${rec.ref}.json`; const rr = await getJSON(rk).catch(() => null);
+          if (rr && rr.active) { rr.counts = rr.counts || {}; rr.counts.reg = (rr.counts.reg || 0) + 1; rr.counts['reg_' + rec.kind] = (rr.counts['reg_' + rec.kind] || 0) + 1; const d = at.slice(0, 10); rr.days = rr.days || {}; rr.days[d] = rr.days[d] || {}; rr.days[d].reg = (rr.days[d].reg || 0) + 1; await putJSON(rk, rr).catch(() => {}); } }
         alerts.notify({ type: 'registered', ...ev }).catch(() => {});
       }
       await putJSON(k, rec);

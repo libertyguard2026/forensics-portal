@@ -443,6 +443,7 @@ const server = http.createServer(async (req, res) => {
     if (parts[0] === 'api' && parts[1] === 'invite') return await invites.route(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'waitlist') return await invites.waitlist.route(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'attorney') return await invites.attorneys.route(req, res, parts.slice(2));
+    if (parts[0] === 'api' && parts[1] === 'nonprofit') return await invites.nonprofits.route(req, res, parts.slice(2));
     if (parts[0] === 'internal' && parts[1] === 'link') return await invites.links.internal(req, res, parts.slice(2));
     if (parts[0] === 'internal' && parts[1] === 'activity') return await invites.internal(req, res, parts.slice(2));
     if (parts[0] === 'api' && parts[1] === 'ref') return await referrals.route(req, res, parts.slice(2));
@@ -470,6 +471,7 @@ const server = http.createServer(async (req, res) => {
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'investigators' && parts.length === 3) return await adminInvestigators(req, res);
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'test-mode' && req.method === 'POST') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await testmode.admin(req, res); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'referrals') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await referrals.admin(req, res, parts.slice(3)); }
+    if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'nonprofits') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await invites.nonprofits.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'attorneys') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await invites.attorneys.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'invites') { if (!isAdmin(req)) return send(res, req._lim ? 429 : 401, { error: req._lim ? 'too many tries' : 'unauthorized' }); return await invites.admin(req, res, parts.slice(3)); }
     if (parts[0] === 'api' && parts[1] === 'admin') return await admin(req, res, parts.slice(2).length ? ['x'].concat(parts.slice(3)) : ['x']);
