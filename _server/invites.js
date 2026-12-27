@@ -301,7 +301,9 @@ module.exports = function makeInvites({ E, putJSON, getJSON, store, BUCKET, sha,
       // The attorney invitation email as attorneys receive it (example link and QR code).
       const url = `${SITE}/?invite=${'0'.repeat(64)}#${KINDS[pk].hash}`;
       const m = MAILS[pk].build({ url, qrUrl: 'data:image/png;base64,' + qrPng(url, 6).toString('base64') });
-      return send(res, 200, { subject: m.subject, html: m.html });
+      // The admin page only shows its own images, so the preview carries the logo inside it (real emails load it from libertyguardapp.com).
+      let logo = ''; try { logo = 'data:image/png;base64,' + require('fs').readFileSync(require('path').join(__dirname, 'email-cube-lavender.png')).toString('base64'); } catch (e) {}
+      return send(res, 200, { subject: m.subject, html: logo ? m.html.split('https://libertyguardapp.com/email/cube-lavender.png').join(logo) : m.html });
     }
     if (req.method === 'POST' && parts.length === 2 && parts[1] === 'revoke' && /^[0-9a-f]{12}$/.test(parts[0])) {
       const keys = (await store.list(BUCKET, 'invites/')).filter((k) => k.endsWith('.json'));
