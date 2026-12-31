@@ -2,10 +2,14 @@
 // Attorney Connect prelaunch pre-verification (approved by David, Dec 26 2026).
 // On the attorney invite page, opened from the attorney's personal invitation link or QR code:
 //   1 Details (professional details + declaration) → 2 Didit ID check → 3 $145.99 USD fee (Stripe) → 4 Review → 5 Approved waiting list.
-// Licence / standing review: done by the admin until the MicroBilt check is connected. On approval the attorney's
-// app code is issued and emailed (to activate the Attorney Portal when the app launches).
+// Licence / standing review (Dec 30 2026): once the ID check and fee are done, the applicant goes to the third-party
+// screening provider (3 to 5 business days). The AI verification system (screening.js) then decides automatically under
+// David's Zero-Tolerance Attorney Professional Record Screening standard: QUALIFIED / DISQUALIFIED / PENDING VERIFICATION.
+// Until the provider's API is connected, the admin enters the provider's results and the same rules decide.
+// On qualification the attorney's app code is issued and emailed (to activate the Attorney Portal when the app launches).
 // Records: attorneys/<sha(email)>.json. Didit and Stripe are checked by polling (no extra webhooks needed).
 const crypto = require('crypto');
+const SCR = require('./screening');
 const PASS_DAYS = 30;
 const FEE_CENTS = 14599;
 const YEAR_NOW = () => new Date().getUTCFullYear();
@@ -22,6 +26,24 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
   const feeFree = (r) => r.country === 'United Kingdom';
   const nameOf = (r) => (r.as === 'firm' ? r.firm : `${r.firstName} ${r.lastName}`).trim();
   const ev = (rec, what) => { rec.events = (rec.events || []).concat({ at: iso(), what }).slice(-40); };
+  const addMonths = (d, m) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + m); return x.toISOString(); };
+
+  // ---------- third-party screening (provider API connects later: SCREENING_API_URL + SCREENING_API_KEY) ----------
+  const providerOn = () => !!(E.SCREENING_API_URL && E.SCREENING_API_KEY);
+  function startScreening(rec, kind) {
+    kind = kind === 'six_month' ? 'six_month' : 'initial';
+    const sc = rec.screening || (rec.screening = { history: [] });
+    sc.requestedAt = iso(); sc.requestKind = kind;
+    if (kind === 'initial') sc.status = 'waiting'; else sc.recheckWaiting = true;
+    ev(rec, kind === 'six_month' ? 'recheck_requested' : 'screening_requested');
+    if (providerOn()) {
+      // The request format is set once the provider's API documentation arrives; results come back to the admin route below.
+      fetch(E.SCREENING_API_URL, { method: 'POST', headers: { authorization: `Bearer ${E.SCREENING_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ reference: rec.id, kind, type: rec.as, name: nameOf(rec), licence: rec.bar, regulator: rec.regulator, admitted: rec.year, country: rec.country, region: rec.region }),
+        signal: AbortSignal.timeout(20000) }).catch((e) => console.error(iso(), 'screening request failed', e.message));
+    }
+  }
+  const readyForScreening = (r) => (feeFree(r) || (r.payment && r.payment.status === 'paid')) && r.didit && r.didit.status === 'Approved';
 
   async function mail(to, subject, lines, linkUrl, linkText) {
     if (!smtp.ready()) return;
@@ -49,7 +71,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
       const st = clean(j.status, 40);
       if (!st || st === rec.didit.status) return false;
       rec.didit.status = st; rec.didit.updatedAt = iso();
-      if (st === 'Approved' && feeFree(rec) && !rec.review) { rec.review = { status: 'pending', since: iso() }; ev(rec, 'fee_not_required'); }
+      if (st === 'Approved' && feeFree(rec) && !rec.review) { rec.review = { status: 'pending', since: iso() }; ev(rec, 'fee_not_required'); startScreening(rec); }
       if (st === 'Approved') { ev(rec, 'id_verified'); alerts.notify({ type: 'id_verified', who: nameOf(rec), category: rec.as === 'firm' ? 'Law firm' : 'Attorney', region: rec.region, at: iso() }).catch(() => {}); }
       if (st === 'Declined') { ev(rec, 'id_failed'); alerts.notify({ type: 'id_failed', who: nameOf(rec), category: rec.as === 'firm' ? 'Law firm' : 'Attorney', region: rec.region, at: iso() }).catch(() => {}); }
       return true;
@@ -77,6 +99,7 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
         rec.payment.status = 'paid'; rec.payment.paidAt = iso(); rec.payment.intent = clean(s.payment_intent, 80);
         if (!rec.review) rec.review = { status: 'pending', since: iso() };
         ev(rec, 'fee_paid');
+        if (rec.didit && rec.didit.status === 'Approved' && !rec.screening) startScreening(rec);
         mail(rec.email, 'Liberty Guard: verification in progress', [`Thank you, ${rec.firstName}. We received your $145.99 USD verification fee.`, 'Your credentials and professional information are now being verified. You will receive notification once your verification status has been determined.']).catch(() => {});
         return true;
       }
@@ -202,52 +225,138 @@ module.exports = function makeAttorneys({ E, putJSON, getJSON, store, BUCKET, sh
   }
 
   // ---------- admin (website server admin key) ----------
-  async function list() {
+  async function all() {
     const keys = (await store.list(BUCKET, 'attorneys/')).filter((x) => x.endsWith('.json'));
     const out = [];
-    for (const x of keys) {
-      const r = await getJSON(x).catch(() => null); if (!r || !r.email) continue;
-      out.push({ id: r.id, as: r.as, name: nameOf(r), email: r.email, country: r.country, region: r.region, bar: r.bar, year: r.year, regulator: r.regulator,
-        createdAt: r.createdAt, id_check: r.didit ? r.didit.status : 'Not Started', paid: !!(r.payment && r.payment.status === 'paid'), feeFree: feeFree(r), paidAt: r.payment && r.payment.paidAt || null,
-        review: r.review ? r.review.status : null, reviewAt: r.review && r.review.at || null, events: (r.events || []).slice(-12) });
-    }
+    for (const x of keys) { const r = await getJSON(x).catch(() => null); if (r && r.email) out.push({ x, r }); }
+    return out;
+  }
+  async function find(id) { for (const o of await all()) if (o.r.id === id) return o; return null; }
+
+  function screeningView(r) {
+    const sc = r.screening; if (!sc) return null;
+    const last = (sc.history || [])[sc.history.length - 1] || null;
+    return {
+      status: sc.status, requestedAt: sc.requestedAt || null, requestKind: sc.requestKind || 'initial', recheckWaiting: !!sc.recheckWaiting,
+      businessDays: sc.requestedAt ? SCR.businessDays(sc.requestedAt) : 0, nextDueAt: sc.nextDueAt || null, blocked: !!sc.blocked,
+      disputed: sc.disputed || null, decision: sc.decision || null,
+      result: last ? { kind: last.result.kind, source: last.result.source, reference: last.result.reference, receivedAt: last.result.receivedAt, by: last.by,
+        requirements: last.result.requirements, records: last.result.records } : null,
+      timeline: (r.events || []).filter((e) => /screening|recheck|qualified|disqualified|pending_verification|record_disputed|approved|declined|applicant_emailed/.test(e.what)).slice(-8)
+    };
+  }
+  async function list() {
+    const out = (await all()).map(({ r }) => ({ id: r.id, as: r.as, name: nameOf(r), email: r.email, country: r.country, region: r.region, bar: r.bar, year: r.year, regulator: r.regulator,
+      createdAt: r.createdAt, id_check: r.didit ? r.didit.status : 'Not Started', paid: !!(r.payment && r.payment.status === 'paid'), feeFree: feeFree(r), paidAt: r.payment && r.payment.paidAt || null,
+      review: r.review ? r.review.status : null, reviewAt: r.review && r.review.at || null, screening: screeningView(r), events: (r.events || []).slice(-12) }));
     return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
+
+  async function qualify(r, x) {
+    r.review = { status: 'approved', at: iso(), by: 'ai', since: (r.review || {}).since };
+    ev(r, 'approved');
+    // App code for the Attorney Portal at launch (same codes as the website's app-code form).
+    let link = null, inv = null;
+    if (r.invite) {
+      inv = await getJSON(r.invite).catch(() => null);
+      if (inv) {
+        const place = regions.normalize(r.country, r.region);
+        const p = { country: place ? place.country : r.country, region: r.region };
+        link = await links.issue(inv, r.invite, r.as, r.as === 'firm' ? { organization: r.firm, firmName: r.firm, ...p } : { fullName: nameOf(r), ...p });
+        await putJSON(r.invite, inv);
+      }
+    }
+    await putJSON(x, r);
+    mail(r.email, "Liberty Guard: you're approved", [`Congratulations, ${r.firstName}. Your verification is complete and you're on the Liberty Guard Attorney Connect prelaunch waiting list.`, 'Your approved status will be maintained in preparation for the official application launch. When Liberty Guard launches, you will receive instructions to download the application, access the Attorney Portal and complete your account activation.']).catch(() => {});
+    if (link && inv) links.email(smtp, inv, link).catch(() => {});
+    return link ? link.code : null;
+  }
+  function disqualifyMail(r) {
+    // Wording drafted by Claude for David to confirm (Dec 30 2026); the two decision lines are David's own.
+    return mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'Your professional verification for the Liberty Guard Attorney Connect Network is complete.', 'ATTORNEY ELIGIBILITY: DISQUALIFIED', 'ACCOUNT AUTHORIZATION: DENIED',
+      "The verification results identified a professional record that does not meet Liberty Guard's Zero-Tolerance Attorney Professional Record Screening standard, so your registration cannot continue.",
+      feeFree(r) ? 'If you believe this record does not belong to you, reply to this email.' : 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this record does not belong to you, reply to this email.']);
+  }
+
+  // The AI verification system applies the provider's results (initial check or 6-month re-check).
+  async function applyResult(r, x, input, by) {
+    const result = SCR.normalize(input);
+    const isRecheck = result.kind === 'six_month';
+    if (isRecheck && !(r.review && r.review.status === 'approved')) return { error: 'A 6-month re-check applies only to an approved attorney.' };
+    if (!isRecheck && r.review && r.review.status === 'approved') return { error: 'This attorney is already qualified. Enter the results as a 6-month re-check.' };
+    const d = SCR.decide(result);
+    const sc = r.screening || (r.screening = { history: [] });
+    sc.history = (sc.history || []).concat({ result, decision: d, by }).slice(-12);
+    sc.decision = d; sc.disputed = null; sc.recheckWaiting = false;
+    ev(r, 'screening_result_received');
+    let appCode = null;
+    if (d.status === 'qualified') {
+      sc.status = 'qualified'; sc.blocked = false; sc.nextDueAt = addMonths(Date.now(), 6); ev(r, 'qualified');
+      if (!isRecheck) appCode = await qualify(r, x); else await putJSON(x, r);
+    } else if (d.status === 'disqualified') {
+      sc.status = 'disqualified'; sc.blocked = true; ev(r, 'disqualified');
+      r.review = { status: 'declined', at: iso(), by: 'ai', reason: 'Zero-Tolerance Attorney Professional Record Screening', since: (r.review || {}).since };
+      ev(r, 'applicant_emailed'); await putJSON(x, r);
+      disqualifyMail(r).catch(() => {});
+    } else {
+      sc.status = 'pending'; sc.blocked = true; ev(r, 'pending_verification');
+      if (!isRecheck) r.review = { status: 'pending', since: (r.review || {}).since || iso() };
+      await putJSON(x, r);
+    }
+    return { ok: true, decision: d, appCode };
+  }
+
   async function admin(req, res, parts) {
     if (req.method === 'GET' && parts.length === 0) return send(res, 200, await list());
-    if (req.method === 'POST' && parts.length === 2 && /^[0-9a-f]{16}$/.test(parts[0]) && (parts[1] === 'approve' || parts[1] === 'decline')) {
-      const b = await body(req);
-      const keys = (await store.list(BUCKET, 'attorneys/')).filter((x) => x.endsWith('.json'));
-      for (const x of keys) {
-        const r = await getJSON(x).catch(() => null); if (!r || r.id !== parts[0]) continue;
-        if (!(feeFree(r) || (r.payment && r.payment.status === 'paid')) || !(r.didit && r.didit.status === 'Approved')) return send(res, 400, { error: 'The ID check and the fee must be complete first.' });
-        if (parts[1] === 'approve') {
-          r.review = { status: 'approved', at: iso(), by: 'admin', since: (r.review || {}).since };
-          ev(r, 'approved');
-          // App code for the Attorney Portal at launch (same codes as the website's app-code form).
-          let link = null, inv = null;
-          if (r.invite) {
-            inv = await getJSON(r.invite).catch(() => null);
-            if (inv) {
-              const place = regions.normalize(r.country, r.region);
-              const p = { country: place ? place.country : r.country, region: r.region };
-              link = await links.issue(inv, r.invite, r.as, r.as === 'firm' ? { organization: r.firm, firmName: r.firm, ...p } : { fullName: nameOf(r), ...p });
-              await putJSON(r.invite, inv);
-            }
-          }
-          await putJSON(x, r);
-          mail(r.email, "Liberty Guard: you're approved", [`Congratulations, ${r.firstName}. Your verification is complete and you're on the Liberty Guard Attorney Connect prelaunch waiting list.`, 'Your approved status will be maintained in preparation for the official application launch. When Liberty Guard launches, you will receive instructions to download the application, access the Attorney Portal and complete your account activation.']).catch(() => {});
-          if (link && inv) links.email(smtp, inv, link).catch(() => {});
-          return send(res, 200, { ok: true, appCode: link ? link.code : null });
-        }
-        r.review = { status: 'declined', at: iso(), by: 'admin', reason: clean(b.reason, 300), since: (r.review || {}).since };
-        ev(r, 'declined'); await putJSON(x, r);
-        mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', feeFree(r) ? 'If you believe this is a mistake, reply to this email.' : 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
-        return send(res, 200, { ok: true });
-      }
-      return send(res, 404, { error: 'not found' });
+    if (req.method !== 'POST' || parts.length !== 2 || !/^[0-9a-f]{16}$/.test(parts[0])) return send(res, 404, { error: 'not found' });
+    const b = await body(req);
+    const o = await find(parts[0]);
+    if (!o) return send(res, 404, { error: 'not found' });
+    const { r, x } = o;
+    const act = parts[1];
+
+    // Approval is never manual any more: the AI verification system decides (David, Dec 30 2026).
+    if (act === 'approve') return send(res, 409, { error: 'Approval is decided automatically by the AI verification system from the screening results.' });
+
+    if (act === 'screening') {
+      if (!readyForScreening(r)) return send(res, 400, { error: 'The ID check and the fee must be complete first.' });
+      const out = await applyResult(r, x, Object.assign({}, b.result || {}, { source: (b.result && b.result.source) || 'Screening provider report (entered by admin)' }), 'admin');
+      return out.error ? send(res, 400, out) : send(res, 200, out);
+    }
+
+    if (act === 'recheck') {
+      if (!(r.review && r.review.status === 'approved')) return send(res, 400, { error: 'Only approved attorneys are re-checked.' });
+      startScreening(r, 'six_month'); await putJSON(x, r);
+      return send(res, 200, { ok: true });
+    }
+
+    // A disqualified attorney disputes that the record is theirs: the admin moves them to Pending (still BLOCKED).
+    if (act === 'dispute') {
+      const sc = r.screening;
+      if (!sc || sc.status !== 'disqualified' || !sc.history || !sc.history.length) return send(res, 400, { error: 'Only a disqualified result can be moved to Pending verification.' });
+      const last = sc.history[sc.history.length - 1];
+      const result = JSON.parse(JSON.stringify(last.result));
+      for (const f of last.decision.found) if (result.records[f.id]) result.records[f.id].disputed = true;
+      const d = SCR.decide(result);
+      sc.history = sc.history.concat({ result, decision: d, by: 'admin' }).slice(-12);
+      sc.decision = d; sc.status = 'pending'; sc.blocked = true;
+      sc.disputed = { at: iso(), note: clean(b.note, 300) };
+      if (last.result.kind !== 'six_month') r.review = { status: 'pending', since: (r.review || {}).since || iso() };
+      ev(r, 'record_disputed'); ev(r, 'pending_verification');
+      await putJSON(x, r);
+      return send(res, 200, { ok: true, decision: d });
+    }
+
+    if (act === 'decline') {
+      if (!readyForScreening(r)) return send(res, 400, { error: 'The ID check and the fee must be complete first.' });
+      if (r.screening && r.screening.status !== 'pending') return send(res, 400, { error: 'Only an attorney in Pending verification can be declined by hand.' });
+      r.review = { status: 'declined', at: iso(), by: 'admin', reason: clean(b.reason, 300), since: (r.review || {}).since };
+      if (r.screening) { r.screening.status = 'declined'; r.screening.blocked = true; }
+      ev(r, 'declined'); await putJSON(x, r);
+      mail(r.email, 'Liberty Guard: verification result', [`Hello ${r.firstName}.`, 'We were not able to complete your professional verification for the Attorney Connect Network.', r.review.reason ? `Reason: ${r.review.reason}` : '', feeFree(r) ? 'If you believe this is a mistake, reply to this email.' : 'The $145.99 verification fee is non-refundable, as it covers the third-party verification service. If you believe this is a mistake, reply to this email.'].filter(Boolean)).catch(() => {});
+      return send(res, 200, { ok: true });
     }
     return send(res, 404, { error: 'not found' });
   }
-  return { route, admin, list, FEE_CENTS };
+  return { route, admin, list, applyResult, FEE_CENTS, SCREENING: { CHECKS: SCR.CHECKS, REQUIREMENTS: SCR.REQUIREMENTS } };
 };

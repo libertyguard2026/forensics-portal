@@ -77,6 +77,85 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
 #pv iframe{flex:1;width:100%;border:1px solid var(--line2);border-radius:18px;background:#f4f2fa}#pv .pvf{display:flex;justify-content:space-between;align-items:center;gap:10px}#pv .pvf span{font-size:13px;color:var(--dim)}
 @media(max-width:700px){.pvb{margin:10px 0 0}.bl .it{flex-wrap:wrap}.bl .it div{flex-basis:calc(100% - 70px)}.bl .it .ms{margin-left:58px}}
 [hidden]{display:none!important}
+/* Attorneys: AI verification (Zero-Tolerance screening), lavender design approved by David Dec 30 2026. One typeface, one scale. */
+.av{--t1:#f4f2fb;--t2:#a9a6bd;--t3:#7d7a8f;--ln:rgba(255,255,255,.07);font-family:Arial,Helvetica,sans-serif;margin-top:6px}
+.av *{font-family:inherit}
+.av-lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin:0}
+.av-head,.av-row{display:grid;grid-template-columns:minmax(210px,1.4fr) minmax(110px,.7fr) minmax(200px,1.25fr) minmax(200px,1fr) 214px;align-items:center;gap:20px;padding:0 24px}
+.av-head{padding-bottom:12px}
+.av-row{min-height:76px;margin-top:10px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--ln);transition:border-color .25s,border-radius .25s,background .25s;cursor:pointer;text-align:left;width:100%;color:inherit;font-size:inherit}
+.av-row:hover{border-color:rgba(185,168,255,.28)}
+.av-row:active{transform:none}
+.av-g.open .av-row{border-color:rgba(185,168,255,.38);border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.av-who{display:flex;align-items:center;gap:14px;min-width:0}
+.av-mono{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:12px;letter-spacing:.06em;color:#cfc6ff;background:rgba(185,168,255,.1);border:1px solid rgba(185,168,255,.22);flex:none}
+.av-t{font-size:15px;color:var(--t1);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-s{font-size:13px;color:var(--t2);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.av-steps{display:flex;gap:6px;flex-wrap:wrap}
+.av-step{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--t2);border:1px solid var(--ln);background:rgba(255,255,255,.02);white-space:nowrap}
+.av-step i{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.av-step.w i{background:#a78bfa;box-shadow:0 0 8px #a78bfa}
+.av-step.o i{background:#55526a}
+.av-chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.av-chip i{width:7px;height:7px;border-radius:50%}
+.c-q{color:#86efac;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3)}.c-q i{background:#4ade80}
+.c-d{color:#fca5a5;background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.32)}.c-d i{background:#f87171}
+.c-p{color:#fcd34d;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3)}.c-p i{background:#fbbf24}
+.c-w{color:#c4b5fd;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.3)}.c-w i{background:#a78bfa}
+.c-o{color:var(--t2);background:rgba(255,255,255,.03);border:1px solid var(--ln)}.c-o i{background:#55526a}
+.av-sub{font-size:12px;color:var(--t3);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1)}
+.av-g.open .av-x{grid-template-rows:1fr}
+.av-x>div{overflow:hidden;min-height:0}
+.av-panel{position:relative;overflow:hidden;margin-top:-1px;border-radius:6px 6px 24px 24px;border:1px solid rgba(185,168,255,.38);border-top-color:rgba(255,255,255,.05);background:radial-gradient(60% 120% at 0% 0%,rgba(150,130,230,.16),transparent 60%),linear-gradient(180deg,#13111f,#0c0b14);box-shadow:0 0 40px rgba(110,90,200,.08);padding:30px 32px 32px;display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.55fr);gap:36px;opacity:0;transform:translateY(-6px);transition:opacity .3s ease .05s,transform .35s cubic-bezier(.22,1,.36,1)}
+.av-g.open .av-panel{opacity:1;transform:none}
+.av-panel.one{grid-template-columns:1fr}
+.av-res{border-radius:18px;padding:16px 22px;background:linear-gradient(150deg,rgba(185,168,255,.10),rgba(185,168,255,.03));border:1px solid rgba(185,168,255,.28);margin-top:12px}
+.av-kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);padding:9px 0}
+.av-kv+.av-kv{border-top:1px solid rgba(185,168,255,.16)}
+.av-kv b{font-weight:400;color:#fff;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px}
+.av-kv b:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dc,#a78bfa);box-shadow:0 0 8px var(--dc,#a78bfa)}
+.av-p{font-size:14px;line-height:1.6;color:var(--t1);margin:22px 0 0}
+.av-p small{display:block;font-size:13px;color:var(--t2);margin-top:6px;line-height:1.55}
+.av-tl{margin:22px 0 0;padding:0;list-style:none}
+.av-tl li{position:relative;padding:0 0 14px 22px;font-size:13px;color:var(--t2);line-height:1.5}
+.av-tl li:before{content:'';position:absolute;left:3px;top:6px;width:7px;height:7px;border-radius:50%;background:#7d7a8f}
+.av-tl li:after{content:'';position:absolute;left:6px;top:16px;bottom:0;width:1px;background:var(--ln)}
+.av-tl li:last-child:after{display:none}
+.av-tl li b{display:block;font-weight:400;color:var(--t1);font-size:13px}
+.av-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.av-btn{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(185,168,255,.45);background:transparent;color:#d9d0ff;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s}
+.av-btn:hover{background:rgba(185,168,255,.1)}
+.av-btn.fill{background:rgba(185,168,255,.16)}
+.av-btn.warn{border-color:rgba(248,113,113,.45);color:#fca5a5}
+.av-req{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 26px}
+.av-tile{border-radius:16px;padding:14px 16px;border:1px solid var(--ln);background:rgba(255,255,255,.025);font-size:13px;color:var(--t1);line-height:1.45}
+.av-tile span{display:flex;align-items:center;gap:7px;font-size:12px;color:#86efac;margin-bottom:8px}
+.av-tile span i{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.av-tile.n span{color:#fcd34d}.av-tile.n span i{background:#fbbf24}
+.av-checks{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:12px}
+.av-c{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--ln);font-size:13px;color:var(--t2);line-height:1.45}
+.av-c i{width:8px;height:8px;border-radius:50%;flex:none;background:rgba(74,222,128,.75)}
+.av-c em{margin-left:auto;font-style:normal;font-size:12px;color:#86efac;white-space:nowrap}
+.av-c.f{color:var(--t1)}.av-c.f i{background:#f87171;box-shadow:0 0 10px rgba(248,113,113,.8)}.av-c.f em{color:#fff}
+.av-c.u i{background:#fbbf24}.av-c.u em{color:#fcd34d}
+.av-c.x i{background:#55526a}.av-c.x em{color:var(--t3)}
+.av-wait{border-radius:18px;padding:20px 22px;margin-top:12px;border:1px solid rgba(185,168,255,.28);background:linear-gradient(150deg,rgba(185,168,255,.10),rgba(185,168,255,.03));font-size:14px;color:var(--t1);line-height:1.6}
+.av-wait small{display:block;color:var(--t2);font-size:13px}
+.av-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.06);margin:14px 0 4px;overflow:hidden}.av-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b7cf6,#c4b5fd)}
+.av-form{margin-top:4px}
+.av-fr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--ln);font-size:13px;color:var(--t2)}
+.av-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--ln);flex:none}
+.av-seg button{border:0;background:none;border-radius:999px;padding:6px 11px;font-size:12px;color:var(--t2);cursor:pointer;transition:background .2s,color .2s}
+.av-seg button.on{background:rgba(185,168,255,.2);color:#fff}
+.av-seg button.on.bad{background:rgba(248,113,113,.2)}.av-seg button.on.amb{background:rgba(251,191,36,.18)}
+.av-det{display:none;margin:0 0 6px;padding-left:0}
+.av-det.on{display:flex;gap:10px;align-items:center}
+.av-det input{flex:1;height:34px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:var(--t1);font-size:13px;padding:0 12px}
+.av-note{font-size:12px;color:var(--t3);margin-top:12px;line-height:1.5}
+.av-empty{padding:30px 24px;border-radius:20px;border:1px solid var(--ln);color:var(--t2);font-size:14px;margin-top:10px}
+@media (max-width:1100px){.av-head{display:none}.av-row{grid-template-columns:1fr 1fr;padding:16px 20px;gap:12px}.av-panel{grid-template-columns:1fr}.av-checks,.av-req{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.av-x,.av-panel{transition:none}}
 </style></head><body>
 <div class="ws-hd"><div class="ws-brand"><span class="cube" data-s="22"></span><b>LIBERTY GUARD</b></div><div class="ws-me" id="me" hidden><span>Administrator · Liberty Guard<span class="ws-av" aria-hidden="true">LG</span></span><button type="button" id="out">Sign out</button></div></div>
 <div class="nav" id="nav" hidden><button data-v="apps" class="on">Applications</button><button data-v="cases">Case requests</button><button data-v="inv">Invitations</button><button data-v="att">Attorneys</button><button data-v="np">Nonprofits</button><button data-v="ref">Referrals<span class="nw">NEW</span></button><button data-v="people">Investigators</button><button data-v="test">Test mode</button></div>
@@ -123,11 +202,11 @@ iframe{width:100%;height:520px;border:1px solid var(--line2);border-radius:14px;
 </section>
 
 <section data-p="att" hidden>
- <div class="ph"><h1>Attorney pre-verification</h1><span class="cnt" id="at-n">0</span></div><p class="psub">Attorneys and law firms who applied from their invitation: ID check (Didit), $145.99 USD fee (Stripe), then your review of their licence and standing.</p>
- <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="at-ring"></svg><div><span class="e"><i></i>APPROVED</span><strong id="at-h">No applications yet</strong><small id="at-hs">Approved attorneys are on the prelaunch waiting list.</small></div></div>
-  <div class="card stc"><i>READY FOR REVIEW</i><strong id="at-r">0</strong><small>ID verified and fee paid</small></div>
-  <div class="card stc"><i>IN PROGRESS</i><strong id="at-p">0</strong><small>ID check or fee not finished</small></div></div>
- <table><thead><tr><th>NAME</th><th>WHERE</th><th>LICENCE</th><th>ID CHECK</th><th>FEE</th><th>STATUS</th><th></th></tr></thead><tbody id="at-rows"></tbody></table>
+ <div class="ph"><h1>Attorney pre-verification</h1><span class="cnt" id="at-n">0</span></div><p class="psub">Attorneys and law firms who applied from their invitation: ID check (Didit), $145.99 USD fee (Stripe), then the licence and professional-record check from the screening provider (3 to 5 business days). <b style="color:#e9e3ff;font-weight:400">The AI verification system decides automatically</b> under the Zero-Tolerance Attorney Professional Record Screening standard.</p>
+ <div class="r1"><div class="card hero"><svg class="ring" viewBox="0 0 92 92" id="at-ring"></svg><div><span class="e"><i></i>QUALIFIED</span><strong id="at-h">No applications yet</strong><small id="at-hs">Qualified attorneys go straight onto the prelaunch waiting list.</small></div></div>
+  <div class="card stc"><i>PENDING VERIFICATION</i><strong id="at-r">0</strong><small>Blocked until the record is confirmed</small></div>
+  <div class="card stc"><i>DISQUALIFIED</i><strong id="at-p">0</strong><small>Denied automatically, emailed the result</small></div></div>
+ <div class="av" id="at-list"></div>
 </section>
 
 <section data-p="np" hidden>
@@ -240,16 +319,96 @@ document.getElementById('iv-go').onclick=function(){var er=document.getElementBy
   .catch(function(e){er.textContent=e.message}).then(function(){btn.disabled=false})};
 document.getElementById('iv-copy').onclick=function(){var b=this,t=document.getElementById('iv-url').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('iv-url'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
 
-var ATL=[];
+var ATL=[],AT_OPEN={},AT_FORM={};
+var AV_CHECKS=[['misconduct_allegation','A recorded professional misconduct allegation'],['active_investigation','An active professional investigation'],['formal_complaint','A formal complaint concerning professional conduct'],['pending_discipline','A pending disciplinary investigation or proceeding'],['ethical_violation','A substantiated ethical violation'],['previous_suspension','A previous professional license suspension'],['disbarment_revocation','A previous disbarment or license revocation'],['reprimand_censure','A formal disciplinary reprimand or censure'],['fraud_dishonesty','A substantiated finding of fraud or dishonesty'],['financial_misconduct','Professional financial misconduct'],['client_funds','Misappropriation of client funds'],['regulatory_sanction','A professional regulatory warning or sanction'],['practice_restriction','A current restriction on legal practice'],['concealment','Falsification or deliberate concealment of professional information']];
+var AV_REQS=[['active_licence','Active licence to practise'],['licence_number_match','Licence number matches the application'],['identity_match','Identity matches the ID check (Didit)']];
+var AV_EV={screening_requested:'Sent to the screening provider',recheck_requested:'6-month re-check requested',screening_result_received:'Provider results received',qualified:'Decided automatically: Qualified',disqualified:'Decided automatically: Disqualified',pending_verification:'Pending verification: blocked',record_disputed:'Record disputed: moved to Pending',approved:'Approved · app code emailed',applicant_emailed:'Applicant emailed · registration stopped',declined:'Declined by admin'};
+function avWhen(s){var d=new Date(s);if(isNaN(d))return '';return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function avReady(a){return (a.paid||a.feeFree)&&a.id_check==='Approved'}
+function avState(a){var s=a.screening;if(a.review==='declined'&&(!s||s.status==='declined'))return 'declined';if(!avReady(a)||!s)return 'notready';if(s.status==='qualified'&&s.blocked)return 'pending';return s.status}
+function avChip(a){var st=avState(a),s=a.screening;
+  if(st==='qualified')return '<span class="av-chip c-q"><i></i>Qualified</span>'+(s&&s.recheckWaiting?'<div class="av-sub">6-month re-check with the provider</div>':s&&s.nextDueAt?'<div class="av-sub">Next check '+esc(new Date(s.nextDueAt).toLocaleDateString('en-US',{month:'short',year:'numeric'}))+'</div>':'');
+  if(st==='disqualified')return '<span class="av-chip c-d"><i></i>Disqualified</span>';
+  if(st==='pending')return '<span class="av-chip c-p"><i></i>Pending verification</span><div class="av-sub">'+(s&&s.disputed?'Record disputed · blocked':'Blocked until the record is confirmed')+'</div>';
+  if(st==='waiting')return '<span class="av-chip c-w"><i></i>Waiting on check</span>';
+  if(st==='declined')return '<span class="av-chip c-d"><i></i>Declined</span>';
+  return '<span class="av-chip c-o"><i></i>Applying</span>'}
+function avSteps(a){var s=a.screening,id=a.id_check==='Approved',fee=a.paid||a.feeFree,rec=s&&s.status&&s.status!=='waiting',wait=s&&(s.status==='waiting'||s.recheckWaiting);
+  var h='<div class="av-steps"><span class="av-step'+(id?'':' o')+'"><i></i>ID</span><span class="av-step'+(fee?'':' o')+'"><i></i>Fee</span><span class="av-step'+(wait?' w':rec?'':' o')+'"><i></i>Record</span></div>';
+  if(wait)h+='<div class="av-sub">With the provider · day '+Math.max(1,s.businessDays||0)+' of 3–5</div>';else if(a.feeFree)h+='<div class="av-sub">Free in England · record via SRA</div>';
+  return h}
+function avDecision(a){var s=a.screening,d=s&&s.decision;if(!d)return '';
+  var col=d.status==='qualified'?'#4ade80':d.status==='disqualified'?'#f87171':'#fbbf24';
+  var h='<p class="av-lab">AI decision</p><div class="av-res" style="--dc:'+col+'"><div class="av-kv">Attorney eligibility <b>'+esc(d.eligibility)+'</b></div><div class="av-kv">Account authorization <b>'+esc(d.authorization)+'</b></div></div>';
+  if(d.status==='disqualified')h+=d.found.map(function(f){return '<p class="av-p">'+esc(f.label)+(f.detail?'<br>'+esc(f.detail):'')+'<small>Correctly attributed to the applicant by the provider’s results.</small></p>'}).join('');
+  else if(d.status==='pending')h+='<p class="av-p">'+(s.disputed?'The applicant disputes that the record is theirs.':'The results can’t yet confirm a clean record.')+'<small>'+esc([].concat(d.unclear.map(function(u){return u.label+': '+u.why}),d.unmet.map(function(u){return u.label+': '+u.why}),d.missing.length?[d.missing.length+' of the 14 checks not reported']:[]).join(' · '))+'</small></p>';
+  else h+='<p class="av-p">Every mandatory requirement is confirmed.<small>None of the 14 disqualifying records was found.</small></p>';
+  var tl=(s.timeline||[]).filter(function(e){return AV_EV[e.what]}).slice(-4);
+  if(tl.length)h+='<ul class="av-tl">'+tl.map(function(e){return '<li><b>'+esc(AV_EV[e.what])+'</b>'+esc(avWhen(e.at))+'</li>'}).join('')+'</ul>';
+  return h}
+function avResult(a){var s=a.screening,r=s&&s.result;if(!r)return '';
+  var h='<p class="av-lab">Mandatory requirements</p><div class="av-req">'+AV_REQS.map(function(q){var v=r.requirements[q[0]];return '<div class="av-tile'+(v===true?'':' n')+'"><span><i></i>'+(v===true?'Confirmed':v===false?'Not confirmed':'Not reported')+'</span>'+esc(q[1])+'</div>'}).join('')+'</div>';
+  var found=0;var rows=AV_CHECKS.map(function(c){var x=r.records[c[0]]||{status:'not_reported'},cls='',lab='None';
+    if(x.status==='found'&&x.attributed==='yes'&&!x.disputed){cls=' f';lab='Found';found++}
+    else if(x.status==='found'&&x.attributed==='no'&&!x.disputed){cls=' x';lab='Not theirs'}
+    else if(x.status==='found'){cls=' u';lab=x.disputed?'Disputed':'Not attributed'}
+    else if(x.status==='unclear'){cls=' u';lab='Unclear'}
+    else if(x.status!=='none'){cls=' u';lab='Not reported'}
+    return '<div class="av-c'+cls+'"><i></i>'+esc(c[1])+'<em>'+lab+'</em></div>'}).join('');
+  return h+'<p class="av-lab">Zero-tolerance record screening · 14 checks · '+found+' found</p><div class="av-checks">'+rows+'</div><p class="av-note">Source: '+esc(r.source||'Screening provider')+(r.receivedAt?' · '+esc(avWhen(r.receivedAt)):'')+(r.kind==='six_month'?' · 6-month re-check':'')+'</p>'}
+function avForm(a,kind){var f=AT_FORM[a.id]||(AT_FORM[a.id]={req:{},rec:{},att:{},det:{}});
+  var seg=function(k,v,opts){return '<span class="av-seg" data-k="'+k+'">'+opts.map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(v===o[0]?'on'+(o[2]?' '+o[2]:''):'')+'">'+o[1]+'</button>'}).join('')+'</span>'};
+  var h='<p class="av-lab">'+(kind==='six_month'?'Enter the 6-month re-check results':'Enter the provider’s results')+'</p><div class="av-form">';
+  h+=AV_REQS.map(function(q){return '<div class="av-fr"><span>'+esc(q[1])+'</span>'+seg('req:'+q[0],f.req[q[0]],[['yes','Confirmed'],['no','Not confirmed','bad']])+'</div>'}).join('');
+  h+=AV_CHECKS.map(function(c){var v=f.rec[c[0]];return '<div class="av-fr"><span>'+esc(c[1])+'</span>'+seg('rec:'+c[0],v,[['none','None'],['found','Found','bad'],['unclear','Unclear','amb']])+'</div>'+
+    '<div class="av-det'+(v==='found'?' on':'')+'" data-d="'+c[0]+'">'+seg('att:'+c[0],f.att[c[0]],[['yes','Theirs','bad'],['uncertain','Not sure','amb'],['no','Not theirs']])+'<input data-dt="'+c[0]+'" maxlength="300" placeholder="Details from the report" value="'+esc(f.det[c[0]]||'')+'"></div>'}).join('');
+  h+='</div><p class="av-note">Leave a check unanswered if the report doesn’t cover it: the AI never treats missing information as a clean record.</p><div class="av-btns" style="margin-top:14px"><button type="button" class="av-btn fill" data-avsave="'+a.id+'" data-kind="'+kind+'">Save results · AI decides</button><button type="button" class="av-btn" data-avcancel="'+a.id+'">Cancel</button></div>';
+  return h}
+function avPanel(a){var st=avState(a),s=a.screening;
+  if(st==='notready')return '<div class="av-panel one"><div><p class="av-lab">Applying</p><div class="av-wait">Waiting for the applicant to finish '+(a.id_check!=='Approved'?'the ID check'+((a.paid||a.feeFree)?'':' and the fee'):'the fee')+'.<small>The screening request goes to the provider automatically once both are done.</small></div></div></div>';
+  if(st==='declined')return '<div class="av-panel one"><div><p class="av-lab">Declined by admin</p><div class="av-wait">'+esc(a.email)+' was emailed the result.</div></div></div>';
+  var formKind=AT_FORM[a.id]&&AT_FORM[a.id].open;
+  var left='',right='';
+  if(st==='waiting'){var dd=Math.max(1,s.businessDays||0);
+    left='<p class="av-lab">Waiting on check</p><div class="av-wait">With the screening provider<small>Requested '+esc(avWhen(s.requestedAt))+'</small><div class="av-bar"><i style="width:'+Math.min(100,dd/5*100)+'%"></i></div><small>Business day '+dd+' of 3–5</small></div>'+
+      '<div class="av-btns" style="margin-top:16px">'+(formKind?'':'<button type="button" class="av-btn fill" data-avform="'+a.id+'" data-kind="initial">Enter the provider’s results</button>')+'</div><p class="av-note">When the provider’s API is connected, results arrive here automatically and the AI decides straight away.</p>';
+  } else {
+    left=avDecision(a)+'<div class="av-btns" style="margin-top:6px">';
+    if(st==='disqualified')left+='<button type="button" class="av-btn" data-avdispute="'+a.id+'">Record disputed · move to Pending</button>';
+    if(st==='pending'&&!formKind)left+='<button type="button" class="av-btn fill" data-avform="'+a.id+'" data-kind="'+(a.review==='approved'?'six_month':'initial')+'">Enter new results</button><button type="button" class="av-btn warn" data-avdecline="'+a.id+'">Decline</button>';
+    if(st==='qualified'&&!formKind)left+=(s.recheckWaiting?'<button type="button" class="av-btn fill" data-avform="'+a.id+'" data-kind="six_month">Enter re-check results</button>':'<button type="button" class="av-btn" data-avrecheck="'+a.id+'">Start 6-month re-check</button>');
+    left+='</div>';
+  }
+  right=formKind?avForm(a,formKind):avResult(a);
+  if(!right)return '<div class="av-panel one"><div>'+left+'</div></div>';
+  return '<div class="av-panel"><div>'+left+'</div><div>'+right+'</div></div>'}
 function atList(){api('/api/admin/attorneys').then(function(r){return r.ok?r.json():[]}).then(function(l){ATL=l;atRender()})}
-function atRender(){var n=ATL.length,ap=ATL.filter(function(a){return a.review==='approved'}).length,rd=ATL.filter(function(a){return (a.paid||a.feeFree)&&a.id_check==='Approved'&&a.review==='pending'}).length;
-  document.getElementById('at-n').textContent=n;document.getElementById('at-r').textContent=rd;document.getElementById('at-p').textContent=ATL.filter(function(a){return !a.paid&&!(a.feeFree&&a.id_check==='Approved')}).length;
-  ring('at-ring',n?ap/n:0,n?ap+'/'+n:'0');document.getElementById('at-h').textContent=n?ap+' of '+n+' approved':'No applications yet';
-  document.getElementById('at-rows').innerHTML=ATL.map(function(a){var st=a.review==='approved'?'<span class="okv">Approved</span>':a.review==='declined'?'<span class="err">Declined</span>':a.review==='pending'?'Ready for review':'In progress';
-   var act=(a.review==='pending'&&(a.paid||a.feeFree)&&a.id_check==='Approved')?'<button class="p" data-ap="'+a.id+'">Approve</button> <button class="no" data-dc="'+a.id+'">Decline</button>':'';
-   return '<tr><td><div class="who2"><span class="dot" style="background:rgba(124,196,255,.12);color:#7cc4ff">'+(a.as==='firm'?'LF':'AT')+'</span><div><b>'+esc(a.name)+'</b><small>'+esc(a.email)+'</small></div></div></td><td style="color:#a9a6bd">'+esc(a.region)+', '+esc(a.country)+'</td><td style="color:#a9a6bd">'+esc(a.bar)+'<br><small style="color:#8b8899">'+esc(a.regulator)+' · '+esc(a.year)+'</small></td><td>'+esc(a.id_check)+'</td><td>'+(a.feeFree?'<span class="okv">Free (England)</span>':a.paid?'<span class="okv">Paid</span>':'Not paid')+'</td><td>'+st+'</td><td>'+act+'</td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No attorney applications yet.</td></tr>';
-  [].forEach.call(document.querySelectorAll('[data-ap]'),function(b){b.onclick=function(){if(!confirm('Approve this attorney? They are emailed their approval and their app code.'))return;api('/api/admin/attorneys/'+b.getAttribute('data-ap')+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});
-  [].forEach.call(document.querySelectorAll('[data-dc]'),function(b){b.onclick=function(){var why=prompt('Reason for declining (sent to them by email):');if(why===null)return;api('/api/admin/attorneys/'+b.getAttribute('data-dc')+'/decline',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reason:why})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);atList()})}});}
+function atRender(){var n=ATL.length,q=0,p=0,d=0;ATL.forEach(function(a){var st=avState(a);if(st==='qualified')q++;else if(st==='pending')p++;else if(st==='disqualified')d++});
+  document.getElementById('at-n').textContent=n;document.getElementById('at-r').textContent=p;document.getElementById('at-p').textContent=d;
+  ring('at-ring',n?q/n:0,n?q+'/'+n:'0');document.getElementById('at-h').textContent=n?q+' of '+n+' qualified':'No applications yet';
+  var box=document.getElementById('at-list');
+  box.innerHTML=n?'<div class="av-head"><span class="av-lab">Applicant</span><span class="av-lab">Where</span><span class="av-lab">Licence</span><span class="av-lab">Checks</span><span class="av-lab">AI decision</span></div>'+ATL.map(function(a){
+    return '<div class="av-g'+(AT_OPEN[a.id]?' open':'')+'" data-g="'+a.id+'"><button type="button" class="av-row" data-avopen="'+a.id+'" aria-expanded="'+(AT_OPEN[a.id]?'true':'false')+'"><div class="av-who"><span class="av-mono">'+(a.as==='firm'?'LF':'AT')+'</span><div style="min-width:0"><div class="av-t">'+esc(a.name)+'</div><div class="av-s">'+esc(a.email)+'</div></div></div><div><div class="av-t">'+esc(a.region)+'</div><div class="av-s">'+esc(a.country)+'</div></div><div><div class="av-t">'+esc(a.bar)+(a.year?' · '+esc(a.year):'')+'</div><div class="av-s">'+esc(a.regulator)+'</div></div><div>'+avSteps(a)+'</div><div>'+avChip(a)+'</div></button><div class="av-x"><div>'+avPanel(a)+'</div></div></div>'}).join(''):'<div class="av-empty">No attorney applications yet.</div>';
+  avWire()}
+function avRefresh(id){var a=ATL.filter(function(x){return x.id===id})[0],g=document.querySelector('[data-g="'+id+'"]');if(!a||!g)return;g.querySelector('.av-x>div').innerHTML=avPanel(a);avWire()}
+function avPost(id,act,body){return api('/api/admin/attorneys/'+id+'/'+act,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);return j})}
+function avWire(){
+  [].forEach.call(document.querySelectorAll('[data-avopen]'),function(b){b.onclick=function(){var id=b.getAttribute('data-avopen'),g=b.parentNode;AT_OPEN[id]=!AT_OPEN[id];g.classList.toggle('open',!!AT_OPEN[id]);b.setAttribute('aria-expanded',AT_OPEN[id]?'true':'false')}});
+  [].forEach.call(document.querySelectorAll('[data-avform]'),function(b){b.onclick=function(){var id=b.getAttribute('data-avform');(AT_FORM[id]=AT_FORM[id]||{req:{},rec:{},att:{},det:{}}).open=b.getAttribute('data-kind');avRefresh(id)}});
+  [].forEach.call(document.querySelectorAll('[data-avcancel]'),function(b){b.onclick=function(){var id=b.getAttribute('data-avcancel');if(AT_FORM[id])AT_FORM[id].open=null;avRefresh(id)}});
+  [].forEach.call(document.querySelectorAll('.av-seg button'),function(b){b.onclick=function(){var seg=b.parentNode,k=seg.getAttribute('data-k').split(':'),id=seg.closest('[data-g]').getAttribute('data-g'),f=AT_FORM[id],v=b.getAttribute('data-v');
+    var bag=k[0]==='req'?f.req:k[0]==='rec'?f.rec:f.att;bag[k[1]]=bag[k[1]]===v?undefined:v;
+    [].forEach.call(seg.children,function(x){var on=bag[k[1]]===x.getAttribute('data-v');x.className=on?('on'+(x.getAttribute('data-v')==='found'||x.getAttribute('data-v')==='no'&&k[0]==='req'||x.getAttribute('data-v')==='yes'&&k[0]==='att'?' bad':x.getAttribute('data-v')==='unclear'||x.getAttribute('data-v')==='uncertain'?' amb':'')):''});
+    if(k[0]==='rec'){var dt=seg.closest('.av-form').querySelector('[data-d="'+k[1]+'"]');if(dt)dt.classList.toggle('on',bag[k[1]]==='found')}}});
+  [].forEach.call(document.querySelectorAll('[data-dt]'),function(i){i.oninput=function(){var id=i.closest('[data-g]').getAttribute('data-g');AT_FORM[id].det[i.getAttribute('data-dt')]=i.value}});
+  [].forEach.call(document.querySelectorAll('[data-avsave]'),function(b){b.onclick=function(){var id=b.getAttribute('data-avsave'),f=AT_FORM[id],res={kind:b.getAttribute('data-kind'),requirements:{},records:{}};
+    AV_REQS.forEach(function(q){if(f.req[q[0]])res.requirements[q[0]]=f.req[q[0]]});
+    AV_CHECKS.forEach(function(c){if(f.rec[c[0]])res.records[c[0]]={status:f.rec[c[0]],attributed:f.att[c[0]],detail:f.det[c[0]]||''}});
+    b.disabled=true;avPost(id,'screening',{result:res}).then(function(j){b.disabled=false;if(j.ok){delete AT_FORM[id];AT_OPEN[id]=true;atList()}})}});
+  [].forEach.call(document.querySelectorAll('[data-avdispute]'),function(b){b.onclick=function(){var note=prompt('What does the applicant dispute? (kept with the record)');if(note===null)return;avPost(b.getAttribute('data-avdispute'),'dispute',{note:note}).then(function(){atList()})}});
+  [].forEach.call(document.querySelectorAll('[data-avrecheck]'),function(b){b.onclick=function(){if(!confirm('Start the 6-month re-check for this attorney?'))return;avPost(b.getAttribute('data-avrecheck'),'recheck').then(function(){atList()})}});
+  [].forEach.call(document.querySelectorAll('[data-avdecline]'),function(b){b.onclick=function(){var why=prompt('Reason for declining (sent to them by email):');if(why===null)return;avPost(b.getAttribute('data-avdecline'),'decline',{reason:why}).then(function(){atList()})}});
+}
 var NPL=[];
 function npList(){api('/api/admin/nonprofits').then(function(r){return r.ok?r.json():[]}).then(function(l){NPL=l;npRender()})}
 function npRender(){var n=NPL.length,c=NPL.filter(function(a){return a.status==='confirmed'}).length,v=0,g=0;NPL.forEach(function(a){v+=a.visits||0;g+=a.registrations||0});
